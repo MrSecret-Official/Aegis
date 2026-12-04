@@ -1,0 +1,91 @@
+/* Aegis · página de la ayuda de Firefox (ayuda/index.html). Encima de ../estilo.css, con sus mismos tokens; aquí solo
+   los botones de las páginas (DISENO §9: alto 38, radio 8, el principal en la «destacada» de Aegis y al menos 112 de
+   ancho; el secundario, gris) y la línea del tema. Sin nada de terceros. Nada se mueve. */
+
+:root {
+  --r-8: 8px;
+  --prim: #ececee;
+  --prim-hover: #ffffff;
+  --prim-down: #d4d4d8;
+  --on-prim: #0b0b0c;
+  --control-hover: rgb(255 255 255 / 0.10);
+  --control-down: rgb(255 255 255 / 0.14);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --prim: #1c1c1e;
+    --prim-hover: #000000;
+    --prim-down: #3a3a3d;
+    --on-prim: #ffffff;
+    --control-hover: rgb(0 0 0 / 0.08);
+    --control-down: rgb(0 0 0 / 0.12);
+  }
+}
+
+/* Solo el bloque del idioma elegido (ayuda.js); sin JavaScript se queda el de en-US. */
+.idioma[hidden] {
+  display: none;
+}
+
+.tema {
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
+  margin: var(--s-32) 0 var(--s-24);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: var(--s-8) var(--s-16);
+  border-radius: var(--r-8);
+  background: var(--control);
+  color: var(--text);
+  font-size: 0.875rem;       /* 14 px */
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--control-hover);
+}
+
+.boton:active {
+  background: var(--control-down);
+}
+
+.boton.principal {
+  min-width: 112px;
+  background: var(--prim);
+  color: var(--on-prim);
+  font-weight: 600;
+}
+
+.boton.principal:hover {
+  background: var(--prim-hover);
+}
+
+.boton.principal:active {
+  background: var(--prim-down);
+}
+
+@media (forced-colors: active) {
+  .boton {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media print {
+  .botones {
+    display: none;
+  }
+}
