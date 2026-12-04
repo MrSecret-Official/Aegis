@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Sin las ayudas de desarrollo de las builds no oficiales
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: Aegis no compila con MOZILLA_OFFICIAL (es la marca de las builds
+de Mozilla), así que Firefox le añadía browser-development-helpers.js: el
+atajo Ctrl+Alt+R y «Restart (Developer)» en el menú Archivo, para quien
+desarrolla Firefox. Ese archivo va en chrome://browser/content/, que es
+contentaccessible: cualquier web podía cargarlo y saber que no es un Firefox
+oficial (la auditoría de huella, out/pruebas/2026-10-22-huella). Se quita
+del paquete (jar.mn), de la carga en la ventana (browser-main.js) y de la
+categoría de arranque (BrowserComponents.manifest). Sin cambiar
+MOZILLA_OFFICIAL, que toca mucho más (informes de fallos, comprobaciones de
+la build…).
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0100-build/0003-sin-ayudas-de-desarrollo.patch
+
+diff --git a/browser/base/content/browser-main.js b/browser/base/content/browser-main.js
+index c96c05880f..c1e1a25986 100644
+--- a/browser/base/content/browser-main.js
++++ b/browser/base/content/browser-main.js
+@@ -11,9 +11,6 @@
+   if (AppConstants.MOZ_DATA_REPORTING) {
+     Services.scriptloader.loadSubScript("chrome://browser/content/browser-data-submission-info-bar.js", this);
+   }
+-  if (!AppConstants.MOZILLA_OFFICIAL) {
+-    Services.scriptloader.loadSubScript("chrome://browser/content/browser-development-helpers.js", this);
+-  }
+   Services.scriptloader.loadSubScript("chrome://browser/content/browser-pageActions.js", this);
+   Services.scriptloader.loadSubScript("chrome://browser/content/sidebar/browser-sidebar.js", this);
+   Services.scriptloader.loadSubScript("chrome://browser/content/browser-customtitlebar.js", this);
+diff --git a/browser/base/jar.mn b/browser/base/jar.mn
+index 1583e51907..7c4970cb26 100644
+--- a/browser/base/jar.mn
++++ b/browser/base/jar.mn
+@@ -42,9 +42,6 @@ browser.jar:
+         content/browser/browser-context.js            (content/browser-context.js)
+         content/browser/browser-customization.js      (content/browser-customization.js)
+         content/browser/browser-data-submission-info-bar.js (content/browser-data-submission-info-bar.js)
+-#ifndef MOZILLA_OFFICIAL
+-        content/browser/browser-development-helpers.js (content/browser-development-helpers.js)
+-#endif
+         content/browser/browser-fullScreenAndPointerLock.js (content/browser-fullScreenAndPointerLock.js)
+         content/browser/browser-gestureSupport.js           (content/browser-gestureSupport.js)
+         content/browser/browser-init.js                     (content/browser-init.js)
+diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
+index 6eeb0a8d62..d723e5d8e2 100644
+--- a/browser/components/BrowserComponents.manifest
++++ b/browser/components/BrowserComponents.manifest
+@@ -94,9 +94,6 @@ category browser-window-delayed-startup chrome://browser/content/browser-fullScr
+ #ifdef MOZ_DATA_REPORTING
+ category browser-window-delayed-startup chrome://browser/content/browser-data-submission-info-bar.js gDataNotificationInfoBar.init
+ #endif
+-#ifndef MOZILLA_OFFICIAL
+-category browser-window-delayed-startup chrome://browser/content/browser-development-helpers.js DevelopmentHelpers.init
+-#endif
+ category browser-window-delayed-startup chrome://browser/content/browser-addons.js gExtensionsNotifications.init
+ category browser-window-delayed-startup chrome://browser/content/browser-captivePortal.js CaptivePortalWatcher.delayedStartup
+ 

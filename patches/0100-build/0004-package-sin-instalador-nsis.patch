@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Build: package sin el instalador NSIS de Firefox
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Asunto: `mach package` no crea el instalador NSIS de Firefox (setup.exe + 7z) cuando AEGIS_SIN_INSTALADOR está
+puesto, igual que en la CI de Mozilla con MOZ_AUTOMATION, pero sin las demás consecuencias de esa variable.
+Por qué: Aegis no distribuye ese instalador (tiene el suyo, packaging/instalador, y el MSIX); su 7z eran 84 de los
+111 s de cada `aegis.py package`. El zip, helper.exe y todo lo que va en el paquete no cambian.
+Bug upstream: no.
+Origen: Aegis.
+
+Aegis-Parche: 0100-build/0004-package-sin-instalador-nsis.patch
+
+diff --git a/toolkit/mozapps/installer/windows/nsis/makensis.mk b/toolkit/mozapps/installer/windows/nsis/makensis.mk
+index 5770a1b750..b2e825644d 100755
+--- a/toolkit/mozapps/installer/windows/nsis/makensis.mk
++++ b/toolkit/mozapps/installer/windows/nsis/makensis.mk
+@@ -29,7 +29,7 @@ ifdef ZIP_IN
+ installer:: $(CONFIG_DIR)/setup.exe $(ZIP_IN)
+ # In automation, the installers are created by repackage tasks, from setup.exe
+ # and the package, so don't spend time creating them in the build.
+-ifndef MOZ_AUTOMATION
++ifeq (,$(MOZ_AUTOMATION)$(AEGIS_SIN_INSTALADOR))
+ 	$(NSINSTALL) -D '$(ABS_DIST)/$(PKG_PATH)'
+ 	$(PYTHON3) $(MOZILLA_DIR)/mach repackage installer \
+ 	  -o '$(ABS_DIST)/$(PKG_PATH)$(PKG_INST_BASENAME).exe' \

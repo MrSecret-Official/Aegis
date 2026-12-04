@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Visor de PDF con el aspecto de Aegis
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: el visor y editor de PDF (pdf.js) es un documento de contenido al
+que no llega ninguna hoja de Aegis: salía con el violeta de Nova en la
+barra, los menús, los paneles de las herramientas, la barra lateral de
+páginas y los diálogos. viewer.html enlaza ahora, justo después de
+viewer.css, la hoja de Aegis (aegis-visor.css, del overlay), que solo
+cambia el aspecto: redefine los tokens y las variables de pdf.js y, donde
+no hay variable, repite la regla de viewer.css con el mismo selector; ni
+display, ni orden, ni estructura. Una línea en viewer.html y la entrada en
+jar.mn (solo en escritorio). Va en resource://pdf.js/, que no es
+contentaccessible: una web no puede cargarla. La CSP de viewer.html ya
+admite hojas de resource: (style-src resource: chrome:).
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0500-ui/0004-visor-pdf-aegis.patch
+
+diff --git a/toolkit/components/pdfjs/content/web/viewer.html b/toolkit/components/pdfjs/content/web/viewer.html
+index 2d687289ae..15d5b9933e 100644
+--- a/toolkit/components/pdfjs/content/web/viewer.html
++++ b/toolkit/components/pdfjs/content/web/viewer.html
+@@ -36,6 +36,7 @@ See https://github.com/adobe-type-tools/cmap-resources
+ <script src="resource://pdf.js/build/pdf.mjs" type="module"></script>
+ 
+   <link rel="stylesheet" href="resource://pdf.js/web/viewer.css">
++  <link rel="stylesheet" href="resource://pdf.js/web/aegis-visor.css">
+   <link rel="localization" href="toolkit/pdfviewer/viewer.ftl"/>
+ 
+   <script src="resource://pdf.js/web/viewer.mjs" type="module"></script>
+diff --git a/toolkit/components/pdfjs/jar.mn b/toolkit/components/pdfjs/jar.mn
+index 523c848746..61b7cfbfd1 100644
+--- a/toolkit/components/pdfjs/jar.mn
++++ b/toolkit/components/pdfjs/jar.mn
+@@ -38,6 +38,7 @@ pdfjs.jar:
+  content/embedFallback.css (content/embedFallback.css)
+  content/web/viewer.html (content/web/viewer.html)
+  content/web/viewer.css (content/web/viewer.css)
++ content/web/aegis-visor.css (content/web/aegis-visor.css)
+  content/web/viewer.mjs (content/web/viewer.mjs)
+  content/web/debugger.css (content/web/debugger.css)
+  content/web/debugger.mjs (content/web/debugger.mjs)

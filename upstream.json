@@ -1,0 +1,130 @@
+{
+  "firefox": {
+    "version": "161.0",
+    "canal": "release",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz",
+    "sha256": "c649de11e4dc6266bc905ce4b33eb8672a1947c2e210ec53dce285cb86296a5a",
+    "tamano": 822504084,
+    "sumas_url": "https://archive.mozilla.org/pub/firefox/releases/161.0/SHA256SUMS",
+    "firma_url": "https://archive.mozilla.org/pub/firefox/releases/161.0/SHA256SUMS.asc",
+    "clave_url": "https://archive.mozilla.org/pub/firefox/releases/161.0/KEY",
+    "clave_huella": "14F26682D0916CDD81E37B6D61B7B526D98F0353"
+  },
+  "aegis": {
+    "revision": 3
+  },
+  "rust": {
+    "comentario": "El Rust con el que Mozilla compila esta versión de Firefox (taskcluster/kinds/toolchain/rust.yml › linux64-rust-cross, --channel). Hace falta el mismo: con otro, su LLVM no casa con el de clang/lld (LTO cruzado) ni con el perfil PGO. rustup comprueba cada componente contra el manifiesto oficial (sha256 de referencia aquí; rustup guarda una copia reescrita) y aegis.py, que `rustc -vV` da el commit del manifiesto. Al cambiar de versión de Firefox: verificar.py avisa si Mozilla cambia de Rust.",
+    "version": "1.95.0",
+    "manifiesto": "https://static.rust-lang.org/dist/channel-rust-1.95.0.toml",
+    "manifiesto_sha256": "821ff14e4c4a1cbe1e8915f35aff0a3fbbdf8d293ad48ab8f31e3b0440c581f9",
+    "commit": "59807616e1fa2540724bfbac14d7976d7e4a3860"
+  },
+  "pgo": {
+    "comentario": "Perfil PGO (optimización guiada por perfil) que Mozilla usó para su Firefox de esta versión para win64 (tarea generate-profile-win64-shippable/opt). Sha256 de su chain-of-trust.json. Se descarga solo al construir; el navegador nunca. Se quitan del perfil las funciones de «quitar»: el entrenamiento de Mozilla no ejecuta el motor de Escudos (etp_engine: 439 funciones a cero) y, con ellas, el motor se optimizaría como código frío. El artefacto caduca: se guarda en cache/pgo. Al cambiar de versión: revision (sourcestamp.txt del tarball), tarea, url, sha256 y tamano nuevos, y fetch dice el sha256 del filtrado.",
+    "revision": "b00bde68873aedb80bea5c3ff8eba8344b50d3b4",
+    "tarea": "fklBftwjTSmd7PRwyBsZVg",
+    "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/fklBftwjTSmd7PRwyBsZVg/artifacts/public/build/profdata.tar.xz",
+    "sha256": "abdd91f58298c500227fe537b3a5b074a162f04eb7b7ecd2421c9149c3bc7435",
+    "tamano": 20030508,
+    "merged_sha256": "9a72335c03f632fd0ead07360e98c6271a967cfc124b59fabf4156ab50e35015",
+    "quitar": ["etp_engine"],
+    "filtrado_sha256": "20ead0699b7bcd01458a5c3dd62a7aab5e5fa1bd293e2795b5bc4d5657a8ba6e",
+    "caduca": "2027-11-18"
+  },
+  "l10n": {
+    "comentario": "Traducciones de la interfaz de Firefox (build multi-idioma, docs/GUIA.md): el monorepo mozilla-l10n/firefox-l10n en el commit que fija browser/locales/l10n-changesets.json de esta versión de Firefox para estos idiomas (aegis.py fetch lo comprueba). Se descargan solo al construir y se comprueban con su sha256; el navegador nunca descarga idiomas. en-US es el de base y no va en la lista. Al cambiar de versión de Firefox: el commit nuevo, sha256 vacío y `fetch` lo calcula.",
+    "commit": "42a7ce6302b5a5214997f637a18ce68ca1103e3d",
+    "url": "https://codeload.github.com/mozilla-l10n/firefox-l10n/tar.gz/42a7ce6302b5a5214997f637a18ce68ca1103e3d",
+    "sha256": "74a85ef904ad94aac674703f7afca8de5657f8637f79abc88ca9456b60f2e913",
+    "idiomas": [
+      "es-ES",
+      "pt-BR",
+      "fr",
+      "de",
+      "it"
+    ],
+    "licencia": "MPL-2.0"
+  },
+  "escudos": {
+    "motor": "etp_engine",
+    "comentario_motor": "Motor de Escudos: \"etp_engine\" (de serie: el fork de adblock-rust que trae Firefox) o \"propio\" (plan B: la copia de adblock-rust 0.12.1 de overlay/…/escudos/motor-nativo/adblock). Se cambia aquí y con `aegis.py prepare` (docs/GUIA.md, «Versión de Firefox»).",
+    "comentario": "Fuentes de los recursos neutros y scriptlets de Escudos (aegis.py recursos-escudos). Se descargan solo al construir y se comprueban con su sha256; el navegador nunca los descarga. Se revisan con cada versión de Aegis.",
+    "ublock": {
+      "version": "1.75.0",
+      "commit": "21f0e686506bb21b514b451c8c6cb9bf8c82d232",
+      "url": "https://codeload.github.com/gorhill/uBlock/tar.gz/refs/tags/1.75.0",
+      "sha256": "a518c7d6e6b3f81d1a738befeb617abba59f93bd6b1e626da079a1003e9db52b",
+      "licencia": "GPL-3.0"
+    },
+    "brave": {
+      "commit": "6da9b247c3368baa8b4f24cd02046e18702a6527",
+      "url": "https://codeload.github.com/brave/adblock-resources/tar.gz/6da9b247c3368baa8b4f24cd02046e18702a6527",
+      "sha256": "acdef71cf77b1beb292208389c06e3adcdce2fc940c0386a4fa33b8298ff56b5",
+      "licencia": "MPL-2.0"
+    }
+  },
+  "diccionarios": {
+    "comentario": "Diccionarios de ortografía (Hunspell) que van dentro de la build, uno por idioma de l10n › idiomas (el de en-US ya lo trae Firefox). Cada archivo, con su sha256: «fuente» l10n = del firefox-l10n fijado en l10n (ruta dentro de ~/.mozbuild/l10n-central; son los que Mozilla pone en sus builds de ese idioma), libreoffice = de LibreOffice/dictionaries en el commit de «libreoffice» (ruta dentro del repo). `aegis.py fetch` los baja y comprueba en cache/diccionarios; `overlay` los copia a browser/components/aegis/diccionarios, cuyo moz.build los instala en dist/bin/dictionaries (resource://gre/dictionaries, en omni.ja, registrados por built_in_addons.json). El nombre del archivo es el código del idioma de la interfaz: así el corrector usa de serie el del idioma de la app. El navegador nunca los descarga.",
+    "libreoffice": {
+      "commit": "67032ee957631908098a72edf48dc81cac27e369",
+      "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/67032ee957631908098a72edf48dc81cac27e369/"
+    },
+    "idiomas": {
+      "es-ES": {
+        "fuente": "l10n",
+        "nombre": "Diccionario de español (España) del proyecto RLA-ES, versión 2.9",
+        "licencia": "GPL-3.0-or-later OR LGPL-3.0-or-later OR MPL-1.1+ (a elegir; Aegis lo usa con la MPL)",
+        "archivos": {
+          "es-ES.aff": {"ruta": "es-ES/extensions/spellcheck/hunspell/es-ES.aff", "sha256": "e73a9bf8e1383f4986a5dc9e2fbed49371c0c61f511c626d15586bd433c1cad9"},
+          "es-ES.dic": {"ruta": "es-ES/extensions/spellcheck/hunspell/es-ES.dic", "sha256": "92992d3bd1c393cab1c66d954802466ae44964ccbd23953c22dafa0bb4e37341"},
+          "es-ES-LICENSE.md": {"ruta": "es-ES/extensions/spellcheck/hunspell/LICENSE.md", "sha256": "2b70fd5cb8d3b34cc6ae322c969557a2270b99017594addb2531ef5ffd9e1b17"},
+          "es-ES-README.txt": {"ruta": "es-ES/extensions/spellcheck/hunspell/README.txt", "sha256": "455632a3a3588573452522fb745cf28fe695b886a7e662d0a493f3237f7d46ed"}
+        }
+      },
+      "pt-BR": {
+        "fuente": "l10n",
+        "nombre": "Diccionario de portugués (Brasil), obra derivada del de pt-PT de la Universidade do Minho, versión 140.2025.142.1267",
+        "licencia": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1 (a elegir; Aegis lo usa con la MPL)",
+        "archivos": {
+          "pt-BR.aff": {"ruta": "pt-BR/extensions/spellcheck/hunspell/pt-BR.aff", "sha256": "9901ba1ae95224d2f5e4abbb82aa12eb8225efa635164e53a50ecc2c4ef92d0b"},
+          "pt-BR.dic": {"ruta": "pt-BR/extensions/spellcheck/hunspell/pt-BR.dic", "sha256": "29af08fd3f82d780c50f9e19465a0dcf56d75460d07cdb684772c2930d092225"},
+          "pt-BR-README.txt": {"ruta": "pt-BR/extensions/spellcheck/hunspell/README.txt", "sha256": "316e2a069878833c03fb9ef2f86e6c7a1e488fbcbeb690c25215be836a365c1c"}
+        }
+      },
+      "fr": {
+        "fuente": "l10n",
+        "nombre": "Dictionnaire orthographique français «Toutes variantes» de Grammalecte, versión 7.7",
+        "licencia": "MPL-2.0",
+        "archivos": {
+          "fr.aff": {"ruta": "fr/extensions/spellcheck/hunspell/fr.aff", "sha256": "254756d4fd286a923b3f51dae65965bfc8619aa96db8528326bf31fcdc0840e4"},
+          "fr.dic": {"ruta": "fr/extensions/spellcheck/hunspell/fr.dic", "sha256": "140c5296b514bc55af7433f8913a73245b9b18116830a7db48e2aabfa85fcbed"},
+          "fr-README.txt": {"ruta": "fr/extensions/spellcheck/hunspell/README_fr.txt", "sha256": "4a25abf740ad6ba5e8d0cfc0d2ffadc3c13c303f8fe389f323b061a389350f83"}
+        }
+      },
+      "de": {
+        "fuente": "libreoffice",
+        "nombre": "de_DE_frami (Franz Michael Baumann, 2017-01-09) sobre igerman98 2016-12-07 (Björn Jacke), el de alemán (Alemania) de LibreOffice",
+        "licencia": "GPL-2.0 OR GPL-3.0 (obra separada que va junto a Aegis)",
+        "archivos": {
+          "de.aff": {"ruta": "de/de_DE_frami.aff", "sha256": "646bf3333ac69c23e9d794533ee5241d6f755c359e8fe10a648f87613743d594"},
+          "de.dic": {"ruta": "de/de_DE_frami.dic", "sha256": "4ca3c958b0e5545910999bc246f668840bf8ede3df8e5e6790d05edd5a586c38"},
+          "de-COPYING-GPLv2.txt": {"ruta": "de/COPYING_GPLv2", "sha256": "e7431ac20e815b6797369e802f9e4bb1b0082485060d8b096235f035d741bd89"},
+          "de-COPYING-GPLv3.txt": {"ruta": "de/COPYING_GPLv3", "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"},
+          "de-README.txt": {"ruta": "de/README_de_DE_frami.txt", "sha256": "c141f4f79c428b7348b5012836f4ad3db4d124f288f15effc22696dc876512ae"},
+          "de-README-extension.txt": {"ruta": "de/README_extension_owner.txt", "sha256": "7662cbc363fdee12bc03a5295148587bb76923c121792a401115e654fea37b5c"}
+        }
+      },
+      "it": {
+        "fuente": "libreoffice",
+        "nombre": "Dizionario italiano de LibreItalia (extensión lingüística italiana 5.1.1, 2022-11-07), el de italiano de LibreOffice",
+        "licencia": "GPL-3.0 (obra separada que va junto a Aegis)",
+        "archivos": {
+          "it.aff": {"ruta": "it_IT/it_IT.aff", "sha256": "951afaa19272f13555b8823e8bcf9ccf78f8fe1a07835bdfb912ab3e4d537c2b"},
+          "it.dic": {"ruta": "it_IT/it_IT.dic", "sha256": "bae1e3501dcd2a923669592493b3fde6c02aae7c7aab83bf5e5b49077e73dd64"},
+          "it-README.txt": {"ruta": "it_IT/README_it_IT.txt", "sha256": "34c3e93595cf3cf5f3afc9bc0d98eea12593750383f1e82ed1d3ca29f9681283"}
+        }
+      }
+    }
+  }
+}

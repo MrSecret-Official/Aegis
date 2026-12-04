@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: =?UTF-8?q?Emisor=20de=20certificados=20sin=20=C2=ABMozilla=C2=BB?=
+ =?UTF-8?q?=20(en-US)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: el panel del candado de una web con un certificado de una autoridad
+que no viene con el navegador (añadida desde el sistema operativo o por un
+administrador) decía «Mozilla does not recognize this certificate issuer».
+Ni «Mozilla» ni «Firefox» en los textos de Aegis, y la frase sugería que
+Aegis tiene su propio programa de autoridades. Ahora dice que el emisor no
+está entre los que trae el navegador. El texto en-US sale del árbol de
+Firefox, no de las traducciones (los otros cinco idiomas los cambia
+tools/l10n-cambios.json con la misma frase): por eso es un parche. Mismo id
+de mensaje.
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0200-branding/0003-emisor-de-certificados.patch
+
+diff --git a/browser/locales/en-US/browser/browser.ftl b/browser/locales/en-US/browser/browser.ftl
+index 5fad9ab8d3..211bf2acf1 100644
+--- a/browser/locales/en-US/browser/browser.ftl
++++ b/browser/locales/en-US/browser/browser.ftl
+@@ -495,7 +495,7 @@ identity-ev-owner-label2 = Certificate issued to
+ identity-verifier-label2 = Verified by
+ # "qualified" here refers to the qualified website authentication certificate presented by the site.
+ identity-etsi = Qualified as specified in Regulation (EU) 2024/1183.
+-identity-description-custom-root2 = Mozilla does not recognize this certificate issuer. It may have been added from your operating system or by an administrator.
++identity-description-custom-root2 = This certificate issuer isn’t among the ones { -brand-short-name } includes. It may have been added from your operating system or by an administrator.
+ identity-cert-exception-overridden = You have added a security exception for this site.
+ identity-remove-cert-exception =
+     .label = Remove Exception

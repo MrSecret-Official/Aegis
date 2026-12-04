@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: =?UTF-8?q?B=C3=BAsquedas=20sin=20c=C3=B3digos=20de=20socio?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: los buscadores de la configuración de Mozilla llevan un código de
+socio en la URL (por ejemplo client=firefox-b-d en Google) que identifica al
+navegador ante el buscador para los acuerdos comerciales de Mozilla. Aegis no
+tiene acuerdos comerciales: el código queda vacío y SearchEngine ya omite el
+parámetro cuando está vacío. Desde Firefox 160 cada punto de acceso puede tener
+su código (partnerCodeMap, con la configuración v2 y con la v3): se vacían
+todos. Siguen algunos parámetros fijos de la configuración
+(form=, sourceid=…) que identifican el tráfico como Firefox, no a la persona.
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0400-privacidad/0002-busqueda-sin-codigos-de-socio.patch
+
+diff --git a/toolkit/components/search/ConfigSearchEngine.sys.mjs b/toolkit/components/search/ConfigSearchEngine.sys.mjs
+index 907ff865e1..1469368aa8 100644
+--- a/toolkit/components/search/ConfigSearchEngine.sys.mjs
++++ b/toolkit/components/search/ConfigSearchEngine.sys.mjs
+@@ -738,6 +738,13 @@ export class ConfigSearchEngine extends SearchEngine {
+       }
+     }
+ 
++    // Aegis: sin códigos de socio, ni los de la configuración v2 ni los de la v3 (con el código vacío,
++    // SearchEngine omite el parámetro de la URL).
++    this.#partnerCode = "";
++    for (let socio of partnerCodeMap.values()) {
++      socio.code = "";
++    }
++
+     for (const [type, urlData] of Object.entries(engineConfig.urls)) {
+       if (urlData) {
+         this.#setUrl(type, urlData, partnerCodeMap);
