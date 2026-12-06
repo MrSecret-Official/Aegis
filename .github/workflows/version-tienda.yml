@@ -1,0 +1,95 @@
+# Versión de la Microsoft Store en version.json (GitHub Pages), en cuanto la Tienda publica un paquete nuevo de Aegis.
+# Cada Aegis lee version.json una vez al día (solo el texto de la versión de su canal) y lo compara en local: así las
+# versiones ya instaladas se enteran de la nueva sin cambiar nada en ellas.
+# Sin acciones de terceros: git y Python del propio ejecutor. Solo sube la versión, nunca la baja, y solo cuando todos
+# los mercados consultados ya tienen el paquete.
+name: Versión de la Tienda
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-tienda
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rama gh-pages
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # El token va por cabecera, solo en esta orden: no queda en la URL ni en .git/config.
+        run: |
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            clone --quiet --depth 1 --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" web
+
+      - name: Versión publicada en la Tienda
+        working-directory: web
+        run: |
+          python3 -I - <<'PY'
+          import json, re, sys, urllib.request
+
+          PRODUCTO = "9P68GV1KD9XH"
+          PAQUETE = re.compile(r"^SecretStudios\.AegisBrowser_(\d{1,5})\.(\d{1,5})\.(\d{1,5})\.0_x64__b5cfk2b7apn0g$")
+          # Los mercados de los seis idiomas de Aegis: se avisa cuando la versión está en todos.
+          MERCADOS = [("US", "en-us"), ("ES", "es-es"), ("BR", "pt-br"), ("FR", "fr-fr"), ("DE", "de-de"), ("IT", "it-it")]
+
+          def ultima(mercado, idioma):
+              url = (f"https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds={PRODUCTO}"
+                     f"&market={mercado}&languages={idioma}")
+              with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "aegis-version"}), timeout=30) as r:
+                  datos = json.loads(r.read(4 * 1024 * 1024))
+              versiones = set()
+              for p in datos.get("Products") or []:
+                  for d in p.get("DisplaySkuAvailabilities") or []:
+                      for pk in ((d.get("Sku") or {}).get("Properties") or {}).get("Packages") or []:
+                          m = PAQUETE.match(pk.get("PackageFullName") or "")
+                          if m:
+                              versiones.add(tuple(int(x) for x in m.groups()))
+              return max(versiones) if versiones else None
+
+          try:
+              por_mercado = {m: ultima(m, i) for m, i in MERCADOS}
+          except Exception as e:
+              print(f"::warning::sin respuesta del catálogo de la Tienda: {e}")
+              sys.exit(0)
+          print("Tienda:", {m: ".".join(map(str, v)) + ".0" if v else None for m, v in por_mercado.items()})
+          if None in por_mercado.values():
+              print("::warning::algún mercado no tiene el paquete; no se cambia nada")
+              sys.exit(0)
+          nueva = min(por_mercado.values())
+
+          with open("version.json", encoding="utf-8") as f:
+              actual = json.load(f)
+          m = re.fullmatch(r"(\d{1,5})\.(\d{1,5})\.(\d{1,5})\.0", str(actual.get("tienda") or ""))
+          vieja = tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+          if nueva <= vieja:
+              print(f"version.json ya dice {actual.get('tienda')}: nada que cambiar")
+              sys.exit(0)
+          actual["tienda"] = ".".join(map(str, nueva)) + ".0"
+          with open("version.json", "w", encoding="utf-8", newline="\n") as f:
+              json.dump(actual, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(f"version.json: tienda {'.'.join(map(str, vieja))}.0 → {actual['tienda']}")
+          PY
+
+      - name: Publicar
+        working-directory: web
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- version.json; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "version.json: la Tienda ya tiene la $(python3 -I -c 'import json;print(json.load(open("version.json"))["tienda"])')" -- version.json
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push --quiet origin gh-pages
