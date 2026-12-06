@@ -1,0 +1,100 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: ANGLE en el adaptador del compositor (Windows)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: en un portátil híbrido el compositor (DeviceManagerDx) puede ir en
+la gráfica integrada (p. ej. AMD) mientras ANGLE, que WebGL y Canvas2D
+acelerado usan en el proceso de la GPU, elige por su cuenta el primer
+adaptador DXGI que no es de Microsoft (la NVIDIA). Las texturas compartidas
+no se abren entre adaptadores («RenderDXGITextureHost Failed to open shared
+texture, hr=0x80070057») y las páginas de pdf.js, y probablemente WebGL,
+salen en blanco. Ahora el display acelerado se crea con
+eglGetPlatformDisplay en el adaptador del compositor: su LUID (de
+ExportDeviceInfo, el mismo D3D11DeviceStatus que usa el compositor) en
+EGL_PLATFORM_ANGLE_D3D_LUID_HIGH/LOW_ANGLE, y también en
+EGL_PLATFORM_ANGLE_DISPLAY_KEY_ANGLE, porque la clave de la caché de
+displays de ANGLE no mira el LUID (tras un reinicio del dispositivo en otro
+adaptador se reutilizaría el display viejo). Se inicializa igual que
+GetAndInitDisplay (EglDisplay::Create llama a eglInitialize). Sin
+DeviceManagerDx, sin estado del dispositivo, con WARP, sin
+EGL_ANGLE_platform_angle_display_key o si falla, se sigue por el camino de
+siempre (eglGetDisplay(EGL_D3D11_ONLY_DISPLAY_ANGLE)). Solo Windows.
+Bug upstream: ninguno conocido; relacionados 1712486 y 1718118
+Origen: Aegis
+
+Aegis-Parche: 1000-graficos/0001-angle-en-el-adaptador-del-compositor.patch
+
+diff --git a/gfx/gl/GLLibraryEGL.cpp b/gfx/gl/GLLibraryEGL.cpp
+index 16fa9e71a6..b8f198b33f 100644
+--- a/gfx/gl/GLLibraryEGL.cpp
++++ b/gfx/gl/GLLibraryEGL.cpp
+@@ -460,6 +460,50 @@ class AngleErrorReporting {
+ 
+ constinit AngleErrorReporting gAngleErrorReporter;
+ 
++#ifdef XP_WIN
++// EGL_ANGLE_platform_angle_d3d_luid (no está en GLDefs.h).
++#  define LOCAL_EGL_PLATFORM_ANGLE_D3D_LUID_HIGH_ANGLE 0x34A0
++#  define LOCAL_EGL_PLATFORM_ANGLE_D3D_LUID_LOW_ANGLE 0x34A1
++
++// Aegis: el display acelerado de ANGLE, en el adaptador del compositor (su
++// LUID). Si no, ANGLE elige el primer adaptador DXGI que no es de Microsoft,
++// que en un portátil híbrido puede no ser el del compositor (la NVIDIA frente
++// a la gráfica integrada): las texturas compartidas no se abren entre
++// adaptadores y WebGL y Canvas2D acelerado (pdf.js) salen en blanco. La clave
++// de la caché de displays de ANGLE no mira el LUID: va también en la clave.
++static std::shared_ptr<EglDisplay> GetAndInitDisplayOnCompositorAdapter(
++    GLLibraryEGL& egl, const StaticMutexAutoLock& aProofOfLock) {
++  if (!egl.IsExtensionSupported(
++          EGLLibExtension::ANGLE_platform_angle_display_key)) {
++    return nullptr;
++  }
++  gfx::DeviceManagerDx* const dm = gfx::DeviceManagerDx::Get();
++  gfx::D3D11DeviceStatus status;
++  if (!dm || !dm->ExportDeviceInfo(&status) || status.isWARP()) {
++    return nullptr;
++  }
++  const LUID& luid = status.adapter().AdapterLuid;
++  if (!luid.HighPart && !luid.LowPart) {
++    return nullptr;
++  }
++  const EGLAttrib attribs[] = {
++      LOCAL_EGL_PLATFORM_ANGLE_TYPE_ANGLE,
++      LOCAL_EGL_PLATFORM_ANGLE_TYPE_D3D11_ANGLE,
++      LOCAL_EGL_PLATFORM_ANGLE_D3D_LUID_HIGH_ANGLE,
++      static_cast<EGLAttrib>(luid.HighPart),
++      LOCAL_EGL_PLATFORM_ANGLE_D3D_LUID_LOW_ANGLE,
++      static_cast<EGLAttrib>(luid.LowPart),
++      LOCAL_EGL_PLATFORM_ANGLE_DISPLAY_KEY_ANGLE,
++      static_cast<EGLAttrib>(luid.LowPart),
++      LOCAL_EGL_NONE};
++  const EGLDisplay display =
++      egl.fGetPlatformDisplay(LOCAL_EGL_PLATFORM_ANGLE_ANGLE,
++                              LOCAL_EGL_D3D11_ONLY_DISPLAY_ANGLE, attribs);
++  if (!display) return nullptr;
++  return EglDisplay::Create(egl, display, false, aProofOfLock);
++}
++#endif
++
+ static std::shared_ptr<EglDisplay> GetAndInitDisplayForAccelANGLE(
+     GLLibraryEGL& egl, nsACString* const out_failureId,
+     const StaticMutexAutoLock& aProofOfLock) {
+@@ -486,8 +530,13 @@ static std::shared_ptr<EglDisplay> GetAndInitDisplayForAccelANGLE(
+   std::shared_ptr<EglDisplay> ret;
+   if (d3d11ANGLE.IsEnabled() ||
+       gfx::gfxConfig::IsForcedOnByUser(gfx::Feature::D3D11_HW_ANGLE)) {
+-    ret = GetAndInitDisplay(egl, LOCAL_EGL_D3D11_ONLY_DISPLAY_ANGLE,
+-                            aProofOfLock);
++#ifdef XP_WIN
++    ret = GetAndInitDisplayOnCompositorAdapter(egl, aProofOfLock);
++#endif
++    if (!ret) {
++      ret = GetAndInitDisplay(egl, LOCAL_EGL_D3D11_ONLY_DISPLAY_ANGLE,
++                              aProofOfLock);
++    }
+   }
+ 
+   if (!ret) {

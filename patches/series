@@ -1,7 +1,7 @@
 # Parches de Aegis sobre Firefox, en orden de aplicación (uno por línea, ruta relativa a patches/).
 # Cada parche lleva cabecera con Asunto, Por qué, Bug upstream y Origen (ver docs/PARCHES.md).
 # Grupos: 0100-build 0200-branding 0300-telemetria 0400-privacidad 0500-ui 0600-escudos
-#         0700-tor-proxy 0800-contrasenas 0900-migracion
+#         0700-tor-proxy 0800-contrasenas 0900-migracion 1000-graficos
 0100-build/0001-actualizaciones-estaticas.patch
 0400-privacidad/0001-actualizaciones-anonimas.patch
 0400-privacidad/0002-busqueda-sin-codigos-de-socio.patch
@@ -21,3 +21,5 @@
 0100-build/0003-sin-ayudas-de-desarrollo.patch
 0100-build/0004-package-sin-instalador-nsis.patch
 0500-ui/0004-visor-pdf-aegis.patch
+1000-graficos/0001-angle-en-el-adaptador-del-compositor.patch
+0100-build/0005-prefs-de-aegis-en-el-paquete.patch

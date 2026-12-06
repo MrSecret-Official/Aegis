@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Build: las prefs de Aegis en el paquete
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Asunto: el paquete lleva browser/defaults/preferences/aegis.js, las prefs por defecto de Aegis (settings/prefs, que
+tools/aegis.py junta en browser/components/aegis/prefs/aegis.js y su moz.build instala con JS_PREFERENCE_FILES).
+Por qué: las prefs de Aegis van en un archivo propio, fuera del firefox-branding.js de la marca (MPL), y el
+empaquetador solo mete lo que nombra package-manifest.in. Gecko lee defaults/preferences/*.js del omni.ja en orden
+alfabético inverso (modules/libpref/Preferences.cpp, InitInitialObjects): aegis.js se lee después de firefox.js,
+firefox-branding.js y debugger.js y gana, como cuando iban al final de firefox-branding.js.
+Bug upstream: no.
+Origen: Aegis.
+
+Aegis-Parche: 0100-build/0005-prefs-de-aegis-en-el-paquete.patch
+
+diff --git a/browser/installer/package-manifest.in b/browser/installer/package-manifest.in
+index 04bd23515e..d781f87b27 100644
+--- a/browser/installer/package-manifest.in
++++ b/browser/installer/package-manifest.in
+@@ -268,6 +268,7 @@
+ ; All the pref files must be part of base to prevent migration bugs
+ @RESPATH@/browser/@PREF_DIR@/firefox.js
+ @RESPATH@/browser/@PREF_DIR@/firefox-branding.js
++@RESPATH@/browser/@PREF_DIR@/aegis.js
+ @RESPATH@/greprefs.js
+ @RESPATH@/defaults/autoconfig/prefcalls.js
+ @RESPATH@/browser/defaults/permissions

@@ -29,8 +29,21 @@ pref("app.normandy.enabled", false);
 pref("app.normandy.api_url", "");
 pref("nimbus.rollouts.enabled", false);
 
-// Telemetría de la nueva pestaña.
+// Nimbus sigue activo aunque no reciba nada (Firefox Labs solo se apaga con una política): al arrancar calculaba
+// decenas de datos del equipo (direcciones guardadas, complementos, ajustes…) solo para métricas de Glean que Aegis no
+// envía. Sin esto no se carga TargetingContextRecorder ni Targeting. Medido en out/pruebas/2026-12-04-rendimiento-firefox/
+// (perfil del arranque: 27 ms del hilo principal).
+pref("nimbus.telemetry.targetingContextEnabled", false);
+
+// Clasificación de las páginas de resultados de búsqueda por temas: solo para métricas de Glean. Creaba en cada perfil
+// domain_to_categories.sqlite, cargaba su tabla al arrancar (22 ms del hilo principal) y analizaba cada página de
+// resultados. Las métricas de búsqueda de serie (SearchSERPTelemetry) no cambian.
+pref("browser.search.serpEventTelemetryCategorization.enabled", false);
+
+// Telemetría de la nueva pestaña. La segunda apaga su fuente (TelemetryFeed y NewTabContentPing): con la telemetría
+// apagada solo cargaba código.
 pref("browser.newtabpage.activity-stream.telemetry", false);
+pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
 
 // Windows App SDK de Microsoft (Windows 11 22H2 o posterior): Firefox carga sus DLL en cada ventana
 // (WindowsUIUtils::AssociateWithWinAppSDK) para no duplicar los botones de la barra de título con el fondo Mica.

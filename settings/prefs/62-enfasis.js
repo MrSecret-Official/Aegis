@@ -25,9 +25,14 @@ pref("aegis.nuevapestana.fondo", "liso");
 pref("aegis.nuevapestana.posicion", "centro");
 // Accesos encima («arriba», como Brave) o debajo («abajo») del buscador.
 pref("aegis.nuevapestana.accesos", "arriba");
-// Separación en px entre las losetas de los accesos y el buscador (los nombres de los accesos quedan dentro): de 36
-// (como Brave) a 64 (la de siempre de Aegis), de 4 en 4.
+// Separación en px entre las losetas de los accesos y el buscador (los nombres de los accesos quedan dentro), en tres
+// pasos: 36 (Compacto, como Brave), 48 (Medio) y 64 (Amplio, la de siempre de Aegis). Un valor de antes (de 36 a 64,
+// de 4 en 4) se lee como el paso más cercano (nueva-pestana-pasos.sys.mjs).
 pref("aegis.nuevapestana.espaciado", 64);
-// Ancho en px del buscador de la nueva pestaña: de 416 (el de Brave) a 600 (el de siempre de Aegis), de 8 en 8. En
-// una ventana estrecha nunca pasa del ancho de la página.
+// Ancho en px del buscador de la nueva pestaña, en tres pasos: 416 (Estrecho, el de Brave), 504 (Medio) y 600 (Ancho,
+// el de siempre de Aegis). Un valor de antes (de 416 a 600, de 8 en 8) se lee como el paso más cercano. En una
+// ventana estrecha nunca pasa del ancho de la página.
 pref("aegis.nuevapestana.ancho", 600);
+// El sobre del correo junto a la brocha (Personalizar › En la página › Correo). Solo lo enseña o lo oculta: la
+// dirección guardada no cambia y nada sale a la red hasta que se pulsa.
+pref("aegis.nuevapestana.correo.boton", true);

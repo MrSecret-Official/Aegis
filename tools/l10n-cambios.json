@@ -1,5 +1,5 @@
 {
-  "comentario": "Cambios de Aegis a las traducciones de Firefox (mozilla-l10n/firefox-l10n, MPL-2.0), que `aegis.py fetch` aplica al extraerlas (como las sustituciones de LibreWolf). Lista cerrada: cada entrada dice el idioma, el archivo del monorepo, el id del mensaje y el texto exacto. «sustituciones»: textos que se ven en Aegis y nombran a Firefox con todas las letras donde en-US usa la marca (o no la nombra): el nombre pasa a { -brand-short-name } (todos esos archivos ya cargan branding/brand.ftl). «correcciones»: textos de la traducción que Aegis cambia por otros más claros, sin marca de por medio (es-ES, menú de los accesos de la nueva pestaña: «Desfijar», no «Soltar»; «Quitar», no «Ignorar», porque en Aegis quita el sitio entero de los accesos sin tocar el historial; «Añadir», no «Agregar»), y los que tratan de usted y se ven en Aegis (Ajustes, panel del sitio, barra de direcciones, avisos de permisos, diálogos, ventana privada, perfiles, marcadores, contraseñas, páginas de error…): Aegis va de tú, y «contraseña principal», no «maestra». Las correcciones pueden ir también en un .properties de browser/chrome/, security/manager/chrome/ o toolkit/chrome/, o en dom/chrome/dom/dom.properties, que se nombra archivo a archivo porque dom/locales/jar.mn no sigue la carpeta del monorepo (avisos de permisos, contraseña principal de NSS, autenticación HTTP, «¿Salir de la página?»: aún no están en Fluent; una clave por entrada; PROPERTIES_L10N y PROPERTIES_L10N_ARCHIVOS en aegis.py). Una sola entrada por mensaje, sin encadenar; el «antes» nunca dentro del «después»; la marca solo en el «antes» de una sustitución. No se tocan los que atribuyen el origen o son legales (créditos, «respaldado por Mozilla»), ni los de lo que Aegis no enseña. «anadidos»: mensajes que faltan en la traducción del commit fijado y se ven en el menú principal, en el de los accesos de la nueva pestaña o en los contenedores (el panel de «Añadir nuevo contenedor» y el diálogo de editar uno) y, desde el 2026-12-01, los de lo que se ve en un uso normal (barra lateral, panel del marcador, menús contextuales, Ajustes, about:restartrequired, la miniventana); un añadido puede crear un .ftl que la traducción aún no tiene (`fetch` le pone la cabecera de la MPL); los demás siguen en inglés (la reserva de Fluent). `fetch` falla si un texto ya no está tal cual o si un añadido ya existe (la traducción ha cambiado: se revisa la entrada). docs/GUIA.md, «Construir» › «Idiomas»; NOTICE.md.",
+  "comentario": "Cambios de Aegis a las traducciones de Firefox (mozilla-l10n/firefox-l10n, MPL-2.0), que `aegis.py fetch` aplica al extraerlas (como las sustituciones de LibreWolf). Lista cerrada: cada entrada dice el idioma, el archivo del monorepo, el id del mensaje y el texto exacto. «sustituciones»: textos que se ven en Aegis y nombran a Firefox con todas las letras donde en-US usa la marca (o no la nombra): el nombre pasa a { -brand-short-name } (todos esos archivos ya cargan branding/brand.ftl). «correcciones»: textos de la traducción que Aegis cambia por otros más claros, sin marca de por medio (es-ES, menú de los accesos de la nueva pestaña: «Desfijar», no «Soltar»; «Quitar», no «Ignorar», porque en Aegis quita el sitio entero de los accesos sin tocar el historial; «Añadir», no «Agregar»), y los que tratan de usted y se ven en Aegis (Ajustes, panel del sitio, barra de direcciones, avisos de permisos, diálogos, ventana privada, perfiles, marcadores, contraseñas, páginas de error…): Aegis va de tú, y «contraseña principal», no «maestra». Las correcciones pueden ir también en un .properties de browser/chrome/, security/manager/chrome/ o toolkit/chrome/, o en dom/chrome/dom/dom.properties, que se nombra archivo a archivo porque dom/locales/jar.mn no sigue la carpeta del monorepo (avisos de permisos, contraseña principal de NSS, autenticación HTTP, «¿Salir de la página?»: aún no están en Fluent; una clave por entrada; PROPERTIES_L10N y PROPERTIES_L10N_ARCHIVOS en aegis.py). Una sola entrada por mensaje, sin encadenar; el «antes» nunca dentro del «después»; la marca solo en el «antes» de una sustitución. No se tocan los que atribuyen el origen o son legales (créditos, «respaldado por Mozilla»), ni los de lo que Aegis no enseña. «anadidos»: mensajes que faltan en la traducción del commit fijado y se ven en el menú principal, en el de los accesos de la nueva pestaña o en los contenedores (el panel de «Añadir nuevo contenedor» y el diálogo de editar uno) y, desde el 2026-12-01, los de lo que se ve en un uso normal (barra lateral, panel del marcador, menús contextuales, Ajustes, about:restartrequired, la miniventana); un añadido puede crear un .ftl que la traducción aún no tiene (`fetch` le pone la cabecera de la MPL); los demás siguen en inglés (la reserva de Fluent). `fetch` falla si un texto ya no está tal cual o si un añadido ya existe (la traducción ha cambiado: se revisa la entrada). docs/GUIA.md, «Construir» › «Idiomas»; NOTICE.md. Firefox 161.0.1 (firefox-l10n 7098ff573b1c, 2026-12-05): la traducción es-ES ya trae todos los añadidos; los que traducía igual se quitaron y los que traducía de otra forma (de usted o con otras palabras) pasaron a correcciones con el texto de Aegis de siempre. Fuera de la lista, a propósito: los mensajes de validación de formularios (dom/dom/form-validation.ftl: «Introduzca…», «Seleccione…»), porque una web los lee con validationMessage y cambiarlos distinguiría a Aegis de Firefox (docs/PRIVACIDAD.md).",
   "sustituciones": [
     {
       "idioma": "pt-BR",
@@ -4151,7 +4151,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutPrivateBrowsing.ftl",
       "id": "about-private-browsing-nova-info-subheader2",
-      "antes": "Eliminaremos todas las búsquedas e inicios de sesión cuando cierre todas sus ventanas privadas. Las protecciones integradas de { -brand-short-name }, como el bloqueo de rastreadores, también están activas aquí.",
+      "antes": "Eliminaremos todas las búsquedas e inicios de sesión cuando cierre todas las ventanas privadas. Las protecciones integradas de { -brand-short-name }, como el bloqueo de rastreadores, también están activas aquí.",
       "despues": "Cuando cierres todas tus ventanas privadas, se borrarán tus búsquedas y las sesiones que hayas iniciado en ellas. Las protecciones de { -brand-short-name }, como el bloqueo de rastreadores, también funcionan aquí."
     },
     {
@@ -4699,1166 +4699,1141 @@
       "id": "settings-keyboard-shortcuts-group",
       "antes": "Controle cómo se mueve e interactúa con",
       "despues": "Controla cómo te mueves e interactúas con"
-    }
-  ],
-  "anadidos": [
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-nova-update-title",
-      "texto": "appmenu-nova-update-title = Reiniciar para actualizar { -brand-short-name }"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/appmenu.ftl",
       "id": "appmenu-nova-update-description",
-      "texto": "appmenu-nova-update-description = Tus pestañas se volverán a abrir."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-edit-pdf",
-      "texto": "appmenu-edit-pdf =\n    .label = Editar PDF…"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-profiles-header",
-      "texto": "appmenu-profiles-header = Perfiles"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-all-profiles",
-      "texto": "appmenu-all-profiles =\n    .label = Todos los perfiles"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-edit-this-profile",
-      "texto": "appmenu-edit-this-profile =\n    .label = Editar este perfil"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/appmenu.ftl",
-      "id": "appmenu-profile-current-in-use",
-      "texto": "appmenu-profile-current-in-use = Perfil actual en uso"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/containers.ftl",
-      "id": "containers-dialog2",
-      "texto": "containers-dialog2 =\n    .buttonlabelaccept = Guardar\n    .buttonaccesskeyaccept = G"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/containers.ftl",
-      "id": "containers-panel-title",
-      "texto": "containers-panel-title = Añadir nuevo contenedor"
+      "antes": "Sus pestañas se volverán a abrir.",
+      "despues": "Tus pestañas se volverán a abrir."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/containers.ftl",
       "id": "containers-panel-create-button",
-      "texto": "containers-panel-create-button =\n    .label = Crear"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/containers.ftl",
-      "id": "containers-panel-cancel-button",
-      "texto": "containers-panel-cancel-button =\n    .label = Cancelar"
+      "antes": "    .label = Hecho",
+      "despues": "    .label = Crear"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/newtab/newtab.ftl",
       "id": "newtab-menu-add-topsite",
-      "texto": "newtab-menu-add-topsite = Añadir acceso directo"
+      "antes": "Añadir nuevo acceso directo",
+      "despues": "Añadir acceso directo"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "private-browsing-info-panel-title",
-      "texto": "private-browsing-info-panel-title = Estás en una ventana privada"
+      "antes": "Está en una ventana privada",
+      "despues": "Estás en una ventana privada"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "private-browsing-info-panel-description",
-      "texto": "private-browsing-info-panel-description = Lo que haces aquí no queda en este equipo para otras personas que lo usen, pero no te hace invisible en internet. <a data-l10n-name=\"learn-more\">¿Quién podría seguir viendo mi actividad?</a>"
+      "antes": "Esto ayuda a mantener su navegación oculta para otras personas que usen este dispositivo, pero no le hace invisible en línea. <a data-l10n-name=\"learn-more\">¿Quién podría ver mi actividad?</a>",
+      "despues": "Lo que haces aquí no queda en este equipo para otras personas que lo usen, pero no te hace invisible en internet. <a data-l10n-name=\"learn-more\">¿Quién podría seguir viendo mi actividad?</a>"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "private-browsing-indicator-button",
-      "texto": "private-browsing-indicator-button =\n    .tooltiptext = Información de la navegación privada"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-identity-button2",
-      "texto": "urlbar-identity-button2 =\n    .aria-label =\n        { $count ->\n            [0] Ver información del sitio\n            [1] Ver información del sitio (1 rastreador bloqueado)\n           *[other] Ver información del sitio ({ $count } rastreadores bloqueados)\n        }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-trust-icon-trackers-blocked-longform-label",
-      "texto": "urlbar-trust-icon-trackers-blocked-longform-label =\n    { $count ->\n        [one] { $count } rastreador bloqueado\n       *[other] { $count } rastreadores bloqueados\n    }"
+      "antes": "    .tooltiptext = Información sobre la navegación privada",
+      "despues": "    .tooltiptext = Información de la navegación privada"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "identity-ev-owner-label2",
-      "texto": "identity-ev-owner-label2 = Certificado emitido para"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "identity-verifier-label2",
-      "texto": "identity-verifier-label2 = Verificado por"
+      "antes": "Certificado emitido a nombre de",
+      "despues": "Certificado emitido para"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "identity-description-tls-key-logging-heading",
-      "texto": "identity-description-tls-key-logging-heading = Puede que tu conexión no sea privada"
+      "antes": "Puede que su conexión no sea privada",
+      "despues": "Puede que tu conexión no sea privada"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "identity-description-tls-key-logging-message",
-      "texto": "identity-description-tls-key-logging-message = Puede que una aplicación o un servicio vea tu tráfico cifrado con este sitio."
+      "antes": "Una aplicación o servicio puede ver el tráfico cifrado de este sitio.",
+      "despues": "Puede que una aplicación o un servicio vea tu tráfico cifrado con este sitio."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "urlbar-input-dismiss-autofill",
-      "texto": "urlbar-input-dismiss-autofill =\n    .label = Descartar esta sugerencia\n    .accesskey = D"
+      "antes": "    .label = Descartar esta sugerencia\n    .accesskey = i",
+      "despues": "    .label = Descartar esta sugerencia\n    .accesskey = D"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "urlbar-input-remove-from-history",
-      "texto": "urlbar-input-remove-from-history =\n    .label = Quitar del historial\n    .accesskey = Q"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-result-explanation-last-visited-relative-2",
-      "texto": "urlbar-result-explanation-last-visited-relative-2 = Última visita: { $date }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-result-explanation-last-visited-days-weeks-months-ago",
-      "texto": "urlbar-result-explanation-last-visited-days-weeks-months-ago = Última visita: { $date }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-result-explanation-last-visited-absolute-2",
-      "texto": "urlbar-result-explanation-last-visited-absolute-2 = Última visita: { $date }"
+      "antes": "    .label = Eliminar del historial\n    .accesskey = e",
+      "despues": "    .label = Quitar del historial\n    .accesskey = Q"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "urlbar-result-explanation-bookmarked",
-      "texto": "urlbar-result-explanation-bookmarked = Guardado en marcadores el { $date }"
+      "antes": "Añadido a marcadores el { $date }",
+      "despues": "Guardado en marcadores el { $date }"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "quickactions-editpdf",
-      "texto": "quickactions-editpdf = Abrir el editor de PDF"
+      "antes": "Abrir editor de PDF",
+      "despues": "Abrir el editor de PDF"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "quickactions-cmd-editpdf",
-      "texto": "quickactions-cmd-editpdf = pdf, editar pdf"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/allTabsMenu.ftl",
-      "id": "all-tabs-menu-search-all-tabs",
-      "texto": "all-tabs-menu-search-all-tabs =\n    .label = Buscar en todas las pestañas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/allTabsMenu.ftl",
-      "id": "all-tabs-menu-close-duplicate-tabs",
-      "texto": "all-tabs-menu-close-duplicate-tabs =\n    .label = Cerrar pestañas duplicadas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/allTabsMenu.ftl",
-      "id": "all-tabs-menu-view-all-tabs",
-      "texto": "all-tabs-menu-view-all-tabs =\n    .label = Ver todas las pestañas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customizeMode.ftl",
-      "id": "customize-mode-uidensity-link",
-      "texto": "customize-mode-uidensity-link = Ajustes de densidad de la ventana"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customizeMode.ftl",
-      "id": "customize-mode-lwthemes-link-2",
-      "texto": "customize-mode-lwthemes-link-2 = Administrar temas"
+      "antes": "pdf, editar pdf, editor de pdf",
+      "despues": "pdf, editar pdf"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/appExtensionFields.ftl",
       "id": "extension-default-theme-name2",
-      "texto": "extension-default-theme-name2 = Predeterminado"
+      "antes": "Estándar",
+      "despues": "Predeterminado"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/appExtensionFields.ftl",
       "id": "extension-default-theme-description2",
-      "texto": "extension-default-theme-description2 = Los grises de { -brand-product-name }, en claro u oscuro según el sistema."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
-      "id": "themes-mode",
-      "texto": "themes-mode =\n    .aria-label = Apariencia"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
-      "id": "themes-mode-light",
-      "texto": "themes-mode-light =\n    .label = Claro"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
-      "id": "themes-mode-dark",
-      "texto": "themes-mode-dark =\n    .label = Oscuro"
+      "antes": "Un gris violáceo equilibrado y familiar para un aspecto clásico de { -brand-product-name }.",
+      "despues": "Los grises de { -brand-product-name }, en claro u oscuro según el sistema."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
       "id": "themes-mode-device",
-      "texto": "themes-mode-device =\n    .label = Sistema"
+      "antes": "    .label = Dispositivo",
+      "despues": "    .label = Sistema"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
       "id": "list-empty-get-extensions-promo-button",
-      "texto": "list-empty-get-extensions-promo-button = Buscar tu primera extensión"
+      "antes": "Encontrar su primera extensión",
+      "despues": "Buscar tu primera extensión"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
       "id": "list-empty-get-extensions-promo",
-      "texto": "list-empty-get-extensions-promo =\n    .heading = Con pocas extensiones se llega lejos\n    .message = Hay extensiones para concentrarte, cuidar tu privacidad y más."
+      "antes": "    .heading = Unas pocas extensiones marcan la diferencia\n    .message = Tenemos recomendaciones para ayudarle a mejorar la concentración, la privacidad y mucho más.",
+      "despues": "    .heading = Con pocas extensiones se llega lejos\n    .message = Hay extensiones para concentrarte, cuidar tu privacidad y más."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-features-cta",
-      "texto": "about-pdf-features-cta =\n    .label = Ver las herramientas de PDF"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-features-header",
-      "texto": "about-pdf-features-header = Herramientas de PDF de { -brand-short-name }"
+      "antes": "    .label = Explorar herramientas de PDF",
+      "despues": "    .label = Ver las herramientas de PDF"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-features-intro",
-      "texto": "about-pdf-features-intro = Lee, marca y firma PDF sin salir del navegador. Sencillo, gratuito y sin enviar nada fuera de tu equipo."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-features-back",
-      "texto": "about-pdf-features-back =\n    .label = Atrás"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-feature-organize-heading",
-      "texto": "about-pdf-feature-organize-heading = Organizar páginas"
+      "antes": "Lea, anote y firme archivos PDF justo donde navega. Es sencillo, gratuito y privado.",
+      "despues": "Lee, marca y firma PDF sin salir del navegador. Sencillo, gratuito y sin enviar nada fuera de tu equipo."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-organize-description",
-      "texto": "about-pdf-feature-organize-description = Reordena, quita, combina y exporta páginas."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-feature-signatures-heading",
-      "texto": "about-pdf-feature-signatures-heading = Guardar firmas"
+      "antes": "Reordene, elimine, fusione y exporte páginas.",
+      "despues": "Reordena, quita, combina y exporta páginas."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-signatures-description",
-      "texto": "about-pdf-feature-signatures-description = Crea varias firmas y añádelas a formularios."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-feature-comments-heading",
-      "texto": "about-pdf-feature-comments-heading = Añadir notas"
+      "antes": "Cree varias firmas y añádalas a formularios.",
+      "despues": "Crea varias firmas y añádelas a formularios."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-comments-description",
-      "texto": "about-pdf-feature-comments-description = Deja comentarios y recordatorios mientras lees."
+      "antes": "Deje comentarios y recordatorios mientras lee.",
+      "despues": "Deja comentarios y recordatorios mientras lees."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-annotate-heading",
-      "texto": "about-pdf-feature-annotate-heading = Marcar los PDF"
+      "antes": "Anotar PDF",
+      "despues": "Marcar los PDF"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-annotate-description",
-      "texto": "about-pdf-feature-annotate-description = Añade texto, resaltados y dibujos."
+      "antes": "Añada texto, resaltados y dibujos.",
+      "despues": "Añade texto, resaltados y dibujos."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-images-heading",
-      "texto": "about-pdf-feature-images-heading = Imágenes accesibles"
+      "antes": "Subir imágenes accesibles",
+      "despues": "Imágenes accesibles"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-images-description",
-      "texto": "about-pdf-feature-images-description = Añade texto alternativo para que las imágenes lleguen a más personas."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-feature-view-heading",
-      "texto": "about-pdf-feature-view-heading = Elegir la vista"
+      "antes": "Añada texto alternativo para que las imágenes sean accesibles para más personas.",
+      "despues": "Añade texto alternativo para que las imágenes lleguen a más personas."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-view-description",
-      "texto": "about-pdf-feature-view-description = Desplázate en vertical u horizontal, o cambia la disposición de las páginas."
+      "antes": "Desplácese vertical u horizontalmente, o cambie el diseño de las páginas.",
+      "despues": "Desplázate en vertical u horizontal, o cambia la disposición de las páginas."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-presentation-heading",
-      "texto": "about-pdf-feature-presentation-heading = Presentar a pantalla completa"
+      "antes": "Presentar PDF a pantalla completa",
+      "despues": "Presentar a pantalla completa"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-presentation-description",
-      "texto": "about-pdf-feature-presentation-description = Muestra una vista limpia en el modo presentación."
+      "antes": "Comparta una vista limpia en el modo presentación.",
+      "despues": "Muestra una vista limpia en el modo presentación."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-details-heading",
-      "texto": "about-pdf-feature-details-heading = Encontrar los detalles antes"
+      "antes": "Encontrar detalles más rápido",
+      "despues": "Encontrar los detalles antes"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
       "id": "about-pdf-feature-details-description",
-      "texto": "about-pdf-feature-details-description = Usa el índice, los adjuntos y las propiedades para moverte por el PDF."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/about/aboutPDF.ftl",
-      "id": "about-pdf-file-picker-title",
-      "texto": "about-pdf-file-picker-title = Abrir PDF"
+      "antes": "Use esquemas, adjuntos y propiedades para moverse por los PDF.",
+      "despues": "Usa el índice, los adjuntos y las propiedades para moverte por el PDF."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-dns-not-found-hint-check-network-2",
-      "texto": "neterror-dns-not-found-hint-check-network-2 = Comprueba tu conexión de red."
+      "antes": "Compruebe su conexión de red.",
+      "despues": "Comprueba tu conexión de red."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-dns-not-found-hint-firewall-2",
-      "texto": "neterror-dns-not-found-hint-firewall-2 = Comprueba que { -brand-short-name } tiene permiso para acceder a internet (puede que tengas conexión, pero detrás de un cortafuegos)."
+      "antes": "Compruebe que { -brand-short-name } tiene permiso para acceder a la web (puede que esté conectado pero detrás de un firewall).",
+      "despues": "Comprueba que { -brand-short-name } tiene permiso para acceder a internet (puede que tengas conexión, pero detrás de un cortafuegos)."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-sslkeylogging-warning",
-      "texto": "neterror-sslkeylogging-warning =\n    .heading = Puede que tu conexión no sea privada\n    .message = Puede que una aplicación o un servicio vea tu tráfico cifrado con este sitio."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/neterror/netError.ftl",
-      "id": "neterror-search-cta-title",
-      "texto": "neterror-search-cta-title = No se puede acceder a este sitio"
+      "antes": "    .heading = Puede que su conexión no sea privada\n    .message = Una aplicación o servicio puede ver el tráfico cifrado de este sitio.",
+      "despues": "    .heading = Puede que tu conexión no sea privada\n    .message = Puede que una aplicación o un servicio vea tu tráfico cifrado con este sitio."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-intro2",
-      "texto": "neterror-search-cta-intro2 = No se ha podido conectar con el servidor de <strong>{ $hostname }</strong>."
+      "antes": "No se ha podido conectar con el servidor <strong>{ $hostname }</strong>.",
+      "despues": "No se ha podido conectar con el servidor de <strong>{ $hostname }</strong>."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-things-to-try",
-      "texto": "neterror-search-cta-things-to-try = Prueba esto:"
+      "antes": "Pruebe estos pasos:",
+      "despues": "Prueba esto:"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-hint-check-address",
-      "texto": "neterror-search-cta-hint-check-address = Revisa la dirección de la web"
+      "antes": "Compruebe la dirección del sitio web",
+      "despues": "Revisa la dirección de la web"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-hint-search",
-      "texto": "neterror-search-cta-hint-search = Busca el sitio en internet"
+      "antes": "Busque en la web para encontrar el sitio",
+      "despues": "Busca el sitio en internet"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-hint-search-query",
-      "texto": "neterror-search-cta-hint-search-query = Busca <strong>«{ $query }»</strong> en internet"
+      "antes": "Busque <strong>“{ $query }”</strong> en la web",
+      "despues": "Busca <strong>«{ $query }»</strong> en internet"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-offline",
-      "texto": "neterror-search-cta-offline = Parece que no tienes conexión. Vuelve a intentarlo cuando la tengas."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/neterror/netError.ftl",
-      "id": "neterror-search-cta-error-code",
-      "texto": "neterror-search-cta-error-code = Código de error: { $error }"
+      "antes": "Parece que no tiene conexión. Vuelva a conectarse e inténtelo de nuevo.",
+      "despues": "Parece que no tienes conexión. Vuelve a intentarlo cuando la tengas."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-learn-more",
-      "texto": "neterror-search-cta-learn-more = Más información"
+      "antes": "Saber más",
+      "despues": "Más información"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/neterror/netError.ftl",
       "id": "neterror-search-cta-search-button",
-      "texto": "neterror-search-cta-search-button =\n    .label = Buscar\n    .accesskey = B\n    .tooltiptext = Abre los resultados en una pestaña nueva"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/neterror/netError.ftl",
-      "id": "neterror-search-cta-reload-button",
-      "texto": "neterror-search-cta-reload-button =\n    .label = Recargar\n    .accesskey = R"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-sidebar",
-      "texto": "customkeys-sidebar =\n    .aria-label = Barra lateral"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-title-heading",
-      "texto": "customkeys-title-heading =\n    .heading = Atajos de teclado"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-search-input",
-      "texto": "customkeys-search-input =\n    .aria-label = Buscar atajos\n    .placeholder = Buscar atajos"
+      "antes": "    .label = Buscar\n    .tooltiptext = Abre los resultados de búsqueda en una pestaña nueva\n    .accesskey = B",
+      "despues": "    .label = Buscar\n    .accesskey = B\n    .tooltiptext = Abre los resultados en una pestaña nueva"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-description",
-      "texto": "customkeys-description = Elige cómo moverte por { -brand-short-name } con el teclado."
+      "antes": "Controle cómo se mueve e interactúa con { -brand-short-name }.",
+      "despues": "Elige cómo moverte por { -brand-short-name } con el teclado."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-support-link-text",
-      "texto": "customkeys-support-link-text = Más información"
+      "antes": "Saber más",
+      "despues": "Más información"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-reset-all-button",
-      "texto": "customkeys-reset-all-button = Restaurar los predeterminados"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-key-unchangeable",
-      "texto": "customkeys-key-unchangeable = (no se puede cambiar)"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-shortcut-unassigned",
-      "texto": "customkeys-shortcut-unassigned =\n    .placeholder = Añadir atajo"
+      "antes": "Restaurar predeterminados",
+      "despues": "Restaurar los predeterminados"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-shortcut-input",
-      "texto": "customkeys-shortcut-input = Atajo de: { $keyLabel }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-key-edit",
-      "texto": "customkeys-key-edit =\n    .aria-label = Editar\n    .tooltiptext = Editar"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-key-reset",
-      "texto": "customkeys-key-reset =\n    .aria-label = Restaurar\n    .tooltiptext = Restaurar"
+      "antes": "Atajo para: { $keyLabel }",
+      "despues": "Atajo de: { $keyLabel }"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-conflict-confirm-title",
-      "texto": "customkeys-conflict-confirm-title = ¿Quitar el otro atajo?"
+      "antes": "¿Eliminar otro atajo?",
+      "despues": "¿Quitar el otro atajo?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-conflict-confirm-body",
-      "texto": "customkeys-conflict-confirm-body = Esta tecla ya la usa «{ $conflict }»."
+      "antes": "“{ $conflict }” ya usa esta tecla.",
+      "despues": "Esta tecla ya la usa «{ $conflict }»."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-conflict-confirm-button-confirm",
-      "texto": "customkeys-conflict-confirm-button-confirm = Usarla igualmente"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-conflict-confirm-button-cancel",
-      "texto": "customkeys-conflict-confirm-button-cancel = Cancelar"
+      "antes": "Usar de todos modos",
+      "despues": "Usarla igualmente"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-conflict-unusable-title",
-      "texto": "customkeys-conflict-unusable-title = No se puede usar esta tecla"
+      "antes": "No se puede usar la tecla",
+      "despues": "No se puede usar esta tecla"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-conflict-unusable-body",
-      "texto": "customkeys-conflict-unusable-body = Esta tecla ya la usa «{ $conflict }» y no se puede usar."
+      "antes": "“{ $conflict }” ya usa esta tecla y no se puede utilizar.",
+      "despues": "Esta tecla ya la usa «{ $conflict }» y no se puede usar."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-reset-all-confirm-title",
-      "texto": "customkeys-reset-all-confirm-title = ¿Restaurar los predeterminados?"
+      "antes": "¿Restaurar predeterminados?",
+      "despues": "¿Restaurar los predeterminados?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-reset-all-confirm-body",
-      "texto": "customkeys-reset-all-confirm-body = Se quitarán los atajos de teclado que hayas cambiado."
+      "antes": "Se eliminarán todos los atajos de teclado personalizados que haya creado.",
+      "despues": "Se quitarán los atajos de teclado que hayas cambiado."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/customkeys.ftl",
       "id": "customkeys-reset-all-confirm-button-confirm",
-      "texto": "customkeys-reset-all-confirm-button-confirm = Restaurar los predeterminados"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/customkeys.ftl",
-      "id": "customkeys-reset-all-confirm-button-cancel",
-      "texto": "customkeys-reset-all-confirm-button-cancel = Cancelar"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-more-options",
-      "texto": "autocomplete-more-options = Más opciones"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-more-options-for-entry",
-      "texto": "autocomplete-more-options-for-entry = Más opciones para { $entry }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-edit-password",
-      "texto": "autocomplete-edit-password = Editar esta contraseña"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-password",
-      "texto": "autocomplete-delete-password = Eliminar esta contraseña"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-edit-address",
-      "texto": "autocomplete-edit-address = Editar esta dirección"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-address",
-      "texto": "autocomplete-delete-address = Eliminar esta dirección"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-address-entry",
-      "texto": "autocomplete-delete-address-entry = Eliminar la dirección { $entry }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-edit-payment-method",
-      "texto": "autocomplete-edit-payment-method = Editar este método de pago"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-payment-method",
-      "texto": "autocomplete-delete-payment-method = Eliminar este método de pago"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-payment-method-entry",
-      "texto": "autocomplete-delete-payment-method-entry = Eliminar el método de pago { $entry }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-entry",
-      "texto": "autocomplete-delete-entry = Eliminar"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-form-history-entry2",
-      "texto": "autocomplete-delete-form-history-entry2 = Eliminar { $entry } del historial de formularios"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-password-title",
-      "texto": "autocomplete-delete-password-title = ¿Eliminar la contraseña?"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-address-title",
-      "texto": "autocomplete-delete-address-title = ¿Eliminar la dirección?"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-payment-method-title",
-      "texto": "autocomplete-delete-payment-method-title = ¿Eliminar el método de pago?"
+      "antes": "Restaurar predeterminados",
+      "despues": "Restaurar los predeterminados"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
       "id": "autocomplete-remove-record-message",
-      "texto": "autocomplete-remove-record-message = No se puede deshacer."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-delete-record-button",
-      "texto": "autocomplete-delete-record-button = Eliminar"
+      "antes": "No puede deshacer esta acción.",
+      "despues": "No se puede deshacer."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
       "id": "autocomplete-remove-password-os-auth-dialog-message-win",
-      "texto": "autocomplete-remove-password-os-auth-dialog-message-win = Para eliminar la contraseña, introduce las credenciales de inicio de sesión de Windows. Así se protegen tus cuentas."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-remove-password-os-auth-dialog-message-macosx",
-      "texto": "autocomplete-remove-password-os-auth-dialog-message-macosx = eliminar la contraseña guardada"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/main-window/autocomplete.ftl",
-      "id": "autocomplete-remove-password-os-auth-dialog-caption",
-      "texto": "autocomplete-remove-password-os-auth-dialog-caption = { -brand-full-name }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/pictureinpicture/pictureinpicture.ftl",
-      "id": "pictureinpicture-playback-rate-btn",
-      "texto": "pictureinpicture-playback-rate-btn =\n    .aria-label = Velocidad de reproducción\n    .tooltip = Velocidad de reproducción"
+      "antes": "Para eliminar su contraseña, introduzca sus credenciales de inicio de sesión de Windows. Esto ayuda a proteger la seguridad de sus cuentas.",
+      "despues": "Para eliminar la contraseña, introduce las credenciales de inicio de sesión de Windows. Así se protegen tus cuentas."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/pictureinpicture/pictureinpicture.ftl",
       "id": "pictureinpicture-playback-rate-panel-accessible",
-      "texto": "pictureinpicture-playback-rate-panel-accessible = Ajustes de la velocidad de reproducción"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/pictureinpicture/pictureinpicture.ftl",
-      "id": "pictureinpicture-playback-rate-label",
-      "texto": "pictureinpicture-playback-rate-label = Velocidad de reproducción"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/pictureinpicture/pictureinpicture.ftl",
-      "id": "pictureinpicture-playback-rate-value",
-      "texto": "pictureinpicture-playback-rate-value = { NUMBER($rate) }×"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/pictureinpicture/pictureinpicture.ftl",
-      "id": "pictureinpicture-playback-rate-preset",
-      "texto": "pictureinpicture-playback-rate-preset = { NUMBER($rate, minimumFractionDigits: 1) }×"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-second-label",
-      "texto": "time-spinner-second-label =\n    .aria-label = Segundo"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-millisecond-label",
-      "texto": "time-spinner-millisecond-label =\n    .aria-label = Milisegundo"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-second-previous",
-      "texto": "time-spinner-second-previous =\n    .aria-label = Segundo anterior"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-second-next",
-      "texto": "time-spinner-second-next =\n    .aria-label = Segundo siguiente"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-millisecond-previous",
-      "texto": "time-spinner-millisecond-previous =\n    .aria-label = Milisegundo anterior"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/datetimepicker.ftl",
-      "id": "time-spinner-millisecond-next",
-      "texto": "time-spinner-millisecond-next =\n    .aria-label = Milisegundo siguiente"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
-      "id": "download-ui-confirm-cancel-button",
-      "texto": "download-ui-confirm-cancel-button = Cancelar"
+      "antes": "Ajustes de velocidad de reproducción",
+      "despues": "Ajustes de la velocidad de reproducción"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-quit-title",
-      "texto": "download-ui-confirm-quit-title =\n    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y salir de { -brand-short-name }?\n       *[other] ¿Detener { $downloadsCount } descargas y salir de { -brand-short-name }?\n    }"
+      "antes": "    { PLATFORM() ->\n        [windows]\n            { $downloadsCount ->\n                [1] ¿Detener una descarga y salir de { -brand-short-name }?\n               *[other] ¿Detener { $downloadsCount } descargas y salir de { -brand-short-name }?\n            }\n       *[other]\n            { $downloadsCount ->\n                [1] ¿Detener una descarga y salir de { -brand-short-name }?\n               *[other] ¿Detener { $downloadsCount } descargas y salir de { -brand-short-name }?\n            }\n    }",
+      "despues": "    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y salir de { -brand-short-name }?\n       *[other] ¿Detener { $downloadsCount } descargas y salir de { -brand-short-name }?\n    }"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-quit-message",
-      "texto": "download-ui-confirm-quit-message = { -brand-short-name } intentará reanudar las descargas cuando vuelvas a abrirlo, pero puede que se pierda lo que llevan descargado."
+      "antes": "{ -brand-short-name } intentará reanudar las descargas cuando se vuelva a abrir, pero puede que se pierda el progreso.",
+      "despues": "{ -brand-short-name } intentará reanudar las descargas cuando vuelvas a abrirlo, pero puede que se pierda lo que llevan descargado."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-quit-button",
-      "texto": "download-ui-confirm-quit-button = Salir de { -brand-short-name }"
+      "antes": "download-ui-confirm-quit-button =\n    { PLATFORM() ->\n        [windows] Salir de { -brand-short-name }\n       *[other] Salir de { -brand-short-name }\n    }",
+      "despues": "download-ui-confirm-quit-button = Salir de { -brand-short-name }"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-offline-title",
-      "texto": "download-ui-confirm-offline-title =\n    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y pasar al modo sin conexión?\n       *[other] ¿Detener { $downloadsCount } descargas y pasar al modo sin conexión?\n    }"
+      "antes": "    { $downloadsCount ->\n        [1] ¿Detener una descarga y trabajar sin conexión?\n       *[other] ¿Detener { $downloadsCount } descargas y trabajar sin conexión?\n    }",
+      "despues": "    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y pasar al modo sin conexión?\n       *[other] ¿Detener { $downloadsCount } descargas y pasar al modo sin conexión?\n    }"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-offline-message",
-      "texto": "download-ui-confirm-offline-message = { -brand-short-name } intentará reanudar las descargas cuando vuelvas a tener conexión, pero puede que se pierda lo que llevan descargado."
+      "antes": "{ -brand-short-name } intentará reanudar las descargas cuando vuelva a estar conectado, pero puede que se pierda el progreso.",
+      "despues": "{ -brand-short-name } intentará reanudar las descargas cuando vuelvas a tener conexión, pero puede que se pierda lo que llevan descargado."
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-offline-button",
-      "texto": "download-ui-confirm-offline-button = Pasar al modo sin conexión"
+      "antes": "Trabajar sin conexión",
+      "despues": "Pasar al modo sin conexión"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-private-browsing-title",
-      "texto": "download-ui-confirm-private-browsing-title =\n    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y cerrar esta ventana privada?\n       *[other] ¿Detener { $downloadsCount } descargas y cerrar esta ventana privada?\n    }"
+      "antes": "    { $downloadsCount ->\n        [1] ¿Detener una descarga y cerrar esta ventana privada?\n       *[other] ¿Detener { $downloadsCount } descargas y cerrar esta ventana privada?\n    }",
+      "despues": "    { $downloadsCount ->\n        [1] ¿Detener 1 descarga y cerrar esta ventana privada?\n       *[other] ¿Detener { $downloadsCount } descargas y cerrar esta ventana privada?\n    }"
     },
     {
       "idioma": "es-ES",
       "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
       "id": "download-ui-confirm-private-browsing-message",
-      "texto": "download-ui-confirm-private-browsing-message =\n    { $downloadsCount ->\n        [1] No podrás reanudar esta descarga.\n       *[other] No podrás reanudar estas descargas.\n    }"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/downloads/downloadUI.ftl",
-      "id": "download-ui-confirm-private-browsing-button",
-      "texto": "download-ui-confirm-private-browsing-button = Cerrar ventana"
+      "antes": "    { $downloadsCount ->\n        [1] No podrá reanudar esta descarga.\n       *[other] No podrá reanudar estas descargas.\n    }",
+      "despues": "    { $downloadsCount ->\n        [1] No podrás reanudar esta descarga.\n       *[other] No podrás reanudar estas descargas.\n    }"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/firefoxView.ftl",
       "id": "firefoxview-history-empty-header-2",
-      "texto": "firefoxview-history-empty-header-2 = Tu historial empieza aquí"
+      "antes": "Su recorrido de navegación empieza aquí",
+      "despues": "Tu historial empieza aquí"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/firefoxView.ftl",
       "id": "firefoxview-history-empty-description-2",
-      "texto": "firefoxview-history-empty-description-2 = Las páginas que visites aparecerán aquí. Elige qué se recuerda en los <a data-l10n-name=\"history-settings-url\">ajustes</a>."
+      "antes": "A medida que visite páginas, su historial aparecerá aquí. Controle lo que se recuerda en los <a data-l10n-name=\"history-settings-url\">ajustes</a>.",
+      "despues": "Las páginas que visites aparecerán aquí. Elige qué se recuerda en los <a data-l10n-name=\"history-settings-url\">ajustes</a>."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/firefoxView.ftl",
       "id": "firefoxview-dont-remember-history-empty-header-3",
-      "texto": "firefoxview-dont-remember-history-empty-header-3 = No se está guardando tu historial"
+      "antes": "No queda constancia de su actividad",
+      "despues": "No se está guardando tu historial"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/firefoxView.ftl",
       "id": "firefoxview-dont-remember-history-empty-description-2",
-      "texto": "firefoxview-dont-remember-history-empty-description-2 = { -brand-short-name } no guarda tu historial ahora mismo. Puedes cambiarlo cuando quieras en los <a data-l10n-name=\"history-settings-url-two\">ajustes</a>."
+      "antes": "{ -brand-short-name } no está guardando su historial en este momento. Cámbielo cuando quiera en los <a data-l10n-name=\"history-settings-url-two\">ajustes</a>.",
+      "despues": "{ -brand-short-name } no guarda tu historial ahora mismo. Puedes cambiarlo cuando quieras en los <a data-l10n-name=\"history-settings-url-two\">ajustes</a>."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "bookmark-panel-save-button2",
-      "texto": "bookmark-panel-save-button2 =\n    .label = Guardar\n    .accesskey = G"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "tabs-toolbar-list-all-tabs-2",
-      "texto": "tabs-toolbar-list-all-tabs-2 =\n    .label = Buscar y administrar pestañas\n    .tooltiptext = Buscar y administrar pestañas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-menuitem-paste-and-search",
-      "texto": "urlbar-menuitem-paste-and-search =\n    .label = Pegar y buscar\n    .accesskey = b"
+      "antes": "    .label = Guardar\n    .accesskey = a",
+      "despues": "    .label = Guardar\n    .accesskey = G"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "urlbar-addons-shortcut-moved-title",
-      "texto": "urlbar-addons-shortcut-moved-title = { $searchTabsShortcut } ahora busca en las pestañas"
+      "antes": "{ $searchTabsShortcut } ahora busca pestañas",
+      "despues": "{ $searchTabsShortcut } ahora busca en las pestañas"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "urlbar-addons-shortcut-moved-description",
-      "texto": "urlbar-addons-shortcut-moved-description = Para abrir las extensiones y los temas, usa { $addonsShortcut }."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-addons-shortcut-moved-change-shortcuts",
-      "texto": "urlbar-addons-shortcut-moved-change-shortcuts = Administrar atajos"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/browser.ftl",
-      "id": "urlbar-addons-shortcut-moved-dismiss",
-      "texto": "urlbar-addons-shortcut-moved-dismiss = Entendido"
+      "antes": "Para abrir extensiones y temas, use { $addonsShortcut }.",
+      "despues": "Para abrir las extensiones y los temas, usa { $addonsShortcut }."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "reset-pbm-panel-description3",
-      "texto": "reset-pbm-panel-description3 = Esto borra el historial y las cookies, y cierra tus sesiones en los sitios. Tus ventanas privadas se cerrarán y se abrirá una nueva."
+      "antes": "Esto borra el historial y las cookies, y cierra su sesión en los sitios. Sus ventanas privadas se cerrarán y se abrirá una nueva.",
+      "despues": "Esto borra el historial y las cookies, y cierra tus sesiones en los sitios. Tus ventanas privadas se cerrarán y se abrirá una nueva."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "addressbar-navigation-group",
-      "texto": "addressbar-navigation-group =\n    .label = Navegación por la barra de direcciones"
+      "antes": "    .label = Navegación en la barra de direcciones",
+      "despues": "    .label = Navegación por la barra de direcciones"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "addressbar-skip-result-menu-on-tab",
-      "texto": "addressbar-skip-result-menu-on-tab =\n    .label = Saltar el menú de resultados al mover el foco con la tecla Tab"
+      "antes": "    .label = Omitir el menú de resultados al usar la tecla Tab para mover el foco",
+      "despues": "    .label = Saltar el menú de resultados al mover el foco con la tecla Tab"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "permissions-allow-app-links",
-      "texto": "permissions-allow-app-links =\n    .label = Permitir que los sitios pidan abrir enlaces de aplicaciones\n    .accesskey = d"
+      "antes": "    .label = Permitir que los sitios pidan abrir enlaces de aplicaciones.\n    .accesskey = P",
+      "despues": "    .label = Permitir que los sitios pidan abrir enlaces de aplicaciones\n    .accesskey = d"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "permissions-app-links-manage-button",
-      "texto": "permissions-app-links-manage-button =\n    .label = Administrar sitios bloqueados\n    .accesskey = b"
+      "antes": "    .label = Administrar sitios bloqueados\n    .accesskey = A",
+      "despues": "    .label = Administrar sitios bloqueados\n    .accesskey = b"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "settings-keyboard-shortcuts-addressbar-link",
-      "texto": "settings-keyboard-shortcuts-addressbar-link =\n    .label = Personalizar la barra de direcciones en Buscar"
+      "antes": "    .label = Personalizar los ajustes de la barra de direcciones en Buscar",
+      "despues": "    .label = Personalizar la barra de direcciones en Buscar"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/permissions.ftl",
       "id": "permissions-site-app-links-window",
-      "texto": "permissions-site-app-links-window =\n    .title = Ajustes - Sitios bloqueados para enlaces de aplicaciones\n    .style = { permissions-window2.style }"
+      "antes": "    .style = { permissions-window2.style }\n    .title = Ajustes - Sitios bloqueados para enlaces de aplicaciones",
+      "despues": "    .title = Ajustes - Sitios bloqueados para enlaces de aplicaciones\n    .style = { permissions-window2.style }"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/permissions.ftl",
       "id": "permissions-site-app-links-desc",
-      "texto": "permissions-site-app-links-desc = Estos sitios no pueden pedir que se abran enlaces de aplicaciones, como los de correo (mailto:). Quita un sitio para que pueda volver a pedirlo."
+      "antes": "Estos sitios tienen bloqueado pedir abrir enlaces de aplicaciones, como los de correo electrónico (mailto:). Elimine un sitio para permitir que vuelva a preguntar.",
+      "despues": "Estos sitios no pueden pedir que se abran enlaces de aplicaciones, como los de correo (mailto:). Quita un sitio para que pueda volver a pedirlo."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/sidebar.ftl",
       "id": "sidebar-history-sort-option-most-visited",
-      "texto": "sidebar-history-sort-option-most-visited =\n    .label = Más visitadas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "toolkit/toolkit/global/mozPromo.ftl",
-      "id": "moz-promo-close-button",
-      "texto": "moz-promo-close-button =\n    .aria-label = Cerrar\n    .title = Cerrar"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/miniWindow.ftl",
-      "id": "mini-window-close-button",
-      "texto": "mini-window-close-button =\n    .label = Cerrar\n    .tooltiptext = Cerrar"
+      "antes": "    .label = Más visitados",
+      "despues": "    .label = Más visitadas"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-restore-button",
-      "texto": "mini-window-restore-button =\n    .label = Devolver la pestaña\n    .tooltiptext = Devolver la pestaña"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/miniWindow.ftl",
-      "id": "mini-window-audio-mute",
-      "texto": "mini-window-audio-mute =\n    .label = Silenciar pestaña\n    .tooltiptext = Silenciar pestaña"
+      "antes": "    .label = Devolver pestaña\n    .tooltiptext = Devolver pestaña",
+      "despues": "    .label = Devolver la pestaña\n    .tooltiptext = Devolver la pestaña"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-audio-unmute",
-      "texto": "mini-window-audio-unmute =\n    .label = Activar sonido de la pestaña\n    .tooltiptext = Activar sonido de la pestaña"
+      "antes": "    .label = Restaurar sonido en pestaña\n    .tooltiptext = Restaurar sonido en pestaña",
+      "despues": "    .label = Activar sonido de la pestaña\n    .tooltiptext = Activar sonido de la pestaña"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "screenshots-component-mini-window-button",
-      "texto": "screenshots-component-mini-window-button = Pasar a una miniventana\n    .title = Pasar a una miniventana\n    .aria-label = Pasar a una miniventana"
+      "antes": "Mover a Mini ventana\n    .aria-label = Mover a Mini ventana\n    .title = Mover a Mini ventana",
+      "despues": "Pasar a una miniventana\n    .title = Pasar a una miniventana\n    .aria-label = Pasar a una miniventana"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "screenshots-component-mini-window-cancel-button",
-      "texto": "screenshots-component-mini-window-cancel-button = Cancelar\n    .title =\n        { PLATFORM() ->\n            [macos] Cancelar (esc)\n           *[other] Cancelar (Esc)\n        }\n    .aria-label = Cancelar"
+      "antes": "    .aria-label = Cancelar\n    .title =\n        { PLATFORM() ->\n            [macos] Cancelar (esc)\n           *[other] Cancelar (Esc)\n        }",
+      "despues": "    .title =\n        { PLATFORM() ->\n            [macos] Cancelar (esc)\n           *[other] Cancelar (Esc)\n        }\n    .aria-label = Cancelar"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "screenshots-component-reselect-button",
-      "texto": "screenshots-component-reselect-button = Empezar de nuevo\n    .title = Empezar de nuevo\n    .aria-label = Empezar de nuevo"
+      "antes": "    .aria-label = Empezar de nuevo\n    .title = Empezar de nuevo",
+      "despues": "    .title = Empezar de nuevo\n    .aria-label = Empezar de nuevo"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "toolbar-button-mini-window",
-      "texto": "toolbar-button-mini-window =\n    .label = Miniventana\n    .tooltiptext = Usar una miniventana"
+      "antes": "    .label = Mini ventana\n    .tooltiptext = Usar Mini ventana",
+      "despues": "    .label = Miniventana\n    .tooltiptext = Usar una miniventana"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "main-context-menu-use-mini-window",
-      "texto": "main-context-menu-use-mini-window =\n    .label = Pasar una parte a una miniventana\n    .accesskey = m"
+      "antes": "    .label = Mover sección a Mini ventana\n    .accesskey = v",
+      "despues": "    .label = Pasar una parte a una miniventana\n    .accesskey = m"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "move-to-mini-window",
-      "texto": "move-to-mini-window =\n    .label =\n        { $tabCount ->\n            [1] Pasar a una miniventana\n           *[other] Pasar a miniventanas\n        }\n    .accesskey = i"
+      "antes": "    .label =\n        { $tabCount ->\n            [1] Mover a Mini ventana\n           *[other] Mover a Mini ventanas\n        }\n    .accesskey = M",
+      "despues": "    .label =\n        { $tabCount ->\n            [1] Pasar a una miniventana\n           *[other] Pasar a miniventanas\n        }\n    .accesskey = i"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-overlay-header",
-      "texto": "mini-window-overlay-header = Elige la parte de la página que quieres tener a la vista"
+      "antes": "Seleccione la parte de la página que desea mantener visible",
+      "despues": "Elige la parte de la página que quieres tener a la vista"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-overlay-instructions",
-      "texto": "mini-window-overlay-instructions = Arrastra o haz clic para elegir la zona que pasará a una miniventana. Se quedará encima mientras navegas."
+      "antes": "Arrastre o haga clic para seleccionar un área que mover a una Mini ventana. Permanecerá encima mientras navega.",
+      "despues": "Arrastra o haz clic para elegir la zona que pasará a una miniventana. Se quedará encima mientras navegas."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-panel-header",
-      "texto": "mini-window-panel-header = Elige qué pasar a una miniventana"
+      "antes": "Elija qué mover a una Mini ventana",
+      "despues": "Elige qué pasar a una miniventana"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-panel-move-selection",
-      "texto": "mini-window-panel-move-selection = Pasar la selección"
+      "antes": "Mover selección",
+      "despues": "Pasar la selección"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/miniWindow.ftl",
       "id": "mini-window-panel-move-full-tab",
-      "texto": "mini-window-panel-move-full-tab = Pasar la pestaña entera"
+      "antes": "Mover pestaña completa",
+      "despues": "Pasar la pestaña entera"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-heading2",
-      "texto": "restart-required-heading2 = { -brand-short-name } necesita reiniciarse un momento"
+      "antes": "Lo sentimos, { -brand-short-name } necesita reiniciarse rápidamente",
+      "despues": "{ -brand-short-name } necesita reiniciarse un momento"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-intro2",
-      "texto": "restart-required-intro2 = { -brand-short-name } tiene que terminar una actualización. Reinicia para que siga seguro y funcione bien."
+      "antes": "{ -brand-short-name } necesita terminar una actualización. Reinicie para que todo siga funcionando de forma segura y fluida.",
+      "despues": "{ -brand-short-name } tiene que terminar una actualización. Reinicia para que siga seguro y funcione bien."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "window-restoration-info2",
-      "texto": "window-restoration-info2 = Se volverán a abrir todas las ventanas y pestañas, salvo las privadas."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/aboutRestartRequired.ftl",
-      "id": "restart-required-why-now-question",
-      "texto": "restart-required-why-now-question = ¿Por qué ahora?"
+      "antes": "Volveremos a abrir todas las ventanas y pestañas, excepto las privadas.",
+      "despues": "Se volverán a abrir todas las ventanas y pestañas, salvo las privadas."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-why-now-answer",
-      "texto": "restart-required-why-now-answer = Pasa cuando se actualiza otro perfil u otra copia abierta de { -brand-short-name }, o cuando una actualización no puede esperar al próximo reinicio."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/aboutRestartRequired.ftl",
-      "id": "restart-required-more-details-heading",
-      "texto": "restart-required-more-details-heading = Más detalles"
+      "antes": "Esto puede ocurrir cuando se actualiza otro perfil o instancia de { -brand-short-name }, o cuando una actualización no puede esperar hasta el próximo reinicio.",
+      "despues": "Pasa cuando se actualiza otro perfil u otra copia abierta de { -brand-short-name }, o cuando una actualización no puede esperar al próximo reinicio."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-multiple-instances-question",
-      "texto": "restart-required-multiple-instances-question = ¿Por qué pasa con varios perfiles o copias de { -brand-short-name }?"
+      "antes": "¿Por qué puede ocurrir esto con varios perfiles o instancias de { -brand-short-name }?",
+      "despues": "¿Por qué pasa con varios perfiles o copias de { -brand-short-name }?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-multiple-instances-answer",
-      "texto": "restart-required-multiple-instances-answer = Si un perfil o una copia se actualiza mientras otra sigue abierta, la que está abierta puede quedarse en una versión anterior. Al reiniciar, todo queda en la misma versión."
+      "antes": "Si un perfil o instancia se actualiza mientras otro sigue abierto, el que está abierto puede quedarse en una versión anterior. Al reiniciar, todo se mantiene en la misma versión.",
+      "despues": "Si un perfil o una copia se actualiza mientras otra sigue abierta, la que está abierta puede quedarse en una versión anterior. Al reiniciar, todo queda en la misma versión."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-question",
-      "texto": "restart-required-single-instance-question = No uso varios perfiles ni copias. ¿Por qué me pasa?"
+      "antes": "No uso varios perfiles ni instancias. ¿Por qué ocurre esto?",
+      "despues": "No uso varios perfiles ni copias. ¿Por qué me pasa?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-answer",
-      "texto": "restart-required-single-instance-answer = Puede que { -brand-short-name } tenga que reiniciarse si se aplica una actualización en segundo plano mientras está abierto."
+      "antes": "Puede que sea necesario reiniciar { -brand-short-name } si se aplica una actualización en segundo plano mientras está abierto.",
+      "despues": "Puede que { -brand-short-name } tenga que reiniciarse si se aplica una actualización en segundo plano mientras está abierto."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-answer-2",
-      "texto": "restart-required-single-instance-answer-2 = Puede pasar en una sesión larga o cuando el sistema operativo actualiza { -brand-short-name }. Al reiniciar, { -brand-short-name } sigue seguro y funciona con normalidad."
+      "antes": "Esto puede ocurrir durante una sesión de navegación larga, o cuando el sistema operativo actualiza { -brand-short-name }. Al reiniciar, { -brand-short-name } se mantiene seguro y funcionando con normalidad.",
+      "despues": "Puede pasar en una sesión larga o cuando el sistema operativo actualiza { -brand-short-name }. Al reiniciar, { -brand-short-name } sigue seguro y funciona con normalidad."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-unsaved-work-question",
-      "texto": "restart-required-unsaved-work-question = ¿Puedo perder lo que no haya guardado?"
+      "antes": "¿Podría perder el trabajo no guardado?",
+      "despues": "¿Puedo perder lo que no haya guardado?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-unsaved-work-answer",
-      "texto": "restart-required-unsaved-work-answer = Puede que sí, y es frustrante. { -brand-short-name } volverá a abrir tus pestañas, pero lo que no hayas guardado dentro de las páginas, como el texto de un formulario, puede perderse. Las ventanas privadas no se vuelven a abrir, para proteger tu privacidad."
+      "antes": "Es posible, y sabemos que es frustrante. { -brand-short-name } volverá a abrir sus pestañas, pero puede que el trabajo no guardado dentro de las páginas web, como el texto de un formulario, no se restaure. Las ventanas privadas no se volverán a abrir para proteger su privacidad.",
+      "despues": "Puede que sí, y es frustrante. { -brand-short-name } volverá a abrir tus pestañas, pero lo que no hayas guardado dentro de las páginas, como el texto de un formulario, puede perderse. Las ventanas privadas no se vuelven a abrir, para proteger tu privacidad."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-fix-question",
-      "texto": "restart-required-fix-question = Esto molesta mucho. ¿Tiene arreglo?"
+      "antes": "¡Esto es muy molesto! ¿Está { -brand-short-name } trabajando en una solución?",
+      "despues": "Esto molesta mucho. ¿Tiene arreglo?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-fix-answer",
-      "texto": "restart-required-fix-answer = Sí. Hay un arreglo en marcha para que no vuelva a pasar; puedes seguirlo en el error 2072739 de Bugzilla."
+      "antes": "Sí. Sabemos que es una interrupción molesta y estamos trabajando en una solución para evitarla. Siga nuestro progreso en el bug 2072739 de Bugzilla.",
+      "despues": "Sí. Hay un arreglo en marcha para que no vuelva a pasar; puedes seguirlo en el error 2072739 de Bugzilla."
     },
     {
       "idioma": "es-ES",
-      "archivo": "browser/browser/aboutRestartRequired.ftl",
-      "id": "restart-button-label2",
-      "texto": "restart-button-label2 = Reiniciar"
+      "archivo": "toolkit/toolkit/neterror/netError.ftl",
+      "id": "neterror-loopback-refused-not-running",
+      "antes": "Compruebe que su servidor local",
+      "despues": "Comprueba que tu servidor local"
     },
     {
       "idioma": "es-ES",
-      "archivo": "browser/browser/aboutRestartRequired.ftl",
-      "id": "restart-required-see-more-button",
-      "texto": "restart-required-see-more-button = Ver más"
+      "archivo": "toolkit/toolkit/neterror/netError.ftl",
+      "id": "neterror-loopback-refused-wrong-port",
+      "antes": "compruebe que usa el puerto",
+      "despues": "comprueba que usa el puerto"
     },
     {
       "idioma": "es-ES",
-      "archivo": "browser/browser/aboutRestartRequired.ftl",
-      "id": "restart-required-see-less-button",
-      "texto": "restart-required-see-less-button = Ver menos"
+      "archivo": "toolkit/toolkit/neterror/netError.ftl",
+      "id": "neterror-loopback-refused-address",
+      "antes": "Compruebe que el servidor acepta",
+      "despues": "Comprueba que el servidor acepta"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "notifications-entry-card-header",
+      "antes": "Elija qué sitios web pueden enviar",
+      "despues": "Elige qué sitios web pueden enviar"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "notifications-website-card-header",
+      "antes": "Elija cómo pueden enviar",
+      "despues": "Elige cómo pueden enviar"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "search-keyword-warning-engine",
+      "antes": "Ha seleccionado una palabra clave que está siendo usada por \"{ $name }\". Por favor, seleccione otra.",
+      "despues": "Has elegido una palabra clave que ya usa «{ $name }». Elige otra."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "search-keyword-warning-bookmark",
+      "antes": "Ha seleccionado una palabra clave que está siendo usada por otro marcador. Por favor, seleccione otra.",
+      "despues": "Has elegido una palabra clave que ya usa otro marcador. Elige otra."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "edit-engine-name-warning-duplicate",
+      "antes": "Por favor elija otro nombre.",
+      "despues": "Elige otro nombre."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "remove-addon-engine-alert",
+      "antes": "elimine el complemento asociado",
+      "despues": "elimina el complemento asociado"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "containers-sites-card-header",
+      "antes": "Elia un contenedor para un sitio y { -brand-short-name } lo utilizará cada vez que se abra el sitio.",
+      "despues": "Elige un contenedor para un sitio y { -brand-short-name } lo usará cada vez que lo abras."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "identity-https-only-info-turn-off3",
+      "antes": "pruebe a desactivar el cambio a HTTPS",
+      "despues": "prueba a desactivar el cambio a HTTPS"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "identity-description-active-loaded-insecure",
+      "antes": "La información que comparta con este sitio",
+      "despues": "La información que compartas con este sitio"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "eme-notifications-drm-content-cdm-installing-message",
+      "antes": "Inténtelo de nuevo más tarde.",
+      "despues": "Inténtalo de nuevo más tarde."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "fire-button-panel-choose-description",
+      "antes": "Si no desea eliminarlo todo, seleccione datos específicos en su lugar.",
+      "despues": "Si no quieres eliminarlo todo, elige datos concretos."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "trustpanel-etp-description-enabled",
+      "antes": "intente desactivar las protecciones.",
+      "despues": "prueba a desactivar las protecciones."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-pin-invalid-short-prompt",
+      "antes": "Pruebe de nuevo",
+      "despues": "Prueba de nuevo"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-pin-required-prompt",
+      "antes": "Por favor, introduzca el PIN de su dispositivo.",
+      "despues": "Introduce el PIN de tu dispositivo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-uv-invalid-long-prompt",
+      "antes": "Le queda { $retriesLeft } intento. Pruebe de nuevo.",
+      "despues": "Te queda { $retriesLeft } intento. Prueba de nuevo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-uv-invalid-long-prompt",
+      "antes": "Le quedan { $retriesLeft } intentos. Pruebe de nuevo.",
+      "despues": "Te quedan { $retriesLeft } intentos. Prueba de nuevo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-uv-invalid-short-prompt",
+      "antes": "Inténtelo otra vez.",
+      "despues": "Inténtalo otra vez."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-register-direct-prompt",
+      "antes": "sobre su clave de seguridad, lo que puede afectar a su privacidad.",
+      "despues": "sobre tu clave de seguridad, lo que puede afectar a tu privacidad."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-register-direct-prompt-hint",
+      "antes": "por usted, pero el sitio web puede rechazar esta clave. Si se rechaza, puede intentarlo de nuevo.",
+      "despues": "por ti, pero el sitio web puede rechazar esta clave. Si se rechaza, puedes intentarlo de nuevo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-select-sign-result-prompt",
+      "antes": "Seleccione cuál usar o cancelar.",
+      "despues": "Elige cuál usar o cancela."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-select-device-prompt",
+      "antes": "Por favor, seleccione uno.",
+      "despues": "Elige uno."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-pin-not-set-prompt",
+      "antes": "Puede que deba establecer un PIN en su dispositivo.",
+      "despues": "Puede que tengas que establecer un PIN en tu dispositivo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/webauthnDialog.ftl",
+      "id": "webauthn-already-registered-prompt",
+      "antes": "Pruebe con un dispositivo diferente.",
+      "despues": "Prueba con un dispositivo diferente."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/extensions.ftl",
+      "id": "webext-perms-sideload-text",
+      "antes": "Otro programa en su equipo ha instalado un complemento que puede afectar a su navegador. Revise los permisos que solicita este complemento y elija Activar o Cancelar",
+      "despues": "Otro programa de tu equipo ha instalado un complemento que puede afectar a tu navegador. Revisa los permisos que solicita este complemento y elige Activar o Cancelar"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/extensions.ftl",
+      "id": "webext-perms-sideload-text-no-perms",
+      "antes": "Otro programa en su equipo ha instalado un complemento que puede afectar a su navegador. Elija Activar o Cancelar",
+      "despues": "Otro programa de tu equipo ha instalado un complemento que puede afectar a tu navegador. Elige Activar o Cancelar"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/extensions.ftl",
+      "id": "webext-perms-host-description-file-urls",
+      "antes": "en su ordenador",
+      "despues": "en tu ordenador"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-password-label",
+      "antes": "Introduzca la contraseña",
+      "despues": "Introduce la contraseña"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-password-invalid",
+      "antes": "Vuelva a intentarlo.",
+      "despues": "Vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-alt-text-add-description-description",
+      "antes": "Intente escribir 1 o 2 frases",
+      "despues": "Intenta escribir 1 o 2 frases"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-new-alt-text-error-description",
+      "antes": "Escriba su propio texto alternativo o inténtelo de nuevo más tarde.",
+      "despues": "Escribe tu propio texto alternativo o inténtalo de nuevo más tarde."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-alt-text-settings-show-dialog-description",
+      "antes": "Le ayuda a asegurarse de que todas sus imágenes tengan texto alternativo.",
+      "despues": "Te ayuda a asegurarte de que todas tus imágenes tengan texto alternativo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-type-input",
+      "antes": "aria-label = Escriba su firma",
+      "despues": "aria-label = Escribe tu firma"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-type-input",
+      "antes": "placeholder = Escriba su firma",
+      "despues": "placeholder = Escribe tu firma"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-image-browse-link",
+      "antes": "[macos] O seleccione archivos",
+      "despues": "[macos] O selecciona archivos"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-image-browse-link",
+      "antes": "*[other] O seleccione archivos",
+      "despues": "*[other] O selecciona archivos"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-save-warning-message",
+      "antes": "Elimine una para guardar más.",
+      "despues": "Elimina una para guardar más."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-image-upload-error-description",
+      "antes": "Compruebe su conexión de red o pruebe con otra imagen.",
+      "despues": "Comprueba tu conexión de red o prueba con otra imagen."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/pdfviewer/viewer.ftl",
+      "id": "pdfjs-editor-add-signature-image-no-data-error-description",
+      "antes": "Por favor, intente cargar una imagen diferente.",
+      "despues": "Intenta cargar una imagen diferente."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/handlerDialog.ftl",
+      "id": "mailto-handler-picker-window",
+      "antes": "Elija su aplicación de correo electrónico",
+      "despues": "Elige tu aplicación de correo electrónico"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/handlerDialog.ftl",
+      "id": "mailto-handler-picker-subtitle",
+      "antes": "Seleccione la aplicación que quiere usar para los enlaces de correo electrónico. Puede cambiarlo más tarde en los ajustes.",
+      "despues": "Selecciona la aplicación que quieres usar para los enlaces de correo electrónico. Puedes cambiarlo más tarde en los ajustes."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutAddons.ftl",
+      "id": "aboutaddons-themes-picker-error-message",
+      "antes": "Compruebe su conexión y vuelva a intentarlo.",
+      "despues": "Comprueba tu conexión y vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/languages.ftl",
+      "id": "browser-languages-update-error",
+      "antes": "no puede actualizar sus idiomas en este momento. Compruebe que esté conectado a internet o vuelva a intentarlo.",
+      "despues": "no puede actualizar tus idiomas en este momento. Comprueba que estés conectado a internet o vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/containers.ftl",
+      "id": "containers-site-invalid-error",
+      "antes": "Introduzca un sitio web válido y seguro",
+      "despues": "Introduce un sitio web válido y seguro"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/permissions.ftl",
+      "id": "speech-recognition-model-download-message",
+      "antes": "sale de su dispositivo. Para configurarlo, se iniciará una descarga de unos { $sizeMB } MB cuando continúe.",
+      "despues": "sale de tu dispositivo. Para configurarlo, se iniciará una descarga de unos { $sizeMB } MB cuando continúes."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/browserIcon.ftl",
+      "id": "appearance-browser-icon-entry-group",
+      "antes": "Elija un icono personalizado",
+      "despues": "Elige un icono personalizado"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/global/narrate.ftl",
+      "id": "narrate-rate-input",
+      "antes": "Elija una velocidad de narración",
+      "despues": "Elige una velocidad de narración"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/defaultBrowserNotification.ftl",
+      "id": "default-browser-guidance-notification-auto-trigger-title",
+      "antes": "Abra sus enlaces con",
+      "despues": "Abre tus enlaces con"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/defaultBrowserNotification.ftl",
+      "id": "default-browser-guidance-notification-auto-trigger-body",
+      "antes": "Elija { -brand-short-name } como su navegador predeterminado",
+      "despues": "Elige { -brand-short-name } como tu navegador predeterminado"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/chrome/mozapps/profile/profileSelection.properties",
+      "id": "profileEncryptedButPrefOff",
+      "antes": "Su perfil de %S tiene bases de datos cifradas, pero esta compilación de %S está configurada para abrirlas sin cifrar. Para evitar que el perfil se corrompa, %S no se iniciará. Active el cifrado de bases de datos en sus ajustes o en las políticas y vuelva a intentarlo.",
+      "despues": "Tu perfil de %S tiene bases de datos cifradas, pero esta compilación de %S está configurada para abrirlas sin cifrar. Para evitar que el perfil se corrompa, %S no se iniciará. Activa el cifrado de bases de datos en tus ajustes o en las políticas y vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/chrome/mozapps/profile/profileSelection.properties",
+      "id": "profileNotEncryptedButPrefOn",
+      "antes": "Su perfil de %S contiene bases de datos no cifradas, pero esta compilación de %S está configurada para requerir cifrado. %S no puede migrar automáticamente los datos existentes. Desactive el requisito de cifrado o use un perfil nuevo para continuar.",
+      "despues": "Tu perfil de %S contiene bases de datos no cifradas, pero esta compilación de %S está configurada para requerir cifrado. %S no puede migrar automáticamente los datos existentes. Desactiva el requisito de cifrado o usa un perfil nuevo para continuar."
     }
-  ]
+  ],
+  "anadidos": []
 }

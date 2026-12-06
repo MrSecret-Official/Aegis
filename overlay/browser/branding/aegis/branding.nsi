@@ -3,21 +3,22 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 # Marca de Aegis para el instalador NSIS de Firefox (lo usa `mach package`; el instalador de Aegis es otro,
-# docs/INSTALADOR.md). Aegis no tiene instalador mínimo de descarga: las URL de descarga apuntan a las
-# releases de GitHub y no se usan.
+# docs/INSTALADOR.md). Aegis no tiene instalador mínimo de descarga: las URL de descarga no se usan. Todas llevan a
+# la portada de la web de Aegis (GitHub Pages), que enlaza la Microsoft Store: hoy Aegis solo se distribuye por la
+# Tienda y las releases de GitHub están vacías (2026-12-04).
 
 # BrandFullNameInternal se usa en valores del registro y del sistema de archivos.
 !define BrandFullNameInternal "Aegis"
 !define BrandFullName         "Aegis"
 !define CompanyName           "Aegis"
-!define URLInfoAbout          "https://github.com/MrSecret-Official/Aegis"
-!define HelpLink              "https://github.com/MrSecret-Official/Aegis"
+!define URLInfoAbout          "https://mrsecret-official.github.io/Aegis/"
+!define HelpLink              "https://mrsecret-official.github.io/Aegis/"
 
-!define URLStubDownloadX86 "https://github.com/MrSecret-Official/Aegis/releases/latest"
-!define URLStubDownloadAMD64 "https://github.com/MrSecret-Official/Aegis/releases/latest"
-!define URLStubDownloadAArch64 "https://github.com/MrSecret-Official/Aegis/releases/latest"
-!define URLManualDownload "https://github.com/MrSecret-Official/Aegis/releases/latest"
-!define URLSystemRequirements "https://github.com/MrSecret-Official/Aegis"
+!define URLStubDownloadX86 "https://mrsecret-official.github.io/Aegis/"
+!define URLStubDownloadAMD64 "https://mrsecret-official.github.io/Aegis/"
+!define URLStubDownloadAArch64 "https://mrsecret-official.github.io/Aegis/"
+!define URLManualDownload "https://mrsecret-official.github.io/Aegis/"
+!define URLSystemRequirements "https://mrsecret-official.github.io/Aegis/"
 !define Channel "release"
 
 # Certificado esperado por el instalador mínimo de descarga (Aegis no lo usa).

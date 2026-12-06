@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-// Prefs de la marca Aegis (a partir de la de unofficial). Las de Aegis van en settings/prefs/ (pref/aegis.js).
+// Prefs de la marca Aegis (a partir de la de unofficial). Las de Aegis van aparte, en defaults/preferences/aegis.js.
 
 pref("startup.homepage_override_url", "");
 pref("startup.homepage_welcome_url", "");
@@ -10,7 +10,7 @@ pref("startup.homepage_welcome_url.additional", "");
 // Intervalo entre comprobaciones de actualizaciones (segundos).
 pref("app.update.interval", 86400); // 24 horas
 pref("app.update.promptWaitTime", 86400);
-// Las páginas de descarga y de detalles de una versión las pone settings/prefs (GitHub Releases).
+// Las páginas de descarga y de detalles de una versión las pone settings/prefs (la web de Aegis).
 pref("app.update.url.manual", "");
 pref("app.update.url.details", "");
 pref("app.update.checkInstallTime.days", 2);

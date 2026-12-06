@@ -60,10 +60,12 @@ de Firefox, la [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/), p
 | `upstream.json` | La versión exacta de Firefox (y su suma sha256) sobre la que se construye Aegis |
 | `patches/` | Todos los cambios de Aegis a archivos de Firefox, en el orden en que se aplican (`patches/series`) |
 | `overlay/browser/branding/aegis/` | La marca de Aegis para el sistema de compilación, derivada de la de Firefox |
-| `settings/prefs/` | Las preferencias que Aegis añade al archivo de preferencias de la marca |
+| `settings/prefs/` | Las preferencias de serie de Aegis (van en su propio archivo del paquete, `defaults/preferences/aegis.js`) |
 | `tools/l10n-cambios.json` | Los cambios de Aegis a las traducciones de Firefox |
 | `overlay/browser/components/aegis/tor/` | Lo adaptado de Tor Browser (`proceso.sys.mjs`, `aislamiento.sys.mjs`) |
 | `tools/recursos-escudos.mjs` | El cambio de Aegis a un *scriptlet* de uBlock Origin (GPL-3.0), en `CAMBIOS` |
+| `overlay/browser/themes/addons/` | Las vistas previas de los temas (`aegis-*/preview.svg`) y los marcadores de serie vacíos (`aegis-marcadores/default-bookmarks.html`), adaptados de Firefox |
+| `overlay/browser/components/aegis/escudos/motor-nativo/src/anclaje.rs` | La comprobación de anclaje de adblock-rust que usa Escudos |
 
 La fuente de Firefox de cada versión está en [archive.mozilla.org](https://archive.mozilla.org/pub/firefox/releases/).
 Los avisos de terceros (fuentes, listas de filtros, diccionarios…) están en [NOTICE.md](NOTICE.md).

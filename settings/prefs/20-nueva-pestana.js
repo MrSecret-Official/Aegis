@@ -40,6 +40,26 @@ pref("browser.newtabpage.activity-stream.system.showWeather", false);
 pref("browser.newtabpage.activity-stream.widgets.weather.enabled", false);
 pref("browser.newtabpage.activity-stream.widgets.system.weather.enabled", false);
 
+// Widgets que cargan cosas de Mozilla o de terceros (sin fila en docs/CONEXIONES.md): los enmarcados (un <iframe> de
+// una web de fuera: crucigrama, horóscopo, viajes, solitario y el del Wrexham AFC) y los que piden datos a un
+// servicio (la foto del día y la bolsa). Crucigrama y foto del día van por mercado (marketGate de ActivityStream); los
+// demás vienen apagados en Firefox 161, pero se fijan aquí por si un mercado o una versión los enciende. Sin su pref
+// de sistema, ni se ofrecen en «Administrar widgets» ni se pueden poner. Se quedan los locales (Listas, Temporizador
+// y Relojes), que no se conectan a nada.
+pref("browser.newtabpage.activity-stream.widgets.system.crossword.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.horoscopes.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.travel.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.solitaire.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.wrexhamAFC.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.pictureOfTheDay.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.stocks.enabled", false);
+// Búsquedas recientes (RecentSearchesFeed pide al buscador de serie las búsquedas en tendencia) y el de privacidad
+// (mensajes de VPN de Mozilla): en Firefox 161 vienen apagados y solo los encendería Nimbus, que Aegis apaga; se
+// fijan por lo mismo que los de arriba. En cada cambio de base: widgets nuevos de WidgetsRegistry.mjs enmarcados
+// (framed) o con un feed que se conecte, a false aquí.
+pref("browser.newtabpage.activity-stream.widgets.system.recentSearches.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.system.privacy.enabled", false);
+
 // Ping «privado» de la nueva pestaña (Glean): con la telemetría apagada no sale, pero no se prepara.
 pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false);
 

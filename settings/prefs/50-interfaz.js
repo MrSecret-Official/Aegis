@@ -35,9 +35,9 @@ pref("browser.startup.couldRestoreSession.count", -1);
 // «Nueva carpeta» y «Añadir pestaña actual»). En Release viene apagado; sin él sale el panel XUL antiguo.
 pref("sidebar.updatedBookmarks.enabled", true);
 
-// Icono de la app en Windows (Ajustes › Apariencia, icono.sys.mjs): «fantasma», el del ejecutable, o «uroboros», el
-// alternativo. Las ventanas privadas llevan siempre el fantasma con cerradura.
-pref("aegis.icono", "fantasma");
+// Icono de la app en Windows (Ajustes › Apariencia, icono.sys.mjs): «casco», el del ejecutable, o los alternativos
+// «fantasma» y «uroboros». Las ventanas privadas llevan siempre el casco con una franja más.
+pref("aegis.icono", "casco");
 
 // El selector de iconos de Firefox (Ajustes › Apariencia › Icono del navegador) solo ofrece logotipos de Firefox, que
 // es marca registrada, y pisaría el icono de Aegis. Apagado, CustomIconManager vuelve al icono de serie si había otro.
@@ -48,8 +48,8 @@ pref("browser.shell.customIcon.enabled", false);
 pref("browser.taskbar.lists.frequent.enabled", false);
 pref("browser.taskbar.lists.recent.enabled", false);
 
-// Ventanas privadas con el tema de Aegis, no con el tema violeta de Firefox. Se distinguen por el fantasma con candado
-// (icono de la ventana y el indicador de la barra de pestañas).
+// Ventanas privadas con el tema de Aegis, no con el tema violeta de Firefox. Se distinguen por el casco con una franja
+// más en la cúpula (icono de la ventana y el indicador de la barra de pestañas).
 pref("browser.theme.dark-private-windows", false);
 
 // Herramientas de la barra lateral de serie: Historial y Marcadores (y Pestañas abiertas si se activa). Sin

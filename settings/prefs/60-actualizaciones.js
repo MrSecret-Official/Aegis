@@ -1,8 +1,13 @@
-// Aegis · actualizaciones (ver docs/ACTUALIZACIONES.md). @REPO@ lo sustituye aegis.py con branding/marca.json.
+// Aegis · actualizaciones (ver docs/ACTUALIZACIONES.md). Los @…@ los sustituye aegis.py (generar_prefs) con
+// branding/marca.json y upstream.json.
 
-// Página de la versión y descarga manual si la automática falla: las releases de GitHub.
-pref("app.update.url.manual", "https://github.com/@REPO@/releases/latest");
-pref("app.update.url.details", "https://github.com/@REPO@/releases/latest");
+// Página de la versión y descarga manual si la automática falla (Acerca de, error de actualización y el «Actualizar»
+// de versiones.sys.mjs sin actualizador): la portada de la web de Aegis (GitHub Pages), que lleva a la Microsoft
+// Store. No las releases de GitHub: hoy Aegis solo se distribuye por la Tienda y …/releases/latest sale vacía
+// (2026-12-04); la web sigue valiendo si vuelven las releases. Solo al pulsar el enlace (docs/CONEXIONES.md, «Web de
+// Aegis, para descargar a mano»).
+pref("app.update.url.manual", "@WEB@");
+pref("app.update.url.details", "@WEB@");
 
 // Descarga del MAR con la red del navegador, no con BITS (el servicio de transferencias de Windows, que Firefox usa
 // de serie en Windows). Con BITS, la descarga la hace un servicio de Windows: sigue con Aegis cerrado, no pasa por la
