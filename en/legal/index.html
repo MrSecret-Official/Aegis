@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark light">
-  <title>Legal notice · Aegis</title>
-  <meta name="description" content="Aegis legal notice and terms of use: publisher, free software license, third-party components and warranty.">
+  <title>Legal notice and terms of use · Aegis</title>
+  <meta name="description" content="Aegis legal notice and terms of use: who makes it, your license to use it, the open source parts, third-party components, trademarks and warranties.">
   <link rel="canonical" href="https://mrsecret-official.github.io/Aegis/en/legal/">
   <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/legal/">
   <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/legal/">
@@ -34,144 +34,355 @@
 
   <main id="content" class="contenedor">
     <h1>Legal notice and terms of use</h1>
-    <p class="entradilla">Who publishes Aegis, under which license it’s distributed, which third-party components it
-      includes and what you can expect from it.</p>
-    <p class="vigencia">Effective October 17, 2026 · Version 1.0</p>
+    <p class="entradilla">Who makes Aegis, on what terms you can use it, which parts are open source, which third-party
+      components it includes and what you can expect from it.</p>
+    <dl class="meta">
+      <div><dt>Version</dt><dd>2.0</dd></div>
+      <div><dt>Effective from</dt><dd>December 6, 2026</dd></div>
+      <div><dt>Previous</dt><dd><a href="#history">version 1.0, of October 17, 2026</a></dd></div>
+    </dl>
+
+    <section class="tarjeta" aria-labelledby="essentials">
+      <h2 class="etiqueta" id="essentials">The essentials in 30 seconds</h2>
+      <ul class="resumen">
+        <li><strong>Aegis is free and made by Secret Studios.</strong> You use it without an account or sign-up, and it
+          has no ads or purchases.</li>
+        <li><strong>A license for personal use.</strong> Aegis’s own code belongs to Secret Studios: you can use it free
+          of charge for personal, non-commercial use, but not sell it, redistribute it or pass off a modified copy as
+          Aegis. Any other use needs our written permission (<a href="#license">section 3</a>).</li>
+        <li><strong>What open source requires is published.</strong> Aegis’s changes to Firefox’s code and everything
+          else its licenses require (MPL-2.0 and GPL-3.0) are in the public repository, and those licenses govern those
+          parts (<a href="#open-source">section 4</a>).</li>
+        <li><strong>No impossible promises, your rights intact.</strong> Aegis is provided as is, with no warranties
+          beyond those the law gives; none of this limits your rights as a consumer
+          (<a href="#warranty">section 9</a>).</li>
+        <li><strong>It isn’t Firefox, nor Mozilla’s.</strong> Aegis is built from its code, but it’s an independent
+          project with no affiliation (<a href="#trademarks">section 11</a>).</li>
+      </ul>
+    </section>
 
     <nav class="tarjeta indice" aria-labelledby="contents">
       <h2 class="etiqueta" id="contents">Contents</h2>
       <ol>
-        <li><a href="#publisher">Publisher</a></li>
-        <li><a href="#terms">Terms of use</a></li>
-        <li><a href="#license">License: free software</a></li>
-        <li><a href="#origin">Origin of the code and trademarks</a></li>
+        <li><a href="#publisher">Who makes Aegis</a></li>
+        <li><a href="#terms">What these terms are</a></li>
+        <li><a href="#license">Your license to use Aegis</a></li>
+        <li><a href="#open-source">The open source parts</a></li>
         <li><a href="#third-party">Third-party components</a></li>
-        <li><a href="#warranty">No warranty</a></li>
-        <li><a href="#limitations">Limitations you should know about</a></li>
+        <li><a href="#use">Responsible use</a></li>
+        <li><a href="#third-party-content">Websites, lists and third-party content</a></li>
+        <li><a href="#limitations">Limitations worth knowing</a></li>
+        <li><a href="#warranty">Warranty and liability</a></li>
+        <li><a href="#versions">Versions, updates and help</a></li>
+        <li><a href="#trademarks">Trademarks</a></li>
+        <li><a href="#store">Microsoft Store</a></li>
         <li><a href="#this-website">This website</a></li>
-        <li><a href="#law">Applicable law</a></li>
-        <li><a href="#changes">Changes and contact</a></li>
+        <li><a href="#changes">Changes to these terms</a></li>
+        <li><a href="#law">Governing law</a></li>
+        <li><a href="#history">Version history</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ol>
     </nav>
 
-    <h2 id="publisher">1. Publisher</h2>
-    <p>Aegis is a web browser published by Secret Studios, the name under which an independent developer works. On the
-      Microsoft Store it’s called “Aegis Browser”; everywhere else, Aegis.</p>
-    <p>Contact: <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
-    <p>Aegis has no servers of its own. It’s distributed through the Microsoft Store and GitHub.</p>
+    <section aria-labelledby="publisher">
+      <h2 id="publisher"><span class="num">1.</span> Who makes Aegis</h2>
+      <p>Aegis is a web browser made and published by <strong>Secret Studios</strong>, an independent privacy-focused
+        software studio founded in 2026 by <strong>MrSecret</strong>, its founder and public face.</p>
+      <p>Secret Studios is a trade name, not a registered company: the owner of Aegis and of this website is its founder,
+        who works under that name. On the Microsoft Store, the publisher is “Secret Studios” and the browser is called
+        “Aegis Browser”; everywhere else, Aegis. On GitHub, the account is MrSecret-Official.</p>
+      <p>Contact: <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>. Aegis has no
+        servers of its own: it’s distributed through the Microsoft Store and its open source code is published on
+        GitHub.</p>
+    </section>
 
-    <h2 id="terms">2. Terms of use</h2>
-    <p>Aegis is free of charge and needs no account or registration. You may use, copy, modify and distribute it under
-      the terms of its license (<a href="#license">section 3</a>).</p>
-    <p>You’re responsible for how you use Aegis and for what you do on the websites you visit with it, in accordance with
-      the law.</p>
-    <p>If you install it from the Microsoft Store, the Store service (your account, the download and updates) is governed
-      by Microsoft’s terms; the program, by Aegis’s license.</p>
+    <section aria-labelledby="terms">
+      <h2 id="terms"><span class="num">2.</span> What these terms are</h2>
+      <p>These terms are the agreement between you and Secret Studios for using Aegis. They apply when you install or use
+        it, from any channel. If you don’t agree with them, don’t install Aegis, or uninstall it.</p>
+      <p>They go together with the <a href="../privacy/">privacy policy</a>, which explains what data is processed, and
+        with the open source licenses in <a href="#open-source">section 4</a>, which govern the parts they cover.</p>
+    </section>
 
-    <h2 id="license">3. License: free software</h2>
-    <p>Aegis is published under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>
-      (MPL-2.0), the same license as the code it’s built from. It’s a free software license: it lets you use the program
-      for any purpose, study how it works, modify it and distribute it, with or without changes.</p>
-    <p>Its main condition is that anyone who distributes Aegis, or a modified version, must make the source code of the
-      files covered by the MPL-2.0, including their changes to them, available to recipients under the same license. The
-      source code of each released version is available in the
-      <a href="https://github.com/MrSecret-Official/Aegis">project’s repository on GitHub</a>.</p>
-    <p class="nota">This summary doesn’t replace the license. The official English text is the authoritative one; if in
-      doubt, it prevails.</p>
+    <section aria-labelledby="license">
+      <h2 id="license"><span class="num">3.</span> Your license to use Aegis</h2>
+      <p>Aegis’s own code (what isn’t Firefox’s or other third parties’: its modules, design, texts and icons) belongs to
+        Secret Studios, © 2026 Secret Studios, and isn’t published. This license is Aegis’s: other Secret Studios
+        products have their own. For those parts:</p>
+      <dl class="definiciones">
+        <dt>What you can do</dt>
+        <dd>Secret Studios gives you, free of charge, a non-exclusive, non-transferable license to install Aegis and use
+          it on the devices you use, for personal, non-commercial use.</dd>
+        <dt>Other uses</dt>
+        <dd>Any other use, such as commercial use or an organization installing it for its people, needs written
+          permission from Secret Studios: ask at
+          <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>.</dd>
+        <dt>What you can’t do</dt>
+        <dd>Sell Aegis or charge for it; distribute copies or modified versions of Secret Studios’ parts; remove or
+          change the authorship and license notices; decompile or modify those parts, or copy them into another product;
+          or use Aegis’s name, icon or trademarks to present another product. <strong>Except</strong> to the extent the
+          open source licenses in <a href="#open-source">section 4</a> allow it, or the law allows it even if these terms
+          say otherwise (for example, observing how it works, making a backup copy or what’s needed for
+          interoperability).</dd>
+        <dt>Who owns it</dt>
+        <dd>The license doesn’t transfer ownership to you. Secret Studios keeps all rights in its parts that it doesn’t
+          expressly grant you.</dd>
+        <dt>When it ends</dt>
+        <dd>You can stop using Aegis whenever you want by uninstalling it. If you seriously breach this section, the
+          license to Secret Studios’ parts ends; your rights to the open source parts continue as their licenses
+          say.</dd>
+        <dt>From which version</dt>
+        <dd>This license applies from the first version of Aegis published after December 4, 2026. Earlier versions, up
+          to 161.0.3.0, were published entirely under the MPL-2.0, and that doesn’t change for them.</dd>
+      </dl>
+    </section>
 
-    <h2 id="origin">4. Origin of the code and trademarks</h2>
-    <p>Aegis is built from the source code of Mozilla Firefox, published by Mozilla under the MPL-2.0, with its own
-      changes and components added. <strong>Aegis is an independent project: it isn’t affiliated with, sponsored by or
-      endorsed by Mozilla.</strong> Firefox and Mozilla are trademarks of the Mozilla Foundation. On this website they’re
-      named only to say where the code comes from and, in the privacy policy, which connections go to Mozilla’s
-      servers.</p>
-    <p>Tor Browser is a trademark of the Tor Project; Windows and Microsoft Store, of Microsoft. Other product and
-      service names mentioned on this website belong to their owners and are used only to describe them. Aegis isn’t
-      affiliated with any of them.</p>
-    <p>The MPL-2.0 grants no rights to names or logos (its section 2.3). If you distribute a modified version, we ask you
-      to use a different name and icon, so that nobody mistakes it for Aegis.</p>
+    <section aria-labelledby="open-source">
+      <h2 id="open-source"><span class="num">4.</span> The open source parts</h2>
+      <p>Aegis is built from Firefox’s source code, which Mozilla publishes under the
+        <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a> (MPL-2.0). That license allows its
+        code to be combined with proprietary code in a single program, as long as the files covered by it stay under it
+        and whoever receives the program can obtain their source code, including the changes. That’s why the
+        <a href="https://github.com/MrSecret-Official/Aegis">public Aegis repository</a> holds, for each published
+        version:</p>
+      <ul>
+        <li><strong>Aegis’s changes to Firefox files</strong>, in the order they’re applied, and the exact Firefox
+          version Aegis is built on;</li>
+        <li><strong>the Aegis branding for the build system</strong> (its text files, derived from Firefox’s);</li>
+        <li><strong>the preferences</strong> Aegis adds to Firefox’s;</li>
+        <li><strong>Aegis’s changes to Firefox’s translations</strong>;</li>
+        <li><strong>what’s adapted from Tor Browser</strong> (Tor startup and per-site isolation), under the
+          MPL-2.0;</li>
+        <li><strong>Aegis’s change to a uBlock Origin resource</strong>, under the
+          <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>, its license.</li>
+      </ul>
+      <p>The source of each Firefox version is on <a href="https://archive.mozilla.org/pub/firefox/releases/">archive.mozilla.org</a>,
+        and the full list of components, with their origin and license, is in the repository’s
+        <a href="https://github.com/MrSecret-Official/Aegis/blob/main/NOTICE.md">NOTICE.md</a> file.</p>
+      <p class="tarjeta destacada">Their licenses govern all those parts: nothing in these terms limits the rights the
+        MPL-2.0, the GPL-3.0 or the other open source licenses give you, and if anything conflicts with them, they
+        prevail. The authoritative text of each license is the official one, in English.</p>
+    </section>
 
-    <h2 id="third-party">5. Third-party components</h2>
-    <p>Aegis includes or uses the following components, each under its own license. The complete list, with versions,
-      origin and checksums, is in the <a href="https://github.com/MrSecret-Official/Aegis/blob/main/NOTICE.md">NOTICE.md</a>
-      file in the repository.</p>
-    <ul>
-      <li><strong>Mozilla Firefox code</strong>: MPL-2.0.</li>
-      <li><strong>Parts adapted from Tor Browser</strong> (starting Tor and per-site isolation): MPL-2.0.</li>
-      <li><strong>adblock-rust</strong>, Brave’s blocking engine: MPL-2.0; its dependencies, MIT or Apache-2.0.</li>
-      <li><strong>Shields filter lists</strong>, as published by their authors: uBlock filters (GPL-3.0); EasyList,
-        EasyPrivacy and their regional lists (GPL-3.0 or CC BY-SA 3.0, at your choice); AdGuard (GPL-3.0); Brave
-        (MPL-2.0). They’re separate works distributed alongside Aegis and keep their own licenses.</li>
-      <li><strong>Resources and scriptlets from uBlock Origin</strong> (GPL-3.0) <strong>and Brave</strong> (MPL-2.0),
-        also distributed as separate works.</li>
-      <li><strong>Spelling dictionaries</strong> for the spell checker, as published by their authors: Spanish (Spain)
-        (RLA-ES) and Portuguese (Brazil), each triple-licensed (GPL, LGPL or MPL, at your choice), used by Aegis under
-        the MPL; French (Grammalecte): MPL-2.0; German (<code>de_DE_frami</code>): GPL-2.0 or GPL-3.0, at your choice;
-        Italian (LibreItalia): GPL-3.0. They’re separate works distributed alongside Aegis and keep their own
-        licenses.</li>
-      <li><strong>Dark Reader</strong>, the engine behind “Dark websites”: MIT.</li>
-      <li><strong>jsQR</strong>, QR code reader: Apache-2.0.</li>
-      <li><strong>EFF’s Long Wordlist</strong>, for the six-word code: CC BY 3.0, © Electronic Frontier
-        Foundation.</li>
-      <li><strong>Inter</strong>, the typeface of Aegis and of this website: <a href="../../fuentes/Inter-LICENSE.txt">SIL
-        Open Font License 1.1</a>.</li>
-      <li><strong>Visual C++ runtime</strong>: Microsoft redistribution license.</li>
-      <li><strong>Installer for the GitHub version</strong>: Slint and Rust libraries under MIT, Apache-2.0, BSD, Zlib and
-        similar licenses.</li>
-      <li><strong>Tor</strong> doesn’t come with Aegis. If you download it from the settings, it comes from the Tor
-        Project under its own licenses (BSD).</li>
-    </ul>
+    <section aria-labelledby="third-party">
+      <h2 id="third-party"><span class="num">5.</span> Third-party components</h2>
+      <p>Aegis includes or uses these components, each under its own license. Those under the GPL or CC BY-SA (filter
+        lists, uBlock Origin resources, some dictionaries) are separate works distributed alongside Aegis that keep their
+        license.</p>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">License</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Firefox code, by Mozilla <span class="sub">The base of the browser</span></th>
+              <td data-etiqueta="License">MPL-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">Firefox translations, by its localization community <span class="sub">With changes by
+                Aegis</span></th>
+              <td data-etiqueta="License">MPL-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">Parts adapted from Tor Browser <span class="sub">Tor startup and per-site
+                isolation</span></th>
+              <td data-etiqueta="License">MPL-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">adblock-rust, by Brave <span class="sub">The Shields blocking engine, in the version that
+                comes with Firefox</span></th>
+              <td data-etiqueta="License">MPL-2.0; its dependencies, MIT or Apache-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">Shields filter lists <span class="sub">As published by their authors</span></th>
+              <td data-etiqueta="License">uBlock filters and AdGuard: GPL-3.0. EasyList, EasyPrivacy and their regional
+                lists: GPL-3.0 or CC BY-SA 3.0, at your choice. Brave: MPL-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">uBlock Origin and Brave resources and scriptlets <span class="sub">One from uBlock Origin,
+                modified by Aegis</span></th>
+              <td data-etiqueta="License">uBlock Origin: GPL-3.0. Brave: MPL-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">Spelling dictionaries <span class="sub">Spanish, Brazilian Portuguese, French, German and
+                Italian</span></th>
+              <td data-etiqueta="License">Spanish and Portuguese: GPL, LGPL or MPL, at your choice (Aegis uses them under
+                the MPL). French: MPL-2.0. German: GPL-2.0 or GPL-3.0. Italian: GPL-3.0</td>
+            </tr>
+            <tr>
+              <th scope="row">Dark Reader <span class="sub">The engine for “Dark websites”</span></th>
+              <td data-etiqueta="License">MIT</td>
+            </tr>
+            <tr>
+              <th scope="row">jsQR <span class="sub">QR code reader</span></th>
+              <td data-etiqueta="License">Apache-2.0</td>
+            </tr>
+            <tr>
+              <th scope="row">EFF large wordlist <span class="sub">For the six-word code</span></th>
+              <td data-etiqueta="License">CC BY 3.0, © Electronic Frontier Foundation</td>
+            </tr>
+            <tr>
+              <th scope="row">Inter, JetBrains Mono and IBM Plex Mono typefaces <span class="sub">Inter is also this
+                website’s typeface</span></th>
+              <td data-etiqueta="License"><a href="../../fuentes/Inter-LICENSE.txt">SIL Open Font License 1.1</a>
+                (“Plex” is a reserved name of IBM)</td>
+            </tr>
+            <tr>
+              <th scope="row">Visual C++ runtime</th>
+              <td data-etiqueta="License">Microsoft redistribution license</td>
+            </tr>
+            <tr>
+              <th scope="row">Tor <span class="sub">It doesn’t come with Aegis: you download it from the Tor Project, if
+                you want</span></th>
+              <td data-etiqueta="License">BSD and those of its package</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <h2 id="warranty">6. No warranty</h2>
-    <p>Aegis is provided “as is”, without warranty of any kind, either express or implied. There’s no warranty that it’s
-      free of defects, fit for a particular purpose or non-infringing. The entire risk as to its quality and performance
-      is with you: should it prove defective, you assume the cost of any necessary servicing, repair or correction.</p>
-    <p>Under no circumstances and under no legal theory shall the author or any other contributor be liable to you for
-      any direct, indirect, special, incidental or consequential damages of any kind (for example, loss of data or
-      profits, or computer failure), even if they have been informed of that possibility. This limitation doesn’t apply
-      to liability for death or personal injury resulting from negligence to the extent applicable law prohibits such a
-      limitation. Some jurisdictions don’t allow the exclusion of certain warranties or the limitation of certain
-      damages; in that case, these exclusions and limitations apply only as far as those laws allow.</p>
-    <p class="nota">This is the content of sections 6 and 7 of the MPL-2.0. If in doubt, the license text prevails.</p>
+    <section aria-labelledby="use">
+      <h2 id="use"><span class="num">6.</span> Responsible use</h2>
+      <ul>
+        <li>Use Aegis in accordance with the law and respecting the rights of others. You’re responsible for what you do
+          on the websites you visit with it and for complying with their terms.</li>
+        <li>Don’t use Aegis to attack systems, get around other people’s security measures, or for anything the law
+          forbids.</li>
+        <li>Some websites ask you not to block their ads. You can lower Shields on each site.</li>
+      </ul>
+    </section>
 
-    <h2 id="limitations">7. Limitations you should know about</h2>
-    <ul>
-      <li><strong>Aegis doesn’t make you anonymous.</strong> It isn’t Tor Browser: websites see your IP address. The
-        private window with Tor hides it, but it isn’t Tor Browser either. If your safety depends on anonymity, use Tor
-        Browser.</li>
-      <li><strong>The blocker isn’t undetectable.</strong> Shields try to keep websites from noticing them, but some can
-        detect them and some may break with them. They can be turned off for each site.</li>
-      <li><strong>The filter lists come from third parties</strong> and aren’t signed by their authors. A list with
-        errors may block too much or too little.</li>
-      <li><strong>No Safe Browsing warnings.</strong> Aegis doesn’t warn you about scam websites or dangerous downloads
-        using Google’s lists.</li>
-      <li><strong>The strongest protections can break websites.</strong> The strictest levels of fingerprinting
-        protection make some websites fail.</li>
-      <li><strong>The primary password can’t be recovered.</strong> If you forget it, resetting it deletes your saved
-        passwords.</li>
-      <li><strong>Uninstalling the Microsoft Store version deletes the profile data</strong> Windows keeps in the app’s
-        own folder. Make a copy first if you want to keep it. If you used the GitHub version before, your profile in
-        <code>%APPDATA%\Aegis</code> isn’t deleted.</li>
-      <li><strong>No browser can protect you from malicious software</strong> that already controls your device.</li>
-    </ul>
+    <section aria-labelledby="third-party-content">
+      <h2 id="third-party-content"><span class="num">7.</span> Websites, lists and third-party content</h2>
+      <ul>
+        <li><strong>The websites</strong> you open with Aegis, the search engines and the services you connect to belong
+          to their owners: Secret Studios doesn’t control them and isn’t responsible for their content, availability or
+          terms.</li>
+        <li><strong>The Shields filter lists</strong> are written and published by their authors (uBlock Origin,
+          EasyList, AdGuard, Brave). Aegis uses them as they are; they may block too much or too little.</li>
+        <li><strong>The extensions</strong> you install are third-party programs, with their own terms.</li>
+        <li><strong>The Tor network</strong> is run by the Tor Project and its volunteers.</li>
+      </ul>
+    </section>
 
-    <h2 id="this-website">8. This website</h2>
-    <p>This website is informational. It uses no cookies, no analytics and no third-party resources, and it’s hosted on
-      GitHub Pages. How it handles data is explained in the <a href="../privacy/#this-website">privacy policy</a>. Links
-      to other websites are provided for reference; their content is the responsibility of their owners.</p>
+    <section aria-labelledby="limitations">
+      <h2 id="limitations"><span class="num">8.</span> Limitations worth knowing</h2>
+      <ul>
+        <li><strong>Aegis doesn’t make you anonymous.</strong> Websites see your IP address. The private window with Tor
+          hides it, but it isn’t Tor Browser: if your safety depends on anonymity, use Tor Browser.</li>
+        <li><strong>The blocker isn’t undetectable.</strong> Shields try to keep websites from noticing them, but some
+          can detect them and some may break with them.</li>
+        <li><strong>No Safe Browsing warnings.</strong> Aegis doesn’t warn you about scam websites or dangerous downloads
+          using Google’s lists.</li>
+        <li><strong>The highest protections can break websites.</strong> The strictest fingerprinting protection levels
+          make some websites fail.</li>
+        <li><strong>The primary password can’t be recovered.</strong> If you forget it, resetting it deletes your saved
+          passwords.</li>
+        <li><strong>Uninstalling the Microsoft Store version deletes the profile data</strong> Windows keeps in the app’s
+          folder. Make a copy first if you want to keep it.</li>
+        <li><strong>No browser protects you from a malicious program</strong> that already controls your device.</li>
+      </ul>
+    </section>
 
-    <h2 id="law">9. Applicable law</h2>
-    <p>Under section 8 of the MPL-2.0, any litigation relating to the license may be brought only in the courts of a
-      jurisdiction where the defendant maintains its principal place of business, and is governed by the laws of that
-      jurisdiction.</p>
-    <p>Nothing in this notice limits the rights you have as a consumer under the law of your country of residence.</p>
+    <section aria-labelledby="warranty">
+      <h2 id="warranty"><span class="num">9.</span> Warranty and liability</h2>
+      <p>Aegis is provided free of charge and <strong>as is</strong>, with the features each version has. We do our best
+        to make it work well and be secure, but we don’t guarantee that it’s free of defects, that it works without
+        interruption, that it’s fit for a particular purpose or that it will keep a given feature.</p>
+      <p>To the extent the law allows, Secret Studios isn’t liable for indirect damages or for losses (of data, profits
+        or opportunities) arising from using Aegis or being unable to use it. Back up whatever matters to you.</p>
+      <p class="tarjeta destacada"><strong>What isn’t limited.</strong> Nothing in this section limits liability for
+        intent or gross negligence, or for harm to life, body or health, or the rights the law gives you as a consumer
+        (such as the legal guarantee, where it applies), which can’t be excluded by contract.</p>
+      <p>For the open source parts, the disclaimers of warranty and liability in their licenses (in the MPL-2.0, its
+        sections 6 and 7) also apply in favor of their authors, within the same limits set by law.</p>
+    </section>
 
-    <h2 id="changes">10. Changes and contact</h2>
-    <p>If this notice changes, the date and version number will be updated here. Previous versions remain in the history
-      of this website’s repository.</p>
-    <p class="nota">This English version is a translation. If it differs from the Spanish version, the Spanish one
-      prevails.</p>
-    <p>Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+    <section aria-labelledby="versions">
+      <h2 id="versions"><span class="num">10.</span> Versions, updates and help</h2>
+      <ul>
+        <li>Aegis receives new versions, with the security fixes of its base, for as long as we publish it. On the
+          Microsoft Store, the Store installs them.</li>
+        <li>Each version may add, change or remove features. We describe them in each version’s What’s new page.</li>
+        <li>If we stopped publishing Aegis, we’d say so on this website and in What’s new at least 30 days in advance, so
+          you have time to move your data to another browser.</li>
+        <li>Help is by email, with no guaranteed response times: we do our best to answer everyone.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="trademarks">
+      <h2 id="trademarks"><span class="num">11.</span> Trademarks</h2>
+      <p><strong>Aegis</strong>, <strong>Aegis Browser</strong>, <strong>Secret Studios</strong> and their logos (such as
+        the helmet icon) are distinctive signs of Secret Studios, not registered. Don’t use them to identify other products without permission. If
+        you distribute a modified version of the open source parts, use a different name and icon, so nobody mistakes it
+        for Aegis; the MPL-2.0 grants no rights to names or logos (its section 2.3).</p>
+      <p><strong>Aegis is an independent project: it isn’t affiliated with, sponsored by or endorsed by
+        Mozilla.</strong> Firefox and Mozilla are trademarks of the Mozilla Foundation. On this website they’re named
+        only to say where the code comes from, that there’s no affiliation and, in the privacy policy, which connections
+        go to Mozilla servers.</p>
+      <p>Tor Browser is a trademark of the Tor Project; Windows and Microsoft Store, of Microsoft. Other product and
+        service names mentioned belong to their owners and are used only to describe them. Aegis isn’t affiliated with
+        any of them.</p>
+    </section>
+
+    <section aria-labelledby="store">
+      <h2 id="store"><span class="num">12.</span> Microsoft Store</h2>
+      <p>If you install Aegis from the Microsoft Store, the Store and what depends on it (your Microsoft account, the
+        acquisition, the download and updates) are governed by Microsoft’s terms, such as the
+        <a href="https://www.microsoft.com/servicesagreement">Microsoft Services Agreement</a>, and by its privacy
+        statement. The program is governed by these terms.</p>
+      <p>Microsoft isn’t a party to these terms and isn’t responsible for Aegis or its support: for that, write to us.
+        Aegis is free and has no in-app purchases.</p>
+    </section>
+
+    <section aria-labelledby="this-website">
+      <h2 id="this-website"><span class="num">13.</span> This website</h2>
+      <p>This website is informational. It uses no cookies, no analytics and no third-party resources, and it’s hosted
+        on GitHub Pages. How it processes data is explained in the <a href="../privacy/#this-website">privacy
+        policy</a>. Links to other websites are provided for reference; their content is the responsibility of their
+        owners.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes"><span class="num">14.</span> Changes to these terms</h2>
+      <p>We may change these terms, for example because of new features or changes in the law. If we do, we’ll change
+        the date and version number here and describe what changes in the <a href="#history">history</a>; if the change
+        really affects you, we’ll also say so in Aegis’s What’s new page. Changes apply to the versions of Aegis published
+        from when they take effect; if you don’t agree, you can stop using it. If you need the full text of a previous
+        version, ask us.</p>
+    </section>
+
+    <section aria-labelledby="law">
+      <h2 id="law"><span class="num">15.</span> Governing law</h2>
+      <p>These terms are governed by Spanish law. If you’re a consumer, you may go to the courts where you live, and
+        nothing in these terms takes away the protection the law of your country of residence gives you as a
+        consumer.</p>
+      <p>For the open source parts, section 8 of the MPL-2.0 says which courts hear disputes about that license.</p>
+      <p>If any clause of these terms were void, the rest remain valid. This English version is a translation; if in
+        doubt, the Spanish version prevails.</p>
+    </section>
+
+    <section aria-labelledby="history">
+      <h2 id="history"><span class="num">16.</span> Version history</h2>
+      <ul class="historial">
+        <li><strong>Version 2.0 (December 6, 2026)</strong> Aegis’s own code belongs to Secret Studios and only
+          what the open source licenses require is published: there’s a license for personal use (section 3), which
+          applies from the first version published after December 4, 2026, and an explanation of which parts are open
+          source (section 4). The owner is identified (section 1) and the governing law is Spanish. Also: summary and contents,
+          responsible use, third-party content, warranty and liability in line with consumer rights, trademarks,
+          Microsoft Store, changes and governing law; and the Spanish version now addresses the reader informally, like
+          the browser.</li>
+        <li><strong>Version 1.0 (October 17, 2026)</strong> First version. Aegis was published entirely under the
+          MPL-2.0.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact"><span class="num">17.</span> Contact</h2>
+      <p>For questions about these terms, licenses or trademarks:</p>
+      <p>Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+    </section>
   </main>
 
   <footer class="pie">

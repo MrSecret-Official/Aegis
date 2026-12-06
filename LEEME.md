@@ -74,7 +74,7 @@ grep -rl "mrsecret_official@protonmail.com" web/ docs/ | xargs sed -i "s/mrsecre
 ```
 
 (`docs/TIENDA.md` y `docs/CONEXIONES.md` también lo citan.) Si cambia el proveedor del correo, hay que cambiar además
-el apartado 2 de la política («Proton AG (Suiza)»), en los dos idiomas.
+el apartado 3 de la política («Proton AG (Suiza)») y el 8 («Otros»), en los dos idiomas.
 
 ## Si cambia el nombre del repositorio
 
@@ -88,17 +88,23 @@ Las páginas usan rutas relativas y funcionan bajo cualquier carpeta. Hay dos ex
 ## Al cambiar un texto
 
 - Lo que ve el autor (Partner Center, contadores de GitHub, el correo) está en `docs/CONEXIONES.md`, «Lo que ve el
-  autor»; la política lo cuenta en los apartados 2 y 7.
+  autor»; la política lo cuenta en los apartados 3 y 8.
 - Si cambia lo que Aegis conecta (`docs/CONEXIONES.md`) o lo que guarda (`docs/PRIVACIDAD.md`), hay que actualizar la
-  política **antes** de publicar esa versión de Aegis (lo promete el apartado 12), con la fecha de vigencia y el número
+  política **antes** de publicar esa versión de Aegis (lo promete el apartado 15), con la fecha de vigencia y el número
   de versión nuevos, en los dos idiomas.
 - La versión en español es la que prevalece; la inglesa lo dice al final.
 - «Firefox» y «Mozilla»: solo en el aviso legal, para atribuir el origen del código y decir que no hay afiliación, y
   en la política de privacidad, para decir qué conexiones van a servidores de Mozilla; y en la ayuda de Firefox (`ayuda/`),
   para decir de quién es esa ayuda y que no hay afiliación («Mozilla», solo en esa frase). `tools/verificar.py` lo
   comprueba.
-- Tono: la portada y la ayuda de Firefox, de tú (como el navegador); la política y el aviso legal, de usted (más
-  formal).
+- Tono: de tú, como el navegador, en la política y el aviso legal (desde la política 1.4 y el aviso 2.0) y en la
+  ayuda de Firefox. La portada (`index.html`) aún va de usted.
+- Estructura de la política y del aviso legal: «Lo esencial en 30 segundos», datos del documento (versión, vigencia,
+  anterior), índice, apartados numerados, historial de versiones y contacto. Lo que decide el usuario (hoy, solo la fecha
+  de vigencia, que se pone el día de publicar) va marcado con un comentario `<!-- DECIDIR: … -->`, que no se ve en la página pero sí en su código fuente: antes de
+  publicar se decide cada uno y se borra el comentario (`grep -rn DECIDIR web/` tiene que salir vacío).
+- Las versiones anteriores ya no están en el historial de `gh-pages` (el repositorio público se rehízo el 2026-12-04):
+  el historial de cada página resume los cambios, y los textos completos están en el historial de este repositorio.
 
 ## Comprobar en local
 

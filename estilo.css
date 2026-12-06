@@ -116,7 +116,7 @@ strong {
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  padding: 1px 5px;
+  padding: 1px 0.2em;
   border-radius: var(--r-5);
   background: var(--control);
   overflow-wrap: anywhere;
@@ -214,7 +214,8 @@ main {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-weight: 600;
   line-height: 1.25;
   text-wrap: balance;
@@ -236,6 +237,13 @@ h2 {
 h3 {
   margin: var(--s-32) 0 var(--s-8);
   font-size: 1.0625rem;
+  scroll-margin-top: var(--s-24);
+}
+
+h4 {
+  margin: var(--s-24) 0 var(--s-8);
+  font-size: 1.0625rem;
+  scroll-margin-top: var(--s-24);
 }
 
 p,
@@ -295,6 +303,7 @@ li + li {
   margin-bottom: 0;
 }
 
+.tarjeta h4:first-child,
 .tarjeta h3:first-child,
 .tarjeta h2:first-child {
   margin-top: 0;
@@ -340,6 +349,23 @@ li + li {
   margin-top: var(--s-4);
 }
 
+/* Con sitio, el índice va en dos columnas. */
+@media (min-width: 640px) {
+  .indice ol {
+    columns: 2;
+    column-gap: var(--s-32);
+  }
+
+  .indice li {
+    break-inside: avoid;
+    padding-bottom: var(--s-4);
+  }
+
+  .indice li + li {
+    margin-top: 0;
+  }
+}
+
 /* Ficha de una conexión: qué recibe, cuándo y cómo se apaga. */
 .ficha {
   display: grid;
@@ -356,6 +382,119 @@ li + li {
 
 .ficha dd {
   margin: 0;
+}
+
+/* Datos del documento (versión, vigencia, versión anterior), debajo de la entradilla. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-24);
+  margin: 0 0 var(--s-32);
+  padding: 0;
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+.meta div {
+  display: flex;
+  gap: var(--s-8);
+}
+
+.meta dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Número de cada apartado: el mismo peso, un tono por debajo. */
+.num {
+  margin-right: var(--s-4);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tarjeta con el borde un punto más marcado: lo que conviene no pasar por alto. */
+.tarjeta.destacada {
+  border-color: var(--line-strong);
+}
+
+/* Tablas: superficie con borde de línea, filas separadas por una línea; nada de rayas ni colores. */
+.tabla {
+  margin: 0 0 var(--s-24);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-14);
+  overflow: hidden;
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.tabla caption {
+  padding: var(--s-16) var(--s-16) var(--s-4);
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--s-12) var(--s-16);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.tabla thead th {
+  color: var(--sub);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.tabla caption + thead th,
+.tabla thead:first-child th {
+  border-top: 0;
+}
+
+.tabla tbody th {
+  font-weight: 600;
+}
+
+.tabla .sub {
+  display: block;
+  color: var(--sub);
+  font-weight: 400;
+}
+
+/* Lista de definiciones sencilla (licencias, derechos). */
+.definiciones dt {
+  font-weight: 600;
+}
+
+.definiciones dd {
+  margin: 0 0 var(--s-12);
+}
+
+/* Historial de versiones. */
+.historial {
+  margin: 0 0 var(--s-16);
+  padding: 0;
+  list-style: none;
+}
+
+.historial li {
+  padding: var(--s-12) 0;
+  border-top: 1px solid var(--line);
+}
+
+.historial li + li {
+  margin-top: 0;
+}
+
+.historial strong {
+  display: block;
 }
 
 /* Enlaces de la portada a cada documento. */
@@ -440,6 +579,66 @@ li + li {
   .ficha dd {
     margin-bottom: var(--s-8);
   }
+
+  /* Las tablas, en fichas: cada fila es un bloque y cada celda lleva delante el nombre de su columna. */
+  .tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tabla table,
+  .tabla tbody,
+  .tabla tr,
+  .tabla th,
+  .tabla td {
+    display: block;
+  }
+
+  .tabla tbody tr {
+    padding: var(--s-12) var(--s-16);
+    border-top: 1px solid var(--line);
+  }
+
+  .tabla caption + thead + tbody tr:first-child,
+  .tabla thead:first-child + tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .tabla td {
+    margin-top: var(--s-8);
+  }
+
+  .tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    color: var(--sub);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .meta {
+    flex-direction: column;
+  }
+}
+
+/* ── Más contraste (ajuste del sistema): líneas y textos secundarios más marcados ─────────────────────────── */
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: var(--line-strong);
+    --sub: var(--text);
+    --muted: var(--text);
+  }
 }
 
 /* ── Impresión: los textos legales se imprimen en negro sobre blanco ───────────────────────────────────────── */
@@ -451,7 +650,14 @@ li + li {
     --text: #000000;
     --sub: #333333;
     --muted: #333333;
-    --line: #cccccc;
+    --line: #bbbbbb;
+    --line-strong: #888888;
+    --control: transparent;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
   }
 
   .saltar,
@@ -459,7 +665,45 @@ li + li {
     display: none;
   }
 
+  .cabecera .contenedor,
+  .pie .contenedor {
+    padding-top: 0;
+    padding-bottom: var(--s-8);
+  }
+
   main {
     padding-top: var(--s-16);
+    padding-bottom: var(--s-16);
+  }
+
+  .contenedor {
+    max-width: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .tarjeta,
+  .tabla tr,
+  .historial li {
+    break-inside: avoid;
+  }
+
+  .tabla {
+    border-radius: 0;
+  }
+
+  code {
+    border: 1px solid var(--line);
+  }
+
+  /* En papel no hay enlaces: la dirección va detrás del texto. */
+  main a[href^="http"]::after {
+    content: " <" attr(href) ">";
+    color: var(--sub);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
   }
 }
