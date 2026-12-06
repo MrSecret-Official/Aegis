@@ -11,7 +11,7 @@
     "clave_huella": "14F26682D0916CDD81E37B6D61B7B526D98F0353"
   },
   "aegis": {
-    "revision": 1
+    "revision": 2
   },
   "rust": {
     "comentario": "El Rust con el que Mozilla compila esta versión de Firefox (taskcluster/kinds/toolchain/rust.yml › linux64-rust-cross, --channel). Hace falta el mismo: con otro, su LLVM no casa con el de clang/lld (LTO cruzado) ni con el perfil PGO. rustup comprueba cada componente contra el manifiesto oficial (sha256 de referencia aquí; rustup guarda una copia reescrita) y aegis.py, que `rustc -vV` da el commit del manifiesto. Al cambiar de versión de Firefox: verificar.py avisa si Mozilla cambia de Rust.",
