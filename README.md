@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/img/aegis-icono.png" width="128" height="128" alt="Aegis">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/aegis-blanco.svg">
+    <img src="docs/img/aegis-negro.svg" width="128" height="128" alt="Aegis">
+  </picture>
 </p>
 
 <h1 align="center">Aegis Browser</h1>
