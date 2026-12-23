@@ -290,6 +290,52 @@ li + li {
   font-size: 0.9375rem;
 }
 
+/* «Made with Slint»: lo pide la licencia de la interfaz de Aegis Setup (Slint Royalty-free 2.0, §2 b). El distintivo es
+   el oficial de Slint, sin tocar: la cápsula oscura sobre el fondo oscuro y la blanca sobre el claro. Lo de alrededor,
+   como las demás tarjetas de la web. */
+.hecho-con {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12) var(--s-24);
+  margin-top: var(--s-32);
+  padding: var(--s-16) var(--s-24);
+  border: 1px solid var(--line);
+  border-radius: var(--r-14);
+  color: inherit;
+  text-decoration: none;
+}
+
+.hecho-con:hover {
+  border-color: var(--line-strong);
+}
+
+.hecho-con-texto {
+  flex: 1 1 16em;
+}
+
+.hecho-con .titulo {
+  display: block;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hecho-con .detalle {
+  display: block;
+  color: var(--sub);
+  font-size: 0.875rem;
+}
+
+.hecho-con picture {
+  flex: none;
+}
+
+.distintivo {
+  display: block;
+}
+
 /* Tarjeta: superficie, borde de línea, radio 14 (sub-tarjeta de las páginas, DISENO §5). */
 .tarjeta {
   margin: 0 0 var(--s-24);
@@ -567,7 +613,8 @@ li + li {
   }
 
   .tarjeta,
-  .documentos a {
+  .documentos a,
+  .hecho-con {
     padding: var(--s-16);
   }
 

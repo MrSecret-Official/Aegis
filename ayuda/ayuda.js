@@ -28,7 +28,19 @@
     return exacto || PRINCIPAL[codigo.split("-")[0].toLowerCase()] || null;
   }
 
-  const partes = FORMA.exec(location.hash.slice(1));
+  // El visor de PDF (PdfStreamConverter.sys.mjs) solo rellena %VERSION%, %OS% y %LOCALE% en las direcciones de su
+  // ayuda: a esta página llegan tal cual. Entonces se ponen los del propio navegador (lo mismo que ya sabe la web de la
+  // ayuda de Firefox cuando se abre); si algo no cuadra con FORMA, la portada.
+  const SIN_RELLENAR = "%VERSION%/%OS%/%LOCALE%/";
+  let hash = location.hash.slice(1);
+  if (hash.startsWith(SIN_RELLENAR)) {
+    const version = (/\bFirefox\/(\d{1,4}(?:\.\d{1,4}){0,3})/.exec(navigator.userAgent) || [])[1] || "";
+    const plataforma = navigator.platform || "";
+    const sistema = plataforma.startsWith("Win") ? "WINNT" : plataforma.startsWith("Mac") ? "Darwin" : "Linux";
+    hash = version + "/" + sistema + "/" + (navigator.language || "en-US") + "/" + hash.slice(SIN_RELLENAR.length);
+  }
+
+  const partes = FORMA.exec(hash);
   const [, version, sistema, locale, tema, ancla] = partes || [];
 
   let destino = SUMO;

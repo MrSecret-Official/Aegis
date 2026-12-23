@@ -38,9 +38,9 @@
       first in thirty seconds and then in detail, what is stored on your device, who the browser may connect to, what
       each of them sees and what you can decide.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>1.4</dd></div>
-      <div><dt>Effective from</dt><dd>December 6, 2026</dd></div>
-      <div><dt>Previous</dt><dd><a href="#history">version 1.3, of December 1, 2026</a></dd></div>
+      <div><dt>Version</dt><dd>1.6</dd></div>
+      <div><dt>Effective from</dt><dd>December 23, 2026</dd></div>
+      <div><dt>Previous</dt><dd><a href="#history">version 1.5, of December 6, 2026</a></dd></div>
     </dl>
 
     <section class="tarjeta" aria-labelledby="essentials">
@@ -56,7 +56,8 @@
           notices, security and blocking lists, codecs, translation) go to whoever is listed in the
           <a href="#connections">table in section 6</a>, without cookies, and can be turned off whenever you want.</li>
         <li><strong>Your things stay on your device.</strong> History, bookmarks, passwords and verification codes are
-          stored in your profile and aren’t sent anywhere. With a strong primary password, not even someone who
+          stored in your profile and aren’t sent anywhere, except what you choose to sync, encrypted, in a folder of
+          yours (<a href="#sync">section 4</a>). With a strong primary password, not even someone who
           copies your profile can read your passwords.</li>
         <li><strong>The websites you visit do see you.</strong> They receive your IP address, as with any browser. Aegis
           reduces what they can learn about you, but it doesn’t make you anonymous: not even with Tor is it Tor Browser
@@ -79,7 +80,7 @@
         <li><a href="#on-request">What only happens if you ask for it</a></li>
         <li><a href="#third-parties">Third parties involved</a></li>
         <li><a href="#websites">What the websites you visit see</a></li>
-        <li><a href="#tor">The Tor window, frankly</a></li>
+        <li><a href="#tor">Aegis Anonymous (Tor), frankly</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#children">Children</a></li>
         <li><a href="#rights">Your rights</a></li>
@@ -113,7 +114,8 @@
         <li><strong>No servers of its own.</strong> Secret Studios has no servers that receive anything from the
           browser. What Aegis needs (the latest version number, the filter lists) are static files requested directly
           from whoever publishes them.</li>
-        <li><strong>No identifiers.</strong> Aegis creates no identifier for you or your device, and its User-Agent is
+        <li><strong>No identifiers.</strong> Aegis creates no identifier to recognize you. If you turn on sync, each
+          device gets a random one, which is only used for your files and is encrypted. Its User-Agent is
           the generic one, the same one millions of people use: it never says “Aegis”.</li>
         <li><strong>No advertising and no sale of data.</strong> There are no ads or sponsored content, and we don’t sell,
           rent or share data with anyone: we don’t have it.</li>
@@ -131,6 +133,8 @@
           models are downloaded once, <a href="#connections">section 6</a>).</li>
         <li><strong>Dark websites, Shields and fingerprinting protection.</strong> They work inside the browser, with what
           the page has already loaded.</li>
+        <li><strong>Folder sync.</strong> Aegis only reads and writes encrypted files in a folder of yours
+          (<a href="#sync">section 4</a>).</li>
       </ul>
     </section>
 
@@ -190,8 +194,8 @@
       <h2 id="device"><span class="num">4.</span> What stays on your device</h2>
       <p>Like any browser, Aegis stores on your device, in your profile, what it needs to work: your history, bookmarks,
         cookies and website data, the cache, the permissions you give each site and your settings. None of it is sent to
-        Secret Studios or anyone else, and you can delete it whenever you want from the browser’s privacy settings or by
-        deleting the profile.</p>
+        Secret Studios or anyone else, except what you choose to sync, encrypted, in a folder of yours. You can delete it
+        whenever you want from the browser’s privacy settings or by deleting the profile.</p>
       <ul>
         <li><strong>Passwords.</strong> They’re stored encrypted in your profile. A primary password is optional for
           saving them, and Aegis recommends creating one:
@@ -207,7 +211,7 @@
               verification code require one: if you haven’t created it, Aegis asks you to create it before going
               on.</li>
             <li>A password you copy from your saved passwords is cleared from the clipboard after 45 seconds if it’s
-              still there, and when you quit Aegis. The Tor window doesn’t offer to save passwords.</li>
+              still there, and when you quit Aegis. Aegis Anonymous doesn’t offer to save passwords.</li>
           </ul></li>
         <li><strong>Two-step verification codes</strong> you add: encrypted with the same key as your passwords.</li>
         <li><strong>Moving your passwords to another Aegis</strong> creates an encrypted file, wherever you choose, that
@@ -216,13 +220,36 @@
         <li><strong>Sessions.</strong> By default, Aegis keeps your sessions like any browser. If you turn on “Sign out
           of all sites when you quit Aegis” (Settings › Privacy › Sessions), on closing it deletes websites’ cookies and data,
           except for those you choose to keep.</li>
+        <li id="sync"><strong>Sync</strong> (optional, off by default). If you turn it on, Aegis keeps your data in the
+          folder you choose and reads it from there on your other devices. Aegis doesn’t connect to any cloud: if the
+          folder belongs to OneDrive, Google Drive or another service, that service’s program carries it.
+          <ul>
+            <li><strong>What it carries:</strong> bookmarks, settings and appearance, spaces, and the sites where you’ve
+              lowered Shields, each with its own switch. Passwords only if you turn them on separately, and they require a
+              primary password. History, cookies and tabs aren’t synced.</li>
+            <li><strong>Encryption:</strong> everything is encrypted on your device with a 24-word code that we never
+              send or know. <strong>Anyone with that code and the folder can read and change all of it.</strong> If you lose it,
+              we can’t recover it.</li>
+            <li><strong>The keys</strong> are stored in your profile, encrypted like your passwords. Without a primary
+              password, anyone who copies your profile and the folder can read what’s synced (not the passwords, because
+              they require one). With it, Aegis also stores the code, encrypted, so it can show it to you again.</li>
+            <li><strong>What whoever carries the folder sees:</strong> how many devices there are, the approximate size of
+              the files and when they change. They may keep previous versions and a recycle bin, even if you delete things
+              here.</li>
+            <li><strong>If you change the code,</strong> the new one protects what’s written from then on, not earlier
+              copies.</li>
+          </ul></li>
+        <li><strong>A space’s proxy</strong> (optional). The server and the username are stored unencrypted in your
+          profile; the proxy password, encrypted like the others.</li>
+        <li><strong>Desktop shortcut.</strong> Only if you ask for it in the first-run guide, in Settings or in the
+          installer. It carries the name and icon of Aegis, nothing about you.</li>
         <li><strong>Tor</strong> (optional). If you download it, the program and its state stay in your profile’s local
           folder until you press “Delete”.</li>
         <li><strong>Where your profile is.</strong> In the Microsoft Store version, Windows keeps the profile data in a
           folder of the app’s own and <strong>deletes it when you uninstall the app</strong>: make a copy first if you
           want to keep it. In a version downloaded from GitHub, in <code>%APPDATA%\Aegis</code> and
-          <code>%LOCALAPPDATA%\Aegis</code>; if you used one before, that profile isn’t deleted when you uninstall the
-          Store version.</li>
+          <code>%LOCALAPPDATA%\Aegis</code>; when you uninstall it, that profile stays until you delete those folders,
+          and uninstalling the Store version doesn’t delete it either.</li>
       </ul>
     </section>
 
@@ -260,8 +287,8 @@
               <th scope="row"><a href="#c-updates">Aegis updates</a></th>
               <td data-etiqueta="Who receives it">GitHub (GitHub Pages; and <code>github.com</code> if you update a GitHub
                 version)</td>
-              <td data-etiqueta="What it sees">That this browser requests the latest version number, at most once a day.
-                The address is the same for everyone.</td>
+              <td data-etiqueta="What it sees">That this browser requests the latest version number, at most once a day or
+                when you press “Check now”. The address is the same for everyone.</td>
               <td data-etiqueta="At the start">Ticked</td>
             </tr>
             <tr>
@@ -318,8 +345,9 @@
           <dd>GitHub: the project website on GitHub Pages (<code>mrsecret-official.github.io</code>) and, if you update a
             version downloaded from GitHub, <code>github.com</code> and its file download servers.</dd>
           <dt>When</dt>
-          <dd>When you accept, Aegis reads a small file with the latest version number; after that, at most once a day
-            while the browser is open. If there’s a new version, it tells you with an “Update” button and you decide: in
+          <dd>When you accept, Aegis reads a small file with the latest version number; after that, on its own, at most once a day
+            while the browser is open, or when you press “Check now” in Settings › About › “New versions” (at most once
+            a minute). If there’s a new version, it tells you with an “Update” button and you decide: in
             the Microsoft Store version it opens the Store; in a GitHub version, it checks for the update on GitHub and
             downloads it from there. In a GitHub version, “Check for updates” in “About Aegis” always checks, because you
             ask for it; in the Store version, Aegis’s updater is off.</dd>
@@ -352,9 +380,8 @@
           <dd>To know which website certificates have been revoked and which add-ons or graphics drivers are
             dangerous.</dd>
           <dt>How to turn it off</dt>
-          <dd>With its switch. Bear in mind that, without these lists, to know whether a website’s certificate has been
-            revoked Aegis asks the authority that issued it more often (<a href="#websites">section 9</a>): turning them
-            off means more of those checks, not fewer.</dd>
+          <dd>With its switch. Without these lists, Aegis can’t warn you that a website’s certificate has been revoked
+            (<a href="#websites">section 9</a>).</dd>
         </dl>
       </div>
 
@@ -411,8 +438,8 @@
           <dt>With whom</dt>
           <dd>Mozilla (Remote Settings).</dd>
           <dt>When</dt>
-          <dd>The list of languages, once a day and the first time Aegis offers to translate a page; a language’s model,
-            only when you ask to translate a page or download that language.</dd>
+          <dd>The list of languages, once a day and the first time Aegis offers to translate a page or you allow it when
+            asking for a translation; a language’s model, only when you ask to translate a page or download that language.</dd>
           <dt>What it receives</dt>
           <dd>Your IP and the User-Agent, without cookies and with a fixed language. From the models requested, the
             server knows which languages you translate between. <strong>The text of the pages never leaves your
@@ -420,7 +447,7 @@
           <dt>What for</dt>
           <dd>Translating websites without sending them to anyone.</dd>
           <dt>How to turn it off</dt>
-          <dd>With its switch. Without it, the option to translate doesn’t appear.</dd>
+          <dd>With its switch. Without it, nothing is downloaded; if you ask to translate a page, Aegis asks you first.</dd>
         </dl>
       </div>
 
@@ -479,13 +506,28 @@
                 (<code>about:config</code>); your add-ons will stop being updated.</td>
             </tr>
             <tr>
-              <th scope="row">Download Tor and open a Tor window</th>
+              <th scope="row">Download Tor and open Aegis Anonymous</th>
               <td data-etiqueta="Who receives it">The Tor Project, when you download it: it sees that your IP downloads
                 Tor. After that, the Tor network, only while the window is open. With bridges, their operators (obfs4)
                 or, with Snowflake, a content delivery network, public STUN servers and the volunteers who act as
-                proxies.</td>
+                proxies, and your DNS server sees the names of those servers (not the websites you visit). If that network
+                is missing a certificate, Windows may also download it from the authority that issued it. With bridges you
+                paste yourself, whoever runs them and, if their lines contain server names, your DNS server too.</td>
               <td data-etiqueta="How to avoid it">Don’t download it; “Delete” in Settings › Privacy › Tor removes what
                 was downloaded.</td>
+            </tr>
+            <tr>
+              <th scope="row">Set a proxy for a space</th>
+              <td data-etiqueta="Who receives it">The proxy you type in (Aegis doesn’t offer any): your IP, the name of
+                every website you open in that space, anything that isn’t encrypted and, if it asks for them, your username
+                and password. With SOCKS5 and HTTP, the username and password reach it unencrypted. If a website in that
+                space doesn’t load, Aegis checks whether the proxy responds, without sending it your password. If you
+                choose Tor, the Tor network: it hides your IP from websites, but the space isn’t Aegis Anonymous, it keeps
+                history and doesn’t have its other protections. If the proxy fails, the space has no network: it doesn’t
+                use your normal connection. Two things don’t go through it: the name of the proxy itself, which is looked
+                up in your connection’s DNS (to avoid it, enter its IP), and what Aegis requests on its own, such as
+                lists, new version notices or translation models.</td>
+              <td data-etiqueta="How to avoid it">Don’t set one, or go back to “Normal” in the space’s connection.</td>
             </tr>
             <tr>
               <th scope="row">Let a website know your location</th>
@@ -561,8 +603,9 @@
 
       <h3 id="github">GitHub</h3>
       <p>It hosts this website and the latest version file (GitHub Pages), Aegis’s open source code and, if there are
-        any, the downloadable releases. It receives your IP and the User-Agent when Aegis reads that file or when you
-        visit this website; as GitHub explains, it logs the IP of GitHub Pages visitors for security purposes. Its
+        any, the downloadable releases. It receives your IP and the User-Agent when Aegis reads that file, when you
+        visit this website or when you download the installer, which carries the browser inside and doesn’t connect to
+        anything; as GitHub explains, it logs the IP of GitHub Pages visitors for security purposes. Its
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy
         statement</a> explains this.</p>
 
@@ -590,7 +633,10 @@
         <li><strong>The authors of the filter lists</strong> (uBlock Origin, EasyList and eyeo, AdGuard, Brave) and the
           services where they publish them (GitHub, Cloudflare): they receive your IP when the lists are renewed.</li>
         <li><strong>Cisco and Google</strong>, for the video codecs (<a href="#c-codecs">section 6</a>).</li>
-        <li><strong>Certificate authorities</strong>, for certificate checks (<a href="#websites">section 9</a>).</li>
+        <li><strong>Certificate authorities that don’t come with Aegis</strong> (those of a company or a program), for
+          checks on their certificates (<a href="#websites">section 9</a>).</li>
+        <li><strong>Whoever runs the proxy</strong> you set for a space and <strong>the cloud service</strong> of the
+          folder you choose for syncing (sections <a href="#on-request">7</a> and <a href="#sync">4</a>).</li>
         <li><strong>The Tor Project</strong>, if you download Tor.</li>
         <li><strong>Proton AG</strong>, which holds our email on our behalf (a processor;
           <a href="https://proton.me/legal/privacy">its policy</a>): only if you write to us.</li>
@@ -616,13 +662,16 @@
       <p>Aegis reduces the rest: it keeps each website’s cookies separate, blocks ads and trackers, limits fingerprinting
         and removes tracking parameters from links. It also sends every website the Global Privacy Control signal, which
         asks them not to sell or share your data and has legal weight in some countries.</p>
-      <p><strong>Certificate checks.</strong> When you open a secure website (https) whose certificate isn’t covered by
-        the “Security lists”, Aegis asks the authority that issued that certificate whether it’s still valid. That
-        authority thus learns which website you’re opening, and the request is often unencrypted. It’s part of opening
-        the website, so it also happens before you press “Accept” in <code>about:conexiones</code>. With “Security
-        lists” on, it’s only needed for some certificates (extended validation, EV). It can be turned off entirely in <code>about:config</code>
-        (<code>security.OCSP.enabled</code> set to <code>0</code>), but we don’t recommend it: Aegis would stop checking
-        whether a website’s certificate has been revoked.</p>
+      <p><strong>Certificate checks.</strong> When you open a secure website (https), Aegis doesn’t ask the authority that
+        issued its certificate whether it’s still valid, so that authority doesn’t learn from Aegis which website you’re
+        opening. Aegis recognizes revoked certificates on your computer, with the “Security lists”. If you haven’t accepted
+        them or you turn them off, a revoked one can go through without a warning, unless the website itself sends the
+        authority’s answer.</p>
+      <p>There’s one exception: certificates from an authority that doesn’t come with Aegis, such as those added by a
+        company, an antivirus or you. The lists don’t cover them and, if the certificate says where to ask, Aegis asks
+        that authority, often unencrypted and also before you press “Accept” in <code>about:conexiones</code>: it receives
+        your IP and which certificate is being checked. You can turn it off in <code>about:config</code>
+        (<code>security.OCSP.enabled</code> set to <code>0</code>).</p>
       <p><strong>What Aegis can’t prevent.</strong> Your internet provider, or whoever runs your network, can see which
         websites you connect to. Hiding some data is also a signal: very few people browse with this much protection, and
         a determined website can tell you apart. No blocker is completely undetectable. What each website does with what
@@ -630,18 +679,22 @@
     </section>
 
     <section aria-labelledby="tor">
-      <h2 id="tor"><span class="num">10.</span> The Tor window, frankly</h2>
-      <p>The “New private window with Tor” opens a separate Aegis, with a throwaway profile, where all traffic goes
-        through the Tor network: websites see a Tor IP, not yours; each site goes through its own circuit; nothing goes
-        out directly; and when you close it the profile is deleted. But:</p>
+      <h2 id="tor"><span class="num">10.</span> Aegis Anonymous (Tor), frankly</h2>
+      <p>“Aegis Anonymous” opens a separate Aegis, with a throwaway profile, where all traffic goes through the Tor
+        network: websites see a Tor IP, not yours; each site goes through its own circuit; nothing goes out directly;
+        and when you close it the profile is deleted (if another program has one of its files open, Aegis tells you and
+        tries again later). But:</p>
       <ul>
-        <li><strong>Aegis with Tor isn’t Tor Browser.</strong> Tor Browser makes all its users look like the same browser;
+        <li><strong>Aegis Anonymous isn’t Tor Browser.</strong> Tor Browser makes all its users look like the same browser;
           Aegis is easier to tell apart. Websites can tell that you’re “someone using Aegis over Tor”, which is far fewer
           people. <strong>If your safety depends on anonymity, use Tor Browser.</strong></li>
         <li><strong>Your internet provider sees that you use Tor</strong> (not what you do). Bridges make it harder to
           see. Downloading Tor can be seen too.</li>
         <li><strong>What you open outside the browser doesn’t go through Tor:</strong> a downloaded file you open with
-          another program, an email link, an app that opens from a link.</li>
+          another program.</li>
+        <li><strong>It doesn’t know whether a website’s certificate has been revoked:</strong> it doesn’t download the
+          “Security lists” or ask the authority that issued it. It does take into account the answer the website itself sends along
+          with its certificate.</li>
         <li><strong>Your disk keeps a trace that you use Tor</strong> (the program and its state) until you press
           “Delete”.</li>
         <li><strong>Some websites block Tor or ask for captchas.</strong></li>
@@ -653,9 +706,10 @@
       <ul>
         <li><strong>What we don’t have can’t leak.</strong> Since we keep no browser data, a security problem on our side
           can’t expose your browsing, your passwords or your history.</li>
-        <li><strong>What’s stored is encrypted.</strong> Passwords and verification codes are encrypted in your profile,
-          and the file for moving them to another Aegis uses strong encryption and a six-word code.</li>
-        <li><strong>Downloads are checked.</strong> The Microsoft Store package is signed by Microsoft. What Aegis
+        <li><strong>What’s stored is encrypted.</strong> Passwords and verification codes are encrypted in your profile;
+          the file for moving them to another Aegis uses strong encryption and a six-word code; and what you sync is encrypted with a 24-word code.</li>
+        <li><strong>Downloads are checked.</strong> The Microsoft Store package is signed by Microsoft; the GitHub
+          installer isn’t signed, and Windows may warn you when you open it. What Aegis
           downloads is checked before it’s used: Tor, against a fingerprint fixed in Aegis; codecs, against the one
           given by Mozilla’s server; filter lists, that they arrive complete and work (if not, the previous one
           stays).</li>
@@ -719,8 +773,7 @@
 
     <section aria-labelledby="changes">
       <h2 id="changes"><span class="num">15.</span> Changes to this policy</h2>
-      <p>If Aegis changes what it connects to or adds features that process data (for example, the planned encrypted sync
-        with your own cloud), we’ll update this policy <strong>before</strong> releasing that version, change the date
+      <p>If Aegis changes what it connects to or adds features that process data, we’ll update this policy <strong>before</strong> releasing that version, change the date
         and version number here, and explain what changes in the <a href="#history">history</a>.</p>
       <p>If the change affects what Aegis does with your data, we’ll also say so in the What’s new page of that Aegis
         version. We’ll never use data we already hold in a different way without your permission. If you need the full
@@ -730,6 +783,16 @@
     <section aria-labelledby="history">
       <h2 id="history"><span class="num">16.</span> Version history</h2>
       <ul class="historial">
+        <li><strong>Version 1.6 (December 23, 2026)</strong> Since Aegis 162.0.2-10: encrypted sync through a folder of
+          yours, a separate proxy for each space, a desktop shortcut and an installer on GitHub. The first three, only if
+          you turn them on. The Tor window is now called Aegis Anonymous, and accepts your own bridges, and the policy now explains
+          that Aegis Anonymous doesn’t check whether certificates have been revoked. The connections Aegis makes on its own don’t
+          change. We fixed a mistake in section 9: it said that Aegis
+          asks certificate authorities when you open a website, and it only does so with those that don’t come with
+          Aegis.</li>
+        <li><strong>Version 1.5 (December 6, 2026)</strong> Since Aegis 161.0.1-3, Settings › About › “New versions”
+          has a “Check now” button that reads the latest version number when you press it (at most once a minute), and the
+          new-version notice opens on its own once per version. What is sent doesn’t change.</li>
         <li><strong>Version 1.4 (December 6, 2026)</strong> Rewritten to read better: summary, contents and
           connection tables; third parties, the Tor window, security and rights explained one by one; and the Spanish
           version now addresses the reader informally, like the browser. Adds what was missing: VPNs and proxies from

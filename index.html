@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark light">
   <title>Aegis</title>
-  <meta name="description" content="Aegis es un navegador web privado: no recoge datos suyos y no se conecta a nada por su cuenta hasta que usted lo decide.">
+  <meta name="description" content="Aegis es un navegador web privado: no recoge tus datos y no se conecta a nada por su cuenta hasta que tú lo decides.">
   <link rel="canonical" href="https://mrsecret-official.github.io/Aegis/">
   <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/">
   <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/">
@@ -34,15 +34,15 @@
 
   <main id="contenido" class="contenedor">
     <h1>Aegis</h1>
-    <p class="entradilla">Aegis es un navegador web para Windows que no recoge datos suyos: bloquea anuncios y
-      rastreadores, y no se conecta a nada por su cuenta hasta que usted lo decide. Protege mucho, pero no lo oculta todo:
-      las webs siguen viendo su dirección IP, no es Tor Browser y ningún bloqueador es invisible del todo.</p>
+    <p class="entradilla">Aegis es un navegador web para Windows que no recoge tus datos: bloquea anuncios y
+      rastreadores, y no se conecta a nada por su cuenta hasta que tú lo decides. Protege mucho, pero no lo oculta todo:
+      las webs siguen viendo tu dirección IP, no es Tor Browser y ningún bloqueador es invisible del todo.</p>
 
     <ul class="documentos">
       <li>
         <a href="privacidad/">
           <span class="titulo">Política de privacidad</span>
-          <span class="detalle">Qué se queda en su equipo, con quién puede conectarse Aegis y cómo lo apaga.</span>
+          <span class="detalle">Qué se queda en tu equipo, con quién puede conectarse Aegis y cómo lo apagas.</span>
         </a>
       </li>
       <li>
@@ -53,9 +53,35 @@
       </li>
     </ul>
 
-    <h2>Descarga</h2>
-    <p>Aegis está en la Microsoft Store con el nombre «Aegis Browser», publicado por Secret Studios:
-      <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH">Aegis Browser en la Microsoft Store</a>.</p>
+    <h2 id="descarga">Descarga</h2>
+    <ul class="documentos">
+      <li>
+        <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH">
+          <span class="titulo">Aegis Browser en la Microsoft Store</span>
+          <span class="detalle">La Tienda firma el paquete y lo actualiza sola.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe">
+          <span class="titulo">Aegis Setup, el instalador para Windows</span>
+          <span class="detalle">Un solo archivo, sin permisos de administrador. Aegis te avisa de cada versión nueva y tú decides cuándo instalarla.</span>
+        </a>
+      </li>
+    </ul>
+    <p>Las dos descargas son el mismo navegador, para Windows 10 y 11 de 64 bits, publicado por Secret Studios.</p>
+    <p class="nota">Aegis Setup no lleva firma de código, así que Windows puede avisar al abrirlo. Si tu equipo tiene activado
+      el Control inteligente de aplicaciones, lo bloqueará: en ese caso, instala Aegis desde la Microsoft Store. Para
+      comprobar que se ha descargado bien, compara su suma SHA-256 con <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256">la publicada</a>.</p>
+    <a class="hecho-con" href="https://slint.dev/">
+      <span class="hecho-con-texto">
+        <span class="titulo">El instalador está hecho con Slint</span>
+        <span class="detalle">La biblioteca con la que se dibujan las ventanas de Aegis Setup.</span>
+      </span>
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="hecho-con-slint-claro.svg">
+        <img class="distintivo" src="hecho-con-slint-oscuro.svg" alt="#MadeWithSlint" width="106" height="49">
+      </picture>
+    </a>
   </main>
 
   <footer class="pie">

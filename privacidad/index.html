@@ -38,9 +38,9 @@
       segundos y después en detalle, qué se guarda en tu equipo, con quién puede conectarse el navegador, qué ve cada uno
       y qué puedes decidir tú.</p>
     <dl class="meta">
-      <div><dt>Versión</dt><dd>1.4</dd></div>
-      <div><dt>Vigente desde</dt><dd>6 de diciembre de 2026</dd></div>
-      <div><dt>Anterior</dt><dd><a href="#historial">versión 1.3, del 1 de diciembre de 2026</a></dd></div>
+      <div><dt>Versión</dt><dd>1.6</dd></div>
+      <div><dt>Vigente desde</dt><dd>23 de diciembre de 2026</dd></div>
+      <div><dt>Anterior</dt><dd><a href="#historial">versión 1.5, del 6 de diciembre de 2026</a></dd></div>
     </dl>
 
     <section class="tarjeta" aria-labelledby="esencial">
@@ -56,7 +56,8 @@
           versiones, listas de seguridad y de bloqueo, códecs, traducción) van a quien se indica en la
           <a href="#conexiones">tabla del apartado 6</a>, sin cookies, y se apagan cuando quieras.</li>
         <li><strong>Lo tuyo se queda en tu equipo.</strong> Historial, marcadores, contraseñas y códigos de verificación
-          se guardan en tu perfil y no se envían a ningún sitio. Con una contraseña principal fuerte, ni quien copie tu
+          se guardan en tu perfil y no se envían a ningún sitio, salvo lo que decidas sincronizar, cifrado, en una
+          carpeta tuya (<a href="#sincronizacion">apartado 4</a>). Con una contraseña principal fuerte, ni quien copie tu
           perfil puede leer tus contraseñas.</li>
         <li><strong>Las webs que visitas sí te ven.</strong> Reciben tu dirección IP, como con cualquier navegador. Aegis
           reduce lo que pueden saber de ti, pero no te hace anónimo: tampoco con Tor es Tor Browser
@@ -79,7 +80,7 @@
         <li><a href="#solo-si-lo-pides">Lo que solo ocurre si tú lo pides</a></li>
         <li><a href="#terceros">Terceros que intervienen</a></li>
         <li><a href="#webs">Lo que ven las webs que visitas</a></li>
-        <li><a href="#tor">La ventana con Tor, con franqueza</a></li>
+        <li><a href="#tor">Aegis anónimo (Tor), con franqueza</a></li>
         <li><a href="#seguridad">Seguridad</a></li>
         <li><a href="#menores">Menores</a></li>
         <li><a href="#derechos">Tus derechos</a></li>
@@ -113,7 +114,8 @@
         <li><strong>Sin servidores propios.</strong> Secret Studios no tiene servidores que reciban nada del navegador.
           Lo que Aegis necesita (el número de la última versión, las listas de filtros) son archivos estáticos que se
           piden directamente a quien los publica.</li>
-        <li><strong>Sin identificadores.</strong> Aegis no crea ningún identificador tuyo ni de tu equipo, y su
+        <li><strong>Sin identificadores.</strong> Aegis no crea ningún identificador para reconocerte. Si activas la
+          sincronización, cada equipo tiene uno al azar, que solo sirve para tus archivos y va cifrado. Su
           User-Agent es el genérico, el mismo que usan millones de personas: nunca dice «Aegis».</li>
         <li><strong>Sin publicidad ni venta de datos.</strong> No hay anuncios ni contenido patrocinado, y no vendemos,
           alquilamos ni compartimos datos con nadie: no los tenemos.</li>
@@ -134,6 +136,8 @@
           modelos de idioma se descargan una vez, <a href="#conexiones">apartado 6</a>).</li>
         <li><strong>Webs en oscuro, Escudos y protección de la huella.</strong> Trabajan dentro del navegador, con lo que
           ya ha cargado la página.</li>
+        <li><strong>Sincronización por carpeta.</strong> Aegis solo lee y escribe archivos cifrados en una carpeta tuya
+          (<a href="#sincronizacion">apartado 4</a>).</li>
       </ul>
     </section>
 
@@ -195,8 +199,8 @@
       <h2 id="equipo"><span class="num">4.</span> Lo que se queda en tu equipo</h2>
       <p>Como cualquier navegador, Aegis guarda en tu equipo, en tu perfil, lo que necesita para funcionar: el historial,
         los marcadores, las cookies y los datos de las webs, la caché, los permisos que das a cada sitio y tus ajustes.
-        Nada de eso se envía a Secret Studios ni a nadie más, y puedes borrarlo cuando quieras desde los ajustes de
-        privacidad del navegador o borrando el perfil.</p>
+        Nada de eso se envía a Secret Studios ni a nadie más, salvo lo que decidas sincronizar, cifrado, en una carpeta
+        tuya. Puedes borrarlo cuando quieras desde los ajustes de privacidad del navegador o borrando el perfil.</p>
       <ul>
         <li><strong>Contraseñas.</strong> Se guardan cifradas en el perfil. La contraseña principal es opcional para
           guardarlas, y Aegis te recomienda crearla:
@@ -211,7 +215,7 @@
             <li>Pasar las contraseñas a otro Aegis, recibirlas de otro Aegis y añadir un código de verificación en dos
               pasos exigen tenerla: si no la has creado, Aegis te pide crearla antes de seguir.</li>
             <li>Una contraseña que copias desde tus contraseñas guardadas se borra del portapapeles a los 45 segundos si
-              sigue ahí, y al cerrar Aegis. La ventana con Tor no ofrece guardar contraseñas.</li>
+              sigue ahí, y al cerrar Aegis. Aegis anónimo no ofrece guardar contraseñas.</li>
           </ul></li>
         <li><strong>Códigos de verificación en dos pasos</strong> que añadas: cifrados con la misma clave que las
           contraseñas.</li>
@@ -221,13 +225,35 @@
         <li><strong>Sesiones.</strong> De serie, Aegis guarda tus sesiones como cualquier navegador. Si activas «Cerrar
           las sesiones al salir de Aegis» (Ajustes › Privacidad › Sesiones), al cerrar borra las cookies y los datos de
           las webs, salvo las que elijas conservar.</li>
+        <li id="sincronizacion"><strong>Sincronización</strong> (opcional, apagada de serie). Si la activas, Aegis
+          guarda tus datos en la carpeta que elijas y los lee de ahí en tus otros equipos. Aegis no se conecta a ninguna
+          nube: si la carpeta es de OneDrive, Google Drive u otro servicio, la lleva el programa de ese servicio.
+          <ul>
+            <li><strong>Qué lleva:</strong> marcadores, ajustes y aspecto, espacios y los sitios donde has bajado los
+              Escudos, cada tipo con su interruptor. Las contraseñas, solo si las enciendes aparte, y exigen una contraseña
+              principal. El historial, las cookies y las pestañas no se sincronizan.</li>
+            <li><strong>Cifrado:</strong> todo se cifra en tu equipo con un código de 24 palabras que no enviamos ni conocemos.
+              <strong>Quien tenga ese código y la carpeta puede leerlo y cambiarlo todo.</strong> Si lo pierdes,
+              nosotros no podemos recuperarlo.</li>
+            <li><strong>Las claves</strong> se guardan en tu perfil, cifradas como tus contraseñas. Sin contraseña
+              principal, quien copie tu perfil y la carpeta puede leer lo sincronizado (las contraseñas no, porque exigen
+              tenerla). Con ella, Aegis guarda también el código, cifrado, para enseñártelo otra vez.</li>
+            <li><strong>Lo que ve quien lleve la carpeta:</strong> cuántos equipos hay, el tamaño aproximado de los
+              archivos y cuándo cambian. Puede guardar versiones anteriores y una papelera, aunque aquí lo borres.</li>
+            <li><strong>Si cambias el código,</strong> el nuevo protege lo que se escriba desde entonces, no las copias de
+              antes.</li>
+          </ul></li>
+        <li><strong>Proxy de un espacio</strong> (opcional). El servidor y el usuario se guardan en tu perfil sin cifrar;
+          la contraseña del proxy, cifrada como las demás.</li>
+        <li><strong>Acceso directo en el escritorio.</strong> Solo si lo pides en la primera guía, en Ajustes o en el
+          instalador. Lleva el nombre y el icono de Aegis, nada sobre ti.</li>
         <li><strong>Tor</strong> (opcional). Si lo descargas, el programa y su estado quedan en la carpeta local de tu
           perfil hasta que pulses «Borrar».</li>
         <li><strong>Dónde está el perfil.</strong> En la versión de la Microsoft Store, Windows guarda los datos del perfil
           en una carpeta propia de la aplicación y <strong>los borra al desinstalarla</strong>: haz antes una copia si
           quieres conservarlos. En una versión descargada de GitHub, en <code>%APPDATA%\Aegis</code> y
-          <code>%LOCALAPPDATA%\Aegis</code>; si la usaste antes, ese perfil no se borra al desinstalar la de la
-          Tienda.</li>
+          <code>%LOCALAPPDATA%\Aegis</code>; al desinstalarla, ese perfil se queda hasta que borres esas carpetas, y
+          tampoco se borra al desinstalar la de la Tienda.</li>
       </ul>
     </section>
 
@@ -266,7 +292,7 @@
               <td data-etiqueta="Quién la recibe">GitHub (GitHub Pages; y <code>github.com</code> si actualizas una
                 versión de GitHub)</td>
               <td data-etiqueta="Qué ve">Que ese navegador pide el número de la última versión, una vez al día como
-                mucho. La dirección es la misma para todos.</td>
+                mucho o cuando pulsas «Comprobar ahora». La dirección es la misma para todos.</td>
               <td data-etiqueta="Al empezar">Marcado</td>
             </tr>
             <tr>
@@ -323,8 +349,9 @@
           <dd>GitHub: la web del proyecto en GitHub Pages (<code>mrsecret-official.github.io</code>) y, si actualizas una
             versión descargada de GitHub, <code>github.com</code> y sus servidores de descarga de archivos.</dd>
           <dt>Cuándo</dt>
-          <dd>Al aceptarlo, Aegis lee un archivo pequeño con el número de la última versión; después, como mucho una vez
-            al día con el navegador abierto. Si hay una versión nueva, te lo dice con un botón «Actualizar» y tú decides:
+          <dd>Al aceptarlo, Aegis lee un archivo pequeño con el número de la última versión; después, sola, como mucho una vez
+            al día con el navegador abierto, o cuando pulsas «Comprobar ahora» en Ajustes › Acerca de › «Versiones
+            nuevas» (como mucho una vez por minuto). Si hay una versión nueva, te lo dice con un botón «Actualizar» y tú decides:
             en la versión de la Microsoft Store abre la Tienda; en una de GitHub, comprueba y descarga la actualización
             de allí. En una versión de GitHub, «Buscar actualizaciones» en «Acerca de Aegis» comprueba siempre, porque lo
             pides tú; en la de la Tienda, el actualizador de Aegis está apagado.</dd>
@@ -355,9 +382,8 @@
           <dd>Saber qué certificados de webs se han revocado y qué complementos o controladores gráficos son
             peligrosos.</dd>
           <dt>Cómo apagarla</dt>
-          <dd>Con su interruptor. Ten en cuenta que, sin estas listas, para saber si el certificado de una web está
-            revocado Aegis pregunta más a menudo a la autoridad que lo emitió (<a href="#webs">apartado 9</a>):
-            apagarlas hace que haya más consultas, no menos.</dd>
+          <dd>Con su interruptor. Sin estas listas, Aegis no puede avisarte de que el certificado de una web se ha revocado
+            (<a href="#webs">apartado 9</a>).</dd>
         </dl>
       </div>
 
@@ -412,15 +438,15 @@
           <dt>Con quién</dt>
           <dd>Mozilla (Remote Settings).</dd>
           <dt>Cuándo</dt>
-          <dd>La lista de idiomas, una vez al día y la primera vez que Aegis te ofrece traducir una página; el modelo de
-            un idioma, solo cuando pides traducir una página o descargas ese idioma.</dd>
+          <dd>La lista de idiomas, una vez al día y la primera vez que Aegis te ofrece traducir una página o lo permites
+            al pedir una traducción; el modelo de un idioma, solo cuando pides traducir una página o descargas ese idioma.</dd>
           <dt>Qué recibe</dt>
           <dd>Tu IP y el User-Agent, sin cookies y con un idioma fijo. Por los modelos que se piden, el servidor sabe
             entre qué idiomas traduces. <strong>El texto de las páginas nunca sale de tu equipo.</strong></dd>
           <dt>Para qué</dt>
           <dd>Traducir webs sin enviarlas a nadie.</dd>
           <dt>Cómo apagarla</dt>
-          <dd>Con su interruptor. Sin él, la opción de traducir no aparece.</dd>
+          <dd>Con su interruptor. Sin él no se descarga nada; si pides traducir una página, Aegis te pregunta antes.</dd>
         </dl>
       </div>
 
@@ -479,12 +505,27 @@
                 (<code>about:config</code>); los complementos dejarán de actualizarse.</td>
             </tr>
             <tr>
-              <th scope="row">Descargas Tor y abres una ventana con Tor</th>
+              <th scope="row">Descargas Tor y abres Aegis anónimo</th>
               <td data-etiqueta="Quién lo recibe">El Tor Project, al descargarlo: ve que tu IP descarga Tor. Después, la
                 red Tor, solo mientras la ventana está abierta. Con puentes, sus operadores (obfs4) o, con Snowflake, una
-                red de distribución de contenidos, servidores STUN públicos y los voluntarios que hacen de proxy.</td>
+                red de distribución de contenidos, servidores STUN públicos y los voluntarios que hacen de proxy, y tu servidor DNS
+                ve los nombres de esos servidores (no las webs que visitas). Si a esa red le falta
+                un certificado, Windows puede descargarlo también, desde la autoridad que lo emitió. Con los puentes que pegues
+                tú, quien los lleve y, si en sus líneas hay nombres de servidores, también tu servidor DNS.</td>
               <td data-etiqueta="Cómo evitarlo">No descargarlo; «Borrar» en Ajustes › Privacidad › Tor quita lo
                 descargado.</td>
+            </tr>
+            <tr>
+              <th scope="row">Pones un proxy a un espacio</th>
+              <td data-etiqueta="Quién lo recibe">El proxy que escribas tú (Aegis no ofrece ninguno): tu IP, el nombre de
+                cada web que abras en ese espacio, lo que no vaya cifrado y, si pide usuario y contraseña, también. Con
+                SOCKS5 y HTTP, el usuario y la contraseña le llegan sin cifrar. Si una web de ese espacio no carga, Aegis
+                comprueba si el proxy responde, sin enviarle tu contraseña. Si eliges Tor, la red Tor: oculta tu IP
+                a las webs, pero el espacio no es Aegis anónimo, guarda historial y no lleva sus demás protecciones. Si el
+                proxy falla, el espacio se queda sin red: no usa tu conexión normal. Dos cosas no van por él: el nombre del
+                propio proxy, que se busca en el DNS de tu conexión (se evita poniendo su IP), y lo que Aegis pide por su
+                cuenta, como las listas, los avisos de versiones o los modelos de traducción.</td>
+              <td data-etiqueta="Cómo evitarlo">No ponerlo, o volver a «Normal» en la conexión del espacio.</td>
             </tr>
             <tr>
               <th scope="row">Permites tu ubicación a una web</th>
@@ -561,8 +602,8 @@
 
       <h3 id="github">GitHub</h3>
       <p>Aloja esta web y el archivo con el número de la última versión (GitHub Pages), el código abierto de Aegis y,
-        si las hay, las versiones descargables. Recibe tu IP y el User-Agent cuando Aegis lee ese archivo o cuando
-        visitas esta web; según explica GitHub, registra la IP de quienes visitan GitHub Pages por motivos de seguridad.
+        si las hay, las versiones descargables. Recibe tu IP y el User-Agent cuando Aegis lee ese archivo, cuando
+        visitas esta web o cuando descargas el instalador, que lleva el navegador dentro y no se conecta a nada; según explica GitHub, registra la IP de quienes visitan GitHub Pages por motivos de seguridad.
         Su <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
         hreflang="en">declaración de privacidad</a> lo explica.</p>
 
@@ -589,9 +630,12 @@
         <li><strong>Autores de las listas de filtros</strong> (uBlock Origin, EasyList y eyeo, AdGuard, Brave) y los
           servicios donde las publican (GitHub, Cloudflare): reciben tu IP al renovar las listas.</li>
         <li><strong>Cisco y Google</strong>, por los códecs de vídeo (<a href="#c-codecs">apartado 6</a>).</li>
-        <li><strong>Autoridades de certificación</strong>, por la comprobación de certificados
-          (<a href="#webs">apartado 9</a>).</li>
+        <li><strong>Autoridades de certificación que no vienen con Aegis</strong> (las de una empresa o un programa), por
+          la comprobación de sus certificados (<a href="#webs">apartado 9</a>).</li>
         <li><strong>El Tor Project</strong>, si descargas Tor.</li>
+        <li><strong>Quien lleve el proxy</strong> que pongas a un espacio y <strong>el servicio de nube</strong> de la
+          carpeta que elijas para sincronizar (apartados <a href="#solo-si-lo-pides">7</a> y
+          <a href="#sincronizacion">4</a>).</li>
         <li><strong>Proton AG</strong>, que guarda nuestro correo por encargo nuestro (encargado del tratamiento; <a
           href="https://proton.me/legal/privacy" hreflang="en">su política</a>): solo si nos escribes.</li>
       </ul>
@@ -616,13 +660,15 @@
       <p>Aegis reduce lo demás: separa las cookies de cada web, bloquea anuncios y rastreadores, limita la huella digital
         y quita de los enlaces los parámetros de rastreo. Además, envía a todas las webs la señal Global Privacy Control,
         que les pide que no vendan ni compartan tus datos y que en algunos países tiene valor legal.</p>
-      <p><strong>Comprobación de certificados.</strong> Al abrir una web segura (https) cuyo certificado no cubren las
-        «Listas de seguridad», Aegis pregunta a la autoridad que emitió ese certificado si sigue siendo válido. Esa
-        autoridad sabe así qué web abres, y la consulta va a menudo sin cifrar. Es parte de abrir la web, así que
-        también ocurre antes de pulsar «Aceptar» en <code>about:conexiones</code>. Con las «Listas de seguridad»
-        activadas, solo hace falta para algunos certificados (los de validación extendida, EV). Se puede apagar del todo en <code>about:config</code>
-        (<code>security.OCSP.enabled</code> en <code>0</code>), pero no te lo recomendamos: Aegis dejaría de comprobar
-        si el certificado de una web ha sido revocado.</p>
+      <p><strong>Comprobación de certificados.</strong> Al abrir una web segura (https), Aegis no pregunta a la autoridad
+        que emitió su certificado si sigue siendo válido, así que esa autoridad no se entera por Aegis de qué web abres.
+        Aegis reconoce en tu equipo los certificados revocados, con las «Listas de seguridad». Si no las has aceptado o las
+        apagas, uno revocado puede pasar sin aviso, salvo que la propia web envíe la respuesta de la autoridad.</p>
+      <p>Hay una excepción: los certificados de una autoridad que no viene con Aegis, como las que añaden una empresa, un
+        antivirus o tú. Las listas no los cubren y, si el certificado dice dónde preguntar, Aegis pregunta a esa
+        autoridad, a menudo sin cifrar y también antes de pulsar «Aceptar» en <code>about:conexiones</code>: recibe tu IP
+        y qué certificado se comprueba. Se puede apagar en <code>about:config</code>
+        (<code>security.OCSP.enabled</code> en <code>0</code>).</p>
       <p><strong>Lo que Aegis no puede evitar.</strong> Tu proveedor de internet o quien administre tu red puede ver a
         qué webs te conectas. Ocultar algunos datos también es una señal: muy poca gente navega con tantas protecciones,
         y una web con empeño puede distinguirte. Ningún bloqueador es indetectable del todo. Lo que cada web haga con lo
@@ -630,18 +676,21 @@
     </section>
 
     <section aria-labelledby="tor">
-      <h2 id="tor"><span class="num">10.</span> La ventana con Tor, con franqueza</h2>
-      <p>La «Nueva ventana privada con Tor» abre otro Aegis aparte, con un perfil de usar y tirar, en el que todo el
-        tráfico va por la red Tor: las webs ven una IP de Tor, no la tuya; cada sitio va por su propio circuito; nada
-        sale directo, y al cerrarla el perfil se borra. Pero:</p>
+      <h2 id="tor"><span class="num">10.</span> Aegis anónimo (Tor), con franqueza</h2>
+      <p>«Aegis anónimo» abre otro Aegis aparte, con un perfil de usar y tirar, en el que todo el tráfico va por la
+        red Tor: las webs ven una IP de Tor, no la tuya; cada sitio va por su propio circuito; nada sale directo, y al
+        cerrarlo el perfil se borra (si otro programa tiene abierto un archivo suyo, Aegis te lo dice y lo vuelve a
+        intentar más tarde). Pero:</p>
       <ul>
-        <li><strong>Aegis con Tor no es Tor Browser.</strong> Tor Browser hace que todos sus usuarios parezcan el mismo
+        <li><strong>Aegis anónimo no es Tor Browser.</strong> Tor Browser hace que todos sus usuarios parezcan el mismo
           navegador; a Aegis se le distingue más. Las webs pueden saber que eres «alguien con Aegis por Tor», que son
           muchos menos. <strong>Si tu seguridad depende del anonimato, usa Tor Browser.</strong></li>
         <li><strong>Tu proveedor de internet ve que usas Tor</strong> (no qué haces). Con puentes cuesta más verlo.
           Descargar Tor también se ve.</li>
         <li><strong>Lo que abras fuera del navegador no va por Tor:</strong> un archivo descargado que abres con otro
-          programa, un enlace de correo, una app que se abre desde un enlace.</li>
+          programa.</li>
+        <li><strong>No sabe si el certificado de una web está revocado:</strong> no descarga las «Listas de seguridad»
+          ni pregunta a la autoridad que lo emitió. Sí tiene en cuenta la respuesta que envía la propia web junto a su certificado.</li>
         <li><strong>Queda rastro en tu disco de que usas Tor</strong> (el programa y su estado) hasta que pulses
           «Borrar».</li>
         <li><strong>Algunas webs bloquean Tor o piden captchas.</strong></li>
@@ -654,8 +703,10 @@
         <li><strong>Lo que no tenemos no se puede filtrar.</strong> Como no guardamos datos del navegador, un problema
           de seguridad por nuestra parte no puede exponer tu navegación, tus contraseñas ni tu historial.</li>
         <li><strong>Lo que se guarda, cifrado.</strong> Las contraseñas y los códigos de verificación van cifrados en tu
-          perfil, y el archivo para pasarlos a otro Aegis, con un cifrado fuerte y un código de seis palabras.</li>
-        <li><strong>Descargas comprobadas.</strong> El paquete de la Microsoft Store lo firma Microsoft. Lo que Aegis
+          perfil; el archivo para pasarlos a otro Aegis, con un cifrado fuerte y un código de seis palabras; y lo que
+          sincronizas, con uno de 24.</li>
+        <li><strong>Descargas comprobadas.</strong> El paquete de la Microsoft Store lo firma Microsoft; el instalador
+          de GitHub no lleva firma, y Windows puede avisarte al abrirlo. Lo que Aegis
           descarga se comprueba antes de usarse: Tor, con una huella fijada en Aegis; los códecs, con la que da el
           servidor de Mozilla; las listas de filtros, que lleguen enteras y funcionen (si no, se queda la anterior).</li>
         <li><strong>Al día con su base.</strong> Aegis sigue de cerca cada versión y cada corrección de seguridad del
@@ -717,8 +768,7 @@
 
     <section aria-labelledby="cambios">
       <h2 id="cambios"><span class="num">15.</span> Cambios en esta política</h2>
-      <p>Si Aegis cambia lo que conecta o añade funciones que traten datos (por ejemplo, la sincronización cifrada con tu
-        propia nube, que está prevista), actualizaremos esta política <strong>antes</strong> de publicar esa versión,
+      <p>Si Aegis cambia lo que conecta o añade funciones que traten datos, actualizaremos esta política <strong>antes</strong> de publicar esa versión,
         cambiaremos aquí la fecha y el número de versión, y explicaremos qué cambia en el
         <a href="#historial">historial</a>.</p>
       <p>Si el cambio afecta a lo que Aegis hace con tus datos, lo diremos también en las novedades de esa versión de
@@ -729,6 +779,15 @@
     <section aria-labelledby="historial">
       <h2 id="historial"><span class="num">16.</span> Historial de versiones</h2>
       <ul class="historial">
+        <li><strong>Versión 1.6 (23 de diciembre de 2026)</strong> Desde Aegis 162.0.2-10: sincronización cifrada por
+          una carpeta tuya, proxy propio para cada espacio, acceso directo en el escritorio e instalador en GitHub. Las
+          tres primeras, solo si las activas. La ventana con Tor pasa a llamarse Aegis anónimo y admite puentes tuyos.
+          Además, explicamos que no consulta si los certificados están revocados. Las conexiones que Aegis hace por su
+          cuenta no cambian. Corregimos un error del apartado 9: decía que Aegis pregunta a las autoridades de certificación al
+          abrir una web, y solo lo hace con las que no vienen con Aegis.</li>
+        <li><strong>Versión 1.5 (6 de diciembre de 2026)</strong> Desde Aegis 161.0.1-3, Ajustes › Acerca de ›
+          «Versiones nuevas» tiene un botón «Comprobar ahora» que lee el número de la última versión cuando lo pulsas (como
+          mucho una vez por minuto), y el aviso de una versión nueva se abre por sí mismo una vez por versión. Lo que se envía no cambia.</li>
         <li><strong>Versión 1.4 (6 de diciembre de 2026)</strong> Reescrita para leerse mejor: resumen, índice y
           tablas de conexiones; terceros, la ventana con Tor, seguridad y derechos explicados uno a uno; y de tú, como el
           navegador. Añade lo que faltaba: las VPN y proxies de extensiones, Google Lens, los enlaces de la nueva pestaña,

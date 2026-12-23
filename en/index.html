@@ -53,9 +53,35 @@
       </li>
     </ul>
 
-    <h2>Download</h2>
-    <p>Aegis is on the Microsoft Store as “Aegis Browser”, published by Secret Studios:
-      <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH">Aegis Browser on the Microsoft Store</a>.</p>
+    <h2 id="download">Download</h2>
+    <ul class="documentos">
+      <li>
+        <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH">
+          <span class="titulo">Aegis Browser on the Microsoft Store</span>
+          <span class="detalle">The Store signs the package and updates it on its own.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe">
+          <span class="titulo">Aegis Setup, the installer for Windows</span>
+          <span class="detalle">A single file, no administrator rights needed. Aegis tells you about each new version and you decide when to install it.</span>
+        </a>
+      </li>
+    </ul>
+    <p>Both downloads are the same browser, for 64-bit Windows 10 and 11, published by Secret Studios.</p>
+    <p class="nota">Aegis Setup isn’t code-signed, so Windows may warn you when you open it. If Smart App Control is on, it
+      will block it: install Aegis from the Microsoft Store instead. To check that it downloaded correctly, compare its SHA-256
+      checksum with <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256">the published one</a>.</p>
+    <a class="hecho-con" href="https://slint.dev/">
+      <span class="hecho-con-texto">
+        <span class="titulo">The installer is made with Slint</span>
+        <span class="detalle">The library that draws the Aegis Setup windows.</span>
+      </span>
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="../hecho-con-slint-claro.svg">
+        <img class="distintivo" src="../hecho-con-slint-oscuro.svg" alt="#MadeWithSlint" width="106" height="49">
+      </picture>
+    </a>
   </main>
 
   <footer class="pie">

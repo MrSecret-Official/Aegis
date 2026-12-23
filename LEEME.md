@@ -29,10 +29,12 @@ si algo no cuadra, deja la portada de la ayuda de Firefox. Su CSP solo admite su
 como el navegador). **Hay que publicarla antes que la versión de Aegis que lleva a ella**: si no, los enlaces de ayuda
 darían la página 404.
 
-`version.json` lo lee cada Aegis con «Actualizaciones de Aegis» permitido, como mucho una vez al día, para avisar de una
+`version.json` lo lee cada Aegis con «Actualizaciones de Aegis» permitido, solo como mucho una vez al día o cuando se pulsa «Comprobar
+ahora» en Ajustes, para avisar de una
 versión nueva (`docs/ACTUALIZACIONES.md`, «Aviso de versiones nuevas»). No se edita a mano: lo escribe
-`python tools/aegis.py version-web github|tienda [versión]`, y el canal `tienda` solo cuando la Microsoft Store ya ha
-publicado esa versión. Se publica como el resto de la web (abajo). `.nojekyll` hace que se sirva tal cual.
+`python tools/aegis.py version-web github|tienda [versión]`. El canal `tienda` lo sube solo el trabajo programado del
+repo público (`.github/workflows/version-tienda.yml`, cada 3 h, cuando los seis mercados de la Microsoft Store tienen el
+paquete; nunca lo baja); `version-web tienda` queda como plan B. Se publica como el resto de la web (abajo). `.nojekyll` hace que se sirva tal cual.
 
 En la ficha de la Microsoft Store (Partner Center › Propiedades › Política de privacidad) va
 `https://mrsecret-official.github.io/Aegis/privacidad/`; en la ficha en inglés, si la pide aparte,
