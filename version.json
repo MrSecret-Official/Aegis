@@ -1,4 +1,5 @@
 {
   "_ayuda": "Última versión publicada de cada canal; la lee el aviso de versiones nuevas de Aegis (docs/ACTUALIZACIONES.md). La escribe `aegis.py version-web <github|tienda>`.",
+  "github": "162.0.2-10",
   "tienda": "162.0.210.0"
 }
