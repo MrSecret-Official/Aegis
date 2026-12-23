@@ -1,94 +1,254 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="dark light">
-  <title>Aegis</title>
-  <meta name="description" content="Aegis is a private web browser: it doesn’t collect your data and doesn’t connect to anything on its own until you decide.">
-  <link rel="canonical" href="https://mrsecret-official.github.io/Aegis/en/">
-  <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/">
-  <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../icono-256.png">
-  <link rel="stylesheet" href="../estilo.css">
+<meta charset="utf-8">
+<!-- © 2026 Secret Studios. Todos los derechos reservados. -->
+<title>Aegis, the browser that doesn’t connect without asking</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Aegis is a free browser for Windows. It blocks ads and trackers, doesn’t collect your data and doesn’t connect to anything on its own until you decide.">
+<link rel="canonical" href="https://mrsecret-official.github.io/Aegis/en/">
+<link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/">
+<link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aegis">
+<meta property="og:title" content="Aegis, the browser that doesn’t connect without asking">
+<meta property="og:description" content="A free browser for Windows. It blocks ads and trackers, and it doesn’t collect your data.">
+<meta property="og:url" content="https://mrsecret-official.github.io/Aegis/en/">
+<meta property="og:image" content="https://mrsecret-official.github.io/Aegis/portada/en/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Aegis helmet drawn with dots, next to the words “It connects to nothing until you decide”.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icono-256.png">
+<link rel="preload" href="../fuentes/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../portada/portada.css">
+<script src="../portada/portada.js" defer></script>
 </head>
 <body>
-  <a class="saltar" href="#content">Skip to content</a>
+<a class="saltar" href="#content">Skip to content</a>
 
-  <header class="cabecera">
-    <div class="contenedor">
-      <a class="marca" href="./"><img src="../favicon.svg" alt="" width="28" height="28">Aegis</a>
-      <nav class="navegacion" aria-label="Main">
-        <ul>
-          <li><a href="./" aria-current="page">Home</a></li>
-          <li><a href="privacy/">Privacy</a></li>
-          <li><a href="legal/">Legal notice</a></li>
-          <li><a href="../" lang="es" hreflang="es">Español</a></li>
-        </ul>
-      </nav>
+<header class="cabecera ancho">
+  <a class="marca" href="#content"><svg class="logo" viewBox="25 25 206 210" width="32" height="32" fill="currentColor" aria-hidden="true"><path transform="matrix(0.0163331 0 0 -0.0163331 25.8367 232.8583)" d="M6 12524 c-3 -8 -6 -341 -6 -738 0 -676 1 -724 18 -738 13 -12 54 -17 177 -22 179 -7 384 -22 520 -37 702 -76 1454 -255 2120 -503 1227 -459 2147 -1023 2849 -1747 108 -112 180 -179 186 -173 19 20 -27 436 -76 684 -287 1431 -1322 2496 -2924 3009 -278 89 -578 160 -890 210 -146 23 -201 30 -320 40 -69 6 -147 14 -175 17 -129 16 -1473 15 -1479 -2z M10504 11557 c-60 -56 -355 -334 -654 -617 -300 -283 -632 -598 -740 -699 -434 -411 -555 -526 -563 -538 -4 -6 -3 -128 3 -270 6 -142 17 -424 25 -628 8 -203 15 -401 15 -440 l0 -69 -87 -86 c-49 -47 -272 -260 -498 -474 -916 -869 -1395 -1332 -1395 -1348 0 -15 109 -104 477 -388 32 -25 218 -169 413 -320 195 -152 367 -284 381 -295 15 -11 145 -113 290 -226 344 -268 359 -279 376 -279 29 0 383 290 383 313 0 16 -48 65 -163 168 -674 607 -1037 947 -1037 974 0 15 53 81 162 201 194 214 467 515 793 874 461 509 593 648 628 658 17 6 73 19 122 30 123 28 372 85 563 128 154 34 195 44 435 99 l119 28 396 426 c218 234 486 523 596 641 110 118 232 249 270 290 39 41 150 161 246 265 96 105 230 247 298 318 68 70 122 133 119 140 -5 14 -96 13 -222 -3 -44 -5 -192 -23 -330 -40 -245 -29 -344 -42 -475 -60 -36 -5 -105 -14 -155 -20 -236 -28 -393 -49 -417 -56 -10 -3 -109 -105 -220 -228 -248 -272 -959 -1048 -1040 -1133 -32 -35 -66 -63 -75 -63 -28 0 -123 48 -129 65 -10 25 2 39 1166 1393 l65 75 6 621 c3 342 4 633 1 649 -8 45 -31 33 -148 -76z M17 10709 c-24 -14 -27 -7578 -3 -7599 24 -19 -34 -78 756 764 113 120 213 230 222 245 17 24 18 127 18 1752 0 1328 3 1728 12 1737 17 17 3779 17 3796 0 19 -19 17 -711 -2 -727 -8 -6 -69 -27 -137 -46 -186 -52 -157 -45 -454 -125 -66 -18 -165 -45 -220 -60 -55 -16 -185 -51 -290 -80 -104 -28 -219 -60 -255 -71 -84 -24 -244 -69 -395 -109 -66 -18 -131 -36 -145 -41 -14 -4 -95 -27 -180 -49 -85 -23 -184 -51 -220 -61 -36 -10 -132 -37 -215 -60 -82 -22 -156 -46 -163 -53 -10 -10 -16 -107 -23 -432 -5 -230 -13 -628 -19 -884 -5 -256 -14 -683 -20 -950 -6 -267 -14 -676 -20 -910 -5 -234 -17 -751 -25 -1150 -8 -399 -19 -891 -25 -1094 -9 -375 -9 -386 14 -386 31 0 3827 3827 3847 3878 5 14 9 764 9 1842 l0 1818 -26 32 c-14 17 -92 90 -173 163 -509 462 -847 722 -1486 1140 -533 349 -1389 770 -2040 1004 -222 79 -563 189 -729 234 -421 114 -813 201 -1171 260 -38 6 -92 15 -118 20 -62 12 -98 11 -120 -2z m3318 -5371 c3 -117 5 -817 3 -1555 l-3 -1343 -161 -161 c-116 -116 -167 -160 -178 -156 -15 6 -16 149 -14 1644 l3 1638 65 33 c77 39 250 111 266 112 8 0 14 -64 19 -212z M6780 5536 c0 -8 174 -277 387 -598 212 -321 558 -843 769 -1160 421 -635 406 -611 399 -630 -3 -8 -147 -146 -320 -306 -173 -161 -315 -299 -315 -307 0 -19 30 -38 120 -73 41 -17 138 -57 215 -90 77 -33 196 -83 265 -112 69 -29 154 -65 190 -80 36 -15 153 -65 260 -110 107 -45 256 -108 330 -140 74 -32 223 -95 330 -140 107 -45 319 -135 470 -200 489 -209 636 -271 1030 -435 274 -114 402 -165 417 -165 23 0 14 38 -38 174 -283 729 -1296 3265 -1311 3283 -18 23 -25 17 -240 -189 -376 -363 -467 -448 -480 -448 -13 0 -235 154 -483 336 -190 138 -579 417 -823 589 -94 67 -201 143 -374 265 -14 11 -172 121 -350 246 -178 124 -330 232 -338 239 -41 34 -110 67 -110 51z"/></svg>Aegis</a>
+  <nav aria-label="Sections">
+    <a href="#shields">Shields</a>
+    <a href="#connections">Connections</a>
+    <a href="#spaces">Spaces</a>
+    <a href="#sync">Sync</a>
+    <a href="#anonymous">Aegis Anonymous</a>
+  </nav>
+  <a class="idioma" href="../" hreflang="es" lang="es">Español</a>
+  <a class="boton menor" href="#download">Download</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <div>
+      <a href="#shields">Shields</a>
+      <a href="#connections">Connections</a>
+      <a href="#spaces">Spaces</a>
+      <a href="#sync">Sync</a>
+      <a href="#anonymous">Aegis Anonymous</a>
+      <a href="../" hreflang="es" lang="es">Español</a>
     </div>
-  </header>
+  </details>
+</header>
 
-  <main id="content" class="contenedor">
-    <h1>Aegis</h1>
-    <p class="entradilla">Aegis is a web browser for Windows that doesn’t collect your data: it blocks ads and trackers,
-      and it doesn’t connect to anything on its own until you decide. It protects a lot, but it doesn’t hide everything:
-      websites still see your IP address, it isn’t Tor Browser, and no blocker is completely invisible.</p>
+<main id="content" tabindex="-1">
 
-    <ul class="documentos">
-      <li>
-        <a href="privacy/">
-          <span class="titulo">Privacy policy</span>
-          <span class="detalle">What stays on your device, what Aegis may connect to and how you turn it off.</span>
-        </a>
-      </li>
-      <li>
-        <a href="legal/">
-          <span class="titulo">Legal notice and terms of use</span>
-          <span class="detalle">Who publishes it, the terms of use, which parts are open source and the third-party components.</span>
-        </a>
-      </li>
-    </ul>
-
-    <h2 id="download">Download</h2>
-    <ul class="documentos">
-      <li>
-        <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH">
-          <span class="titulo">Aegis Browser on the Microsoft Store</span>
-          <span class="detalle">The Store signs the package and updates it on its own.</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe">
-          <span class="titulo">Aegis Setup, the installer for Windows</span>
-          <span class="detalle">A single file, no administrator rights needed. Aegis tells you about each new version and you decide when to install it.</span>
-        </a>
-      </li>
-    </ul>
-    <p>Both downloads are the same browser, for 64-bit Windows 10 and 11, published by Secret Studios.</p>
-    <p class="nota">Aegis Setup isn’t code-signed, so Windows may warn you when you open it. If Smart App Control is on, it
-      will block it: install Aegis from the Microsoft Store instead. To check that it downloaded correctly, compare its SHA-256
-      checksum with <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256">the published one</a>.</p>
-    <a class="hecho-con" href="https://slint.dev/">
-      <span class="hecho-con-texto">
-        <span class="titulo">The installer is made with Slint</span>
-        <span class="detalle">The library that draws the Aegis Setup windows.</span>
-      </span>
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="../hecho-con-slint-claro.svg">
-        <img class="distintivo" src="../hecho-con-slint-oscuro.svg" alt="#MadeWithSlint" width="106" height="49">
-      </picture>
-    </a>
-  </main>
-
-  <footer class="pie">
-    <div class="contenedor">
-      <p>Aegis · Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
-      <p>This website uses no cookies, no analytics and no third-party resources.</p>
+  <section class="inicio" aria-labelledby="t-inicio">
+    <canvas id="casco" role="img" aria-label="The Aegis helmet. An arrow hits it and breaks."></canvas>
+    <div class="ancho inicio-texto">
+      <h1 id="t-inicio">It connects to nothing until you decide</h1>
+      <p>Aegis is a free browser for Windows. It blocks ads and trackers, and it doesn’t collect your data.</p>
+      <div class="acciones">
+        <a class="boton" href="https://apps.microsoft.com/detail/9P68GV1KD9XH">Install from Microsoft Store</a>
+        <a class="boton segundo" href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe">Download Aegis Setup</a>
+      </div>
+      <p class="dato">64-bit Windows 10 and 11. In English and five other languages. <a href="#download">The Store may have an earlier version</a>.</p>
     </div>
-  </footer>
+  </section>
+
+  <section class="escudos" id="shields" aria-labelledby="t-escudos">
+    <div class="ancho escudos-cabeza">
+      <h2 id="t-escudos">The same page, minus the clutter</h2>
+      <div>
+        <p>Shields are built in and already on, so there’s no extension to install. Turn the switch off and see what comes back to the page.</p>
+        <label class="mando">
+          <input type="checkbox" autocomplete="off" role="switch" id="sw-escudos" checked>
+          <span class="pista" aria-hidden="true"></span>
+          <span class="mando-texto">Shields</span>
+        </label>
+        <p class="estado" id="estado-escudos" role="status">15 ads and trackers blocked on this page</p>
+      </div>
+    </div>
+    <div class="ventana" id="ventana-escudos">
+      <img class="con" src="../portada/en/escudos-con-2000.webp" srcset="../portada/en/escudos-con-1000.webp 1000w, ../portada/en/escudos-con-2000.webp 2000w" sizes="(max-width: 1400px) 96vw, 1360px" width="2000" height="1250" alt="An Aegis window with a magazine open and no ads. The Shields panel shows 15 ads and trackers blocked.">
+      <img class="sin" src="../portada/en/escudos-sin-2000.webp" srcset="../portada/en/escudos-sin-1000.webp 1000w, ../portada/en/escudos-sin-2000.webp 2000w" sizes="(max-width: 1400px) 96vw, 1360px" width="2000" height="1250" alt="The same magazine with Shields down: a mattress ad and a travel ad appear." aria-hidden="true">
+    </div>
+    <p class="ancho pie">A real screenshot of Aegis. The magazine is made up for this demo.</p>
+  </section>
+
+  <section class="conexiones" id="connections" aria-labelledby="t-conexiones">
+    <div class="ancho conexiones-rejilla">
+      <div class="contador">
+        <h2 id="t-conexiones">Everything it would do on its own fits in this list</h2>
+        <output class="cifra" id="cifra" for="lista-conexiones">0</output>
+        <p id="estado-conexiones" role="status">Nothing allowed. Aegis doesn’t connect to anything on its own.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="permitir">Allow recommended</button>
+          <button type="button" class="boton segundo" id="ninguna">Allow none</button>
+        </div>
+      </div>
+      <ul class="lista" id="lista-conexiones">
+        <li><label><span><strong>Aegis updates</strong><small>Checks once a day for a new version. It tells you, and you decide when to install it.</small><em>GitHub</em></span><input type="checkbox" autocomplete="off" role="switch" data-rec><span class="pista" aria-hidden="true"></span></label></li>
+        <li><label><span><strong>Security lists</strong><small>Revoked certificates and dangerous add-ons.</small><em>Browser engine server</em></span><input type="checkbox" autocomplete="off" role="switch" data-rec><span class="pista" aria-hidden="true"></span></label></li>
+        <li><label><span><strong>Protection lists</strong><small>The rules Shields use to recognize ads and trackers. Without this, they use the copy that comes with Aegis.</small><em>Browser engine server and list authors</em></span><input type="checkbox" autocomplete="off" role="switch" data-rec><span class="pista" aria-hidden="true"></span></label></li>
+        <li><label><span><strong>Video codecs</strong><small>The one video calls use and, if a site asks for it and you turn it on, the one for protected video.</small><em>Cisco, Google and browser engine server</em></span><input type="checkbox" autocomplete="off" role="switch" data-rec><span class="pista" aria-hidden="true"></span></label></li>
+        <li><label><span><strong>Page translation</strong><small>Downloads the model for each language. The translation happens on your device.</small><em>Browser engine server</em></span><input type="checkbox" autocomplete="off" role="switch" data-rec><span class="pista" aria-hidden="true"></span></label></li>
+        <li><label><span><strong>Website notifications</strong><small>An open connection while you use the browser. Not one of the recommended ones.</small><em>Browser engine server</em></span><input type="checkbox" autocomplete="off" role="switch"><span class="pista" aria-hidden="true"></span></label></li>
+      </ul>
+    </div>
+    <div class="ancho medida">
+      <p><strong>We measured it before release.</strong> With a new profile left untouched for 10 minutes, Aegis 162.0.2 made 0 connection attempts. The sites you open, your shortcuts and your extensions are separate: <a href="privacy/">the privacy policy</a> covers each one.</p>
+    </div>
+  </section>
+
+  <section class="espacios ancho" id="spaces" aria-labelledby="t-espacios">
+    <div class="espacios-cabeza">
+      <h2 id="t-espacios">Each space has its own way out</h2>
+      <p>Split your tabs into spaces. If you choose separate data, each one has its own cookies and sign-ins, and can go through a proxy or Tor without changing the connection of the rest.</p>
+    </div>
+    <div class="rutas">
+      <div class="ruta">
+        <span class="nombre">Personal</span>
+        <span class="via" aria-hidden="true"><i></i></span>
+        <span class="destino">Your connection</span>
+      </div>
+      <div class="ruta" id="ruta-trabajo">
+        <span class="nombre">Work</span>
+        <span class="via" aria-hidden="true"><i></i><b id="etiqueta-via">SOCKS5</b><i></i></span>
+        <span class="destino" id="destino-trabajo" role="status">Your proxy</span>
+      </div>
+      <div class="ruta">
+        <span class="nombre">Research</span>
+        <span class="via tor" aria-hidden="true"><i></i><u></u><i></i><u></u><i></i><u></u><i></i></span>
+        <span class="destino">Tor</span>
+      </div>
+      <div class="rutas-mandos">
+        <fieldset class="segmentos">
+          <legend>Work proxy</legend>
+          <label><input type="radio" autocomplete="off" name="via" value="SOCKS5" checked><span>SOCKS5</span></label>
+          <label><input type="radio" autocomplete="off" name="via" value="HTTP"><span>HTTP</span></label>
+          <label><input type="radio" autocomplete="off" name="via" value="HTTPS"><span>HTTPS</span></label>
+        </fieldset>
+        <button type="button" class="boton segundo" id="cortar" aria-pressed="false">Take the proxy down</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sincro" id="sync" aria-labelledby="t-sincro">
+    <div class="ancho sincro-rejilla">
+      <div class="sincro-texto">
+        <h2 id="t-sincro">Your cloud keeps the files. It can’t read them.</h2>
+        <p>Pick a folder you already sync, or a USB drive. Aegis puts your bookmarks, settings and spaces there, encrypted with a 24-word code that only you have. There’s no account to create.</p>
+        <p>History, cookies and open tabs never leave your device. Passwords have their own switch.</p>
+      </div>
+      <div class="cifrado">
+        <label for="claro">What you type</label>
+        <textarea id="claro" rows="3" maxlength="110" spellcheck="false" autocomplete="off">Roasted squash soup recipe
+https://kitchen.example/soup</textarea>
+        <p id="rotulo-hex">What your cloud sees</p>
+        <pre id="hex" aria-labelledby="rotulo-hex" tabindex="0">Turn on JavaScript to see the encryption.</pre>
+        <p class="pie">Try it: it’s encrypted right here with AES-256-GCM, the cipher Aegis uses, and it isn’t sent anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="anonimo" id="anonymous" aria-labelledby="t-anonimo">
+    <div class="anonimo-img"><img src="../portada/en/anonimo.webp" width="1280" height="860" loading="lazy" alt="An Aegis Anonymous window connected to Tor, with its icon in the center."></div>
+    <div class="anonimo-texto">
+      <h2 id="t-anonimo">A separate window, through Tor</h2>
+      <p>Aegis Anonymous opens with its own profile and deletes it when it closes. Websites see the IP address of a Tor relay, not yours. Tor is downloaded the first time, when you ask for it.</p>
+      <ul>
+        <li>Each site’s circuit, in plain sight</li>
+        <li>.onion addresses</li>
+        <li>Bridges for networks that block Tor</li>
+        <li>A new identity with one button</li>
+      </ul>
+      <p class="aviso"><strong>It isn’t Tor Browser.</strong> If your safety depends on anonymity, use Tor Browser.</p>
+    </div>
+  </section>
+
+  <section class="dentro" aria-labelledby="t-dentro">
+    <div class="ancho dentro-cabeza">
+      <h2 id="t-dentro">Websites bring the color. Or you do.</h2>
+      <div>
+        <p>Aegis comes in black and white. Pick an accent and this page changes just as the browser would.</p>
+        <fieldset class="muestras" id="muestras"><legend class="oculto">Accent</legend></fieldset>
+      </div>
+    </div>
+    <div class="ancho">
+      <div class="pestanas" role="tablist" aria-label="Inside Aegis">
+        <button type="button" role="tab" id="p-workflow" aria-controls="panel" aria-selected="true" data-pos="0" data-img="workflow" data-alt="Aegis in Workflow mode, with the tabs in a dark sidebar and a travel guide open." data-pie="Workflow stacks your tabs vertically and sorts them into spaces.">Workflow</button>
+        <button type="button" role="tab" id="p-pestana" aria-controls="panel" aria-selected="false" tabindex="-1" data-pos="100" data-img="pestana" data-alt="The Aegis new tab page with shortcuts and the Customize panel open." data-pie="The new tab has no ads or news. The shortcuts are the sites you visit.">New tab</button>
+        <button type="button" role="tab" id="p-acciones" aria-controls="panel" aria-selected="false" tabindex="-1" data-pos="30" data-img="acciones" data-alt="The Aegis address bar with the list of actions open." data-pie="Type “&gt;” in the address bar and pick what to do, without digging through menus.">Actions</button>
+        <button type="button" role="tab" id="p-contrasenas" aria-controls="panel" aria-selected="false" tabindex="-1" data-pos="50" data-img="contrasenas" data-alt="The Aegis passwords page with six saved accounts." data-pie="Passwords stay on your device unless you turn on their sync, which is encrypted. Verification codes don’t sync.">Passwords</button>
+        <button type="button" role="tab" id="p-oscuro" aria-controls="panel" aria-selected="false" tabindex="-1" data-pos="35" data-img="oscuro" data-alt="A recipe site with a light background, darkened by Aegis." data-pie="Darkens sites that have no dark mode of their own, one by one or all at once.">Dark websites</button>
+      </div>
+      <div class="ventana" role="tabpanel" id="panel" aria-labelledby="p-workflow" tabindex="0">
+        <img id="img-dentro" src="../portada/en/workflow-2000.webp" srcset="../portada/en/workflow-1000.webp 1000w, ../portada/en/workflow-2000.webp 2000w" sizes="(max-width: 1240px) 94vw, 1208px" width="2000" height="1250" loading="lazy" alt="Aegis in Workflow mode, with the tabs in a dark sidebar and a travel guide open.">
+      </div>
+      <p class="pie" id="pie-dentro">Workflow stacks your tabs vertically and sorts them into spaces.</p>
+    </div>
+  </section>
+
+  <section class="limites ancho" aria-labelledby="t-limites">
+    <h2 id="t-limites">What Aegis can’t do for you</h2>
+    <dl>
+      <div><dt>Hide your IP address</dt><dd>Websites see it, as in any browser. To mask it, use a space’s proxy or Aegis Anonymous.</dd></div>
+      <div><dt>Be invisible</dt><dd>A site can notice that you block ads. Aegis tries to look like everyone else, but no blocker goes unnoticed every time.</dd></div>
+      <div><dt>Recover your code</dt><dd>If you lose the 24 words of your sync code, no new device will be able to open the folder. We don’t have them either.</dd></div>
+    </dl>
+  </section>
+
+  <section class="descargar" id="download" aria-labelledby="t-descarga">
+    <div class="ancho">
+      <h2 id="t-descarga">Download Aegis</h2>
+      <div class="vias">
+        <div class="tienda">
+          <h3>Microsoft Store</h3>
+          <p>The simplest option. Microsoft signs the package and the Store keeps it up to date.</p>
+          <a class="boton" href="https://apps.microsoft.com/detail/9P68GV1KD9XH">Install from Microsoft Store</a>
+          <p class="pie">This page describes Aegis 162.0.2-10. The Store gets each version once Microsoft approves it. Until then, the Store installs the earlier one, which doesn’t have sync, per-space proxies or Aegis Anonymous as described here.</p>
+        </div>
+        <div class="setup">
+          <h3>Aegis Setup</h3>
+          <p>A single 162 MB file, no administrator rights needed. Aegis tells you about each new version and you decide when to install it.</p>
+          <a class="boton segundo" href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe">Download Aegis Setup</a>
+          <p class="pie">It isn’t code-signed, so Windows may warn you when you open it. With Smart App Control on, Windows blocks it: use the Store. To check the download, compare its <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256">SHA-256 checksum</a>.</p>
+          <a class="slint" href="https://slint.dev/">
+            <span>The installer window is made with Slint</span>
+            <picture>
+              <source media="(prefers-color-scheme: light)" srcset="../hecho-con-slint-claro.svg">
+              <img src="../hecho-con-slint-oscuro.svg" alt="#MadeWithSlint" width="92" height="42" loading="lazy">
+            </picture>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ancho final">
+  <p class="autor"><img src="../portada/autor.png" alt="" width="40" height="40" loading="lazy"><span>Made by MrSecret<small>Secret Studios</small></span></p>
+  <nav aria-label="More about Aegis">
+    <a href="privacy/">Privacy</a>
+    <a href="legal/">Legal notice</a>
+    <a href="https://github.com/MrSecret-Official/Aegis">MPL-2.0 code</a>
+    <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>
+  </nav>
+  <p class="pie">This page uses no cookies or analytics, and loads nothing from other servers.</p>
+</footer>
 </body>
 </html>

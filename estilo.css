@@ -707,6 +707,10 @@ li + li {
     line-height: 1.5;
   }
 
+  .marca img {
+    filter: brightness(0);
+  }
+
   .saltar,
   .navegacion {
     display: none;
