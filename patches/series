@@ -23,3 +23,4 @@
 0500-ui/0004-visor-pdf-aegis.patch
 1000-graficos/0001-angle-en-el-adaptador-del-compositor.patch
 0100-build/0005-prefs-de-aegis-en-el-paquete.patch
+0700-tor-proxy/0001-proxy-por-contenedor.patch

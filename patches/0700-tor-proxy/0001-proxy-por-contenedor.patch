@@ -1,0 +1,709 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Proxy por espacio: sin salida directa en los contenedores con proxy
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: el proxy por espacio (overlay/browser/components/aegis/proxy/
+router.sys.mjs) es un filtro de canales que elige el proxy por
+loadInfo.originAttributes.userContextId. Lo que está fuera del filtro podía
+sacar sin el proxy del espacio peticiones de un contenedor de
+aegis.proxy.contenedores («,3,5,»; «*» = todos):
+- nsProtocolProxyService: el PAC (network.proxy.type 2, o el de Windows con
+  el 5) se ejecuta antes que los filtros; con dnsResolve resolvía en el
+  equipo, y si lanzaba o devolvía «» la petición salía directa. Ahora esos
+  contenedores no pasan por el PAC ni por el proxy del sistema: solo los
+  filtros. Y CallOnProxyAvailableCallback ya no les quita el proxy por «Sin
+  proxy para» (no_proxies_on) ni por ser un nombre sin punto (solo el bucle
+  local se queda sin proxy); si al final no queda proxy (la poda de proxies
+  caídos con retry_failed_proxies en false, un fallo, ningún filtro), va a
+  127.0.0.1:1 con el DNS en el «proxy»: la carga falla sin salir del equipo.
+  Sin esto, WebSocketChannel hacía DoAdmissionDNS en el equipo.
+- WebRTC: PeerConnectionImpl::ShouldForceProxy solo fuerza el proxy si el
+  documento llegó por uno (proxy_only_if_behind_proxy, GetIsProxyUsed), que
+  no vale para about:blank, la caché o un service worker; ahí ICE iría por
+  UDP directo. Ahora, en esos contenedores (o si no se puede leer el
+  contenedor), WebRTC va solo por el proxy.
+- WebrtcTCPSocket::DoProxyConfigLookup busca el proxy con un canal del
+  principal de sistema, sin contenedor. Ahora el canal lleva los
+  originAttributes del documento (los de WebrtcProxyConfig).
+- OCSP (nsNSSCallbacks.cpp) copiaba solo firstPartyDomain y
+  privateBrowsingId: la consulta iba sin el proxy del contenedor. Ahora copia
+  también userContextId (solo el canal de la consulta).
+- NTLM y Negotiate: Firefox manda de serie la sesión de Windows a los proxies
+  (allow-proxies). El proxy de un espacio lo pone el usuario y puede ser
+  ajeno: en esos contenedores, nunca (NTLM puede pedir usuario y contraseña).
+  Lo demás sigue como en Firefox.
+- URIFixup.checkHost (la sugerencia «¿Querías ir a www.…?» de la página
+  de error y de la barra) buscaba el nombre en el equipo con
+  Services.dns.asyncResolve: si el SOCKS5 contestaba «no encontrado», el
+  DNS de «www.<dominio>» salía sin el proxy. En esos contenedores (o sin
+  saber el contenedor) ya no se busca.
+- nsProtocolProxyService::IsEffectivelyDirect: con contenedores con proxy
+  (o la lista sin leer), nsHttpChannel no toma el atajo de «todo directo».
+- Descargas: la que empieza «Guardar como…» o «Guardar enlace como…» no
+  guardaba su contenedor y «Reintentar» (también tras reiniciar) salía
+  directa. Ahora guarda el de su petición (DownloadLegacySaver) o el de
+  quien la pide (internalPersist). Una descarga del historial no sabe de
+  qué espacio era: con espacios con proxy no se reintenta y se explica.
+  Lo que se descarga desde la interfaz, sin página (soltar o pegar un enlace
+  en Descargas), va con el contenedor de la pestaña elegida, y una insegura
+  de «Guardar enlace como…» que se permite después, con el de su petición
+  (CreateFailedTransfer pasa el canal). Y una barrera: DownloadCopySaver no
+  abre la red si no se sabe el contenedor y hay contenedores con proxy.
+Sin perfiles (aegis.proxy.contenedores vacía, la de serie) nada cambia.
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0700-tor-proxy/0001-proxy-por-contenedor.patch
+
+diff --git a/browser/components/downloads/DownloadsViewUI.sys.mjs b/browser/components/downloads/DownloadsViewUI.sys.mjs
+index 24fc04016a..fbba8a23de 100644
+--- a/browser/components/downloads/DownloadsViewUI.sys.mjs
++++ b/browser/components/downloads/DownloadsViewUI.sys.mjs
+@@ -1242,8 +1242,10 @@ DownloadsViewUI.DownloadElementShell = class {
+   }
+ 
+   downloadsCmd_openReferrer() {
++    // Aegis (proxy por espacio): en el contenedor de la descarga.
+     this.element.documentGlobal.openURL(
+-      this.download.source.referrerInfo.originalReferrer
++      this.download.source.referrerInfo.originalReferrer,
++      this.download.source.userContextId
+     );
+   }
+ 
+@@ -1270,6 +1272,25 @@ DownloadsViewUI.DownloadElementShell = class {
+     let window = this.browserWindow || this.element.documentGlobal;
+     let document = window.document;
+ 
++    // Aegis (proxy por espacio): una descarga del historial no sabe de qué
++    // espacio era. Con espacios con su propio proxy no se reintenta (podría
++    // salir directa): se explica y se vuelve a descargar desde la web.
++    let aegisLista;
++    try {
++      aegisLista = Services.prefs.getStringPref("aegis.proxy.contenedores");
++    } catch {
++      aegisLista = "*";
++    }
++    if (aegisLista) {
++      const l10n = new Localization(["proxy.ftl", "branding/brand.ftl"], true);
++      Services.prompt.alert(
++        window,
++        l10n.formatValueSync("aegis-proxy-reintentar-titulo"),
++        l10n.formatValueSync("aegis-proxy-reintentar-texto")
++      );
++      return;
++    }
++
+     // Do not suggest a file name if we don't know the original target.
+     let targetPath = this.download.target.path
+       ? PathUtils.filename(this.download.target.path)
+diff --git a/browser/components/downloads/content/downloads.js b/browser/components/downloads/content/downloads.js
+index 342438fb8f..7f37dd7123 100644
+--- a/browser/components/downloads/content/downloads.js
++++ b/browser/components/downloads/content/downloads.js
+@@ -1321,7 +1321,11 @@ class DownloadsViewItem extends DownloadsViewUI.DownloadElementShell {
+   }
+ 
+   downloadsCmd_openReferrer() {
+-    openURL(this.download.source.referrerInfo.originalReferrer);
++    // Aegis (proxy por espacio): en el contenedor de la descarga.
++    openURL(
++      this.download.source.referrerInfo.originalReferrer,
++      this.download.source.userContextId
++    );
+   }
+ 
+   downloadsCmd_copyLocation() {
+diff --git a/docshell/base/URIFixup.sys.mjs b/docshell/base/URIFixup.sys.mjs
+index 7e25147695..bf69e0fb1e 100644
+--- a/docshell/base/URIFixup.sys.mjs
++++ b/docshell/base/URIFixup.sys.mjs
+@@ -592,6 +592,20 @@ URIFixup.prototype = {
+       );
+     }
+ 
++    // Aegis (proxy por espacio): un contenedor con su propio proxy
++    // (aegis.proxy.contenedores, «,3,5,»; «*» = todos) no busca nombres en el
++    // equipo: saldrían sin su proxy. Si no se sabe el contenedor o la lista no
++    // se puede leer, tampoco.
++    try {
++      const lista = Services.prefs.getStringPref("aegis.proxy.contenedores");
++      const id = originAttributes?.userContextId;
++      if (lista && id !== 0 && (id === undefined || lista.includes(`,${id},`) || lista.includes(",*,"))) {
++        return;
++      }
++    } catch {
++      return;
++    }
++
+     let isIPv4Address = host => {
+       let parts = host.split(".");
+       if (parts.length != 4) {
+diff --git a/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp b/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
+index 5b94ffb237..26ef576c03 100644
+--- a/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
++++ b/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
+@@ -4301,6 +4301,33 @@ bool PeerConnectionImpl::ShouldForceProxy() const {
+     return true;
+   }
+ 
++  // Aegis (proxy por espacio): en un contenedor con su propio proxy
++  // (aegis.proxy.contenedores, «,3,5,»; «*» = todos), WebRTC solo por el
++  // proxy, aunque el documento no haya llegado por él (about:blank, caché,
++  // service worker). Si no se puede saber el contenedor, también.
++  {
++    nsAutoCString lista;
++    const bool leida = NS_SUCCEEDED(
++        Preferences::GetCString("aegis.proxy.contenedores", lista));
++    if (!leida || !lista.IsEmpty()) {
++      Document* doc = mWindow ? mWindow->GetExtantDoc() : nullptr;
++      nsIPrincipal* principal = doc ? doc->GetPrincipal() : nullptr;
++      if (!principal) {
++        return true;
++      }
++      const uint32_t contenedor =
++          principal->OriginAttributesRef().mUserContextId;
++      if (contenedor != 0) {
++        nsAutoCString buscado;
++        buscado.AppendPrintf(",%u,", contenedor);
++        if (!leida || lista.Find(buscado) != kNotFound ||
++            lista.Find(",*,"_ns) != kNotFound) {
++          return true;
++        }
++      }
++    }
++  }
++
+   bool isPBM = false;
+   // This complicated null check is being extra conservative to avoid
+   // introducing crashes. It may not be needed.
+diff --git a/dom/media/webrtc/transport/ipc/WebrtcTCPSocket.cpp b/dom/media/webrtc/transport/ipc/WebrtcTCPSocket.cpp
+index dae4d34325..05f2f01fce 100644
+--- a/dom/media/webrtc/transport/ipc/WebrtcTCPSocket.cpp
++++ b/dom/media/webrtc/transport/ipc/WebrtcTCPSocket.cpp
+@@ -227,6 +227,17 @@ nsresult WebrtcTCPSocket::DoProxyConfigLookup() {
+     return rv;
+   }
+ 
++  // Aegis (proxy por espacio): el proxy se busca con el contenedor del
++  // documento (si no, el principal de sistema no lleva ninguno).
++  if (mProxyConfig.isSome()) {
++    nsCOMPtr<nsILoadInfo> loadInfo = channel->LoadInfo();
++    rv = loadInfo->SetOriginAttributes(
++        mProxyConfig->loadInfoArgs().originAttributes());
++    if (NS_WARN_IF(NS_FAILED(rv))) {
++      return rv;
++    }
++  }
++
+   rv = pps->AsyncResolve(channel,
+                          nsIProtocolProxyService::RESOLVE_PREFER_HTTPS_PROXY |
+                              nsIProtocolProxyService::RESOLVE_ALWAYS_TUNNEL,
+diff --git a/extensions/auth/nsHttpNegotiateAuth.cpp b/extensions/auth/nsHttpNegotiateAuth.cpp
+index 27daece946..7c167d2349 100644
+--- a/extensions/auth/nsHttpNegotiateAuth.cpp
++++ b/extensions/auth/nsHttpNegotiateAuth.cpp
+@@ -40,6 +40,9 @@
+ #include "nsICancelable.h"
+ #include "mozilla/net/HttpAuthUtils.h"
+ #include "mozilla/ClearOnShutdown.h"
++#include "mozilla/Preferences.h"
++#include "nsIChannel.h"
++#include "nsILoadInfo.h"
+ #include "mozilla/net/DNS.h"
+ #include "mozilla/StaticPrefs_browser.h"
+ #include "mozilla/StaticPrefs_network.h"
+@@ -139,6 +142,26 @@ NS_IMPL_ISUPPORTS(NegotiateAuthState, nsIAuthModule)
+ 
+ //-----------------------------------------------------------------------------
+ 
++// Aegis (proxy por espacio): ¿es el canal de un contenedor con su propio
++// proxy? aegis.proxy.contenedores lleva «,3,5,» (o «*»: todos). Si la lista
++// no se puede leer, sí (ante la duda, sin salida directa).
++static bool AegisContenedorConProxy(nsIChannel* aChannel) {
++  nsCOMPtr<nsILoadInfo> loadInfo = aChannel ? aChannel->LoadInfo() : nullptr;
++  const uint32_t contenedor =
++      loadInfo ? loadInfo->GetOriginAttributes().mUserContextId : 0;
++  if (!contenedor) {
++    return false;
++  }
++  nsAutoCString lista;
++  if (NS_FAILED(mozilla::Preferences::GetCString("aegis.proxy.contenedores",
++                                                  lista))) {
++    return true;
++  }
++  nsAutoCString buscado;
++  buscado.AppendPrintf(",%u,", contenedor);
++  return lista.Find(buscado) != kNotFound || lista.Find(",*,"_ns) != kNotFound;
++}
++
+ // Return false when the channel comes from a Private browsing window.
+ static bool TestNotInPBMode(nsIHttpAuthenticableChannel* authChannel,
+                             bool proxyAuth) {
+@@ -266,6 +289,12 @@ nsHttpNegotiateAuth::ChallengeReceived(nsIHttpAuthenticableChannel* authChannel,
+   nsAutoCString service;
+ 
+   if (isProxyAuth) {
++    // Aegis (proxy por espacio): nunca la sesión de Windows al proxy de un
++    // contenedor con proxy propio.
++    nsCOMPtr<nsIChannel> aegisCanal = do_QueryInterface(authChannel);
++    if (AegisContenedorConProxy(aegisCanal)) {
++      return NS_ERROR_ABORT;
++    }
+     if (!TestBoolPref(kNegotiateAuthAllowProxies)) {
+       LOG(("nsHttpNegotiateAuth::ChallengeReceived proxy auth blocked\n"));
+       return NS_ERROR_ABORT;
+diff --git a/netwerk/base/nsProtocolProxyService.cpp b/netwerk/base/nsProtocolProxyService.cpp
+index dcf0dca2de..168eb2fe4f 100644
+--- a/netwerk/base/nsProtocolProxyService.cpp
++++ b/netwerk/base/nsProtocolProxyService.cpp
+@@ -9,6 +9,7 @@
+ #include "mozilla/CondVar.h"
+ #include "mozilla/Logging.h"
+ #include "mozilla/Mutex.h"
++#include "mozilla/Preferences.h"
+ #include "mozilla/ScopeExit.h"
+ #include "mozilla/StaticPrefs_network.h"
+ #include "mozilla/Tokenizer.h"
+@@ -113,6 +114,26 @@ nsProtocolProxyService::FilterLink::~FilterLink() {
+ 
+ //-----------------------------------------------------------------------------
+ 
++// Aegis (proxy por espacio): ¿es el canal de un contenedor con su propio
++// proxy? aegis.proxy.contenedores lleva «,3,5,» (o «*»: todos). Si la lista
++// no se puede leer, sí (ante la duda, sin salida directa).
++static bool AegisContenedorConProxy(nsIChannel* aChannel) {
++  nsCOMPtr<nsILoadInfo> loadInfo = aChannel ? aChannel->LoadInfo() : nullptr;
++  const uint32_t contenedor =
++      loadInfo ? loadInfo->GetOriginAttributes().mUserContextId : 0;
++  if (!contenedor) {
++    return false;
++  }
++  nsAutoCString lista;
++  if (NS_FAILED(mozilla::Preferences::GetCString("aegis.proxy.contenedores",
++                                                  lista))) {
++    return true;
++  }
++  nsAutoCString buscado;
++  buscado.AppendPrintf(",%u,", contenedor);
++  return lista.Find(buscado) != kNotFound || lista.Find(",*,"_ns) != kNotFound;
++}
++
+ // Calls onProxyAvailable after making sure we don't pass a nsIProxyInfo
+ // for loopback URLs or URLs that should not use a proxy.
+ // static
+@@ -126,9 +147,20 @@ void nsProtocolProxyService::CallOnProxyAvailableCallback(
+     aChannel->GetURI(getter_AddRefs(channelURI));
+   }
+ 
++  // Aegis (proxy por espacio): un contenedor con proxy propio nunca sale
++  // directo. Solo el bucle local se queda sin proxy; «Sin proxy para»
++  // (no_proxies_on) y los nombres sin punto no se lo quitan, y si no queda
++  // proxy (PAC, poda de proxies caídos, un fallo) va a un puerto cerrado de
++  // 127.0.0.1 con el DNS en el «proxy»: la carga falla sin salir del equipo.
++  nsAutoCString aegisHost;
++  const bool aegis = AegisContenedorConProxy(aChannel) && channelURI &&
++                     NS_SUCCEEDED(channelURI->GetAsciiHost(aegisHost)) &&
++                     !nsMixedContentBlocker::IsPotentiallyTrustworthyLoopbackHost(
++                         aegisHost);
++
+   // This check makes sure that we don't accidentally proxy loopback URLs if
+   // one of the proxy filters allows it.
+-  if (aProxyInfo && channelURI) {
++  if (aProxyInfo && channelURI && !aegis) {
+     nsProtocolInfo info;
+     rv = aService->GetProtocolInfo(channelURI, &info);
+ 
+@@ -138,6 +170,23 @@ void nsProtocolProxyService::CallOnProxyAvailableCallback(
+     }
+   }
+ 
++  nsCOMPtr<nsIProxyInfo> aegisSumidero;
++  if (aegis) {
++    nsAutoCString tipo;
++    if (NS_FAILED(aStatus) || !aProxyInfo ||
++        NS_FAILED(aProxyInfo->GetType(tipo)) || tipo.EqualsLiteral("direct")) {
++      rv = aService->NewProxyInfo(
++          "socks"_ns, "127.0.0.1"_ns, 1, ""_ns, ""_ns,
++          nsIProxyInfo::TRANSPARENT_PROXY_RESOLVES_HOST, 0, nullptr,
++          getter_AddRefs(aegisSumidero));
++      if (NS_FAILED(rv)) {
++        aChannel->Cancel(NS_ERROR_ABORT);
++      }
++      aProxyInfo = aegisSumidero;
++      aStatus = NS_OK;
++    }
++  }
++
+   aCallback->OnProxyAvailable(aRequest, aChannel, aProxyInfo, aStatus);
+ }
+ 
+@@ -1594,6 +1643,17 @@ nsresult nsProtocolProxyService::AsyncResolveInternal(
+     return rv;
+   }
+ 
++  // Aegis (proxy por espacio): un contenedor con proxy propio no pasa por el
++  // PAC ni por el proxy del sistema (un PAC puede resolver nombres en el equipo
++  // con dnsResolve o mandar DIRECT): solo los filtros, que le dan el suyo.
++  if (AegisContenedorConProxy(channel)) {
++    rv = ctx->ProcessLocally(info, nullptr, isSyncOK);
++    if (NS_SUCCEEDED(rv) && !isSyncOK) {
++      ctx.forget(result);
++    }
++    return rv;
++  }
++
+   // SystemProxySettings and PAC files can block the main thread
+   // but if neither of them are in use, we can just do the work
+   // right here and directly invoke the callback
+@@ -2532,6 +2592,15 @@ bool nsProtocolProxyService::IsEffectivelyDirect() {
+     return false;
+   }
+ 
++  // Aegis (proxy por espacio): con contenedores con su propio proxy (o la
++  // lista sin leer), cada canal pasa por los filtros, también sin filtros aún.
++  nsAutoCString aegisLista;
++  if (NS_FAILED(mozilla::Preferences::GetCString("aegis.proxy.contenedores",
++                                                  aegisLista)) ||
++      !aegisLista.IsEmpty()) {
++    return false;
++  }
++
+   if (!mFilters.IsEmpty()) {
+     return false;
+   }
+diff --git a/netwerk/protocol/http/nsHttpNTLMAuth.cpp b/netwerk/protocol/http/nsHttpNTLMAuth.cpp
+index 4b6e5f7208..6d026caee0 100644
+--- a/netwerk/protocol/http/nsHttpNTLMAuth.cpp
++++ b/netwerk/protocol/http/nsHttpNTLMAuth.cpp
+@@ -26,6 +26,7 @@
+ #include "mozilla/CheckedInt.h"
+ #include "mozilla/ClearOnShutdown.h"
+ #include "mozilla/Maybe.h"
++#include "mozilla/Preferences.h"
+ #include "mozilla/Mutex.h"
+ #include "mozilla/StaticPrefs_browser.h"
+ #include "mozilla/Tokenizer.h"
+@@ -75,6 +76,26 @@ static bool ForceGenericNTLM() {
+   return flag;
+ }
+ 
++// Aegis (proxy por espacio): ¿es el canal de un contenedor con su propio
++// proxy? aegis.proxy.contenedores lleva «,3,5,» (o «*»: todos). Si la lista
++// no se puede leer, sí (ante la duda, sin salida directa).
++static bool AegisContenedorConProxy(nsIChannel* aChannel) {
++  nsCOMPtr<nsILoadInfo> loadInfo = aChannel ? aChannel->LoadInfo() : nullptr;
++  const uint32_t contenedor =
++      loadInfo ? loadInfo->GetOriginAttributes().mUserContextId : 0;
++  if (!contenedor) {
++    return false;
++  }
++  nsAutoCString lista;
++  if (NS_FAILED(mozilla::Preferences::GetCString("aegis.proxy.contenedores",
++                                                  lista))) {
++    return true;
++  }
++  nsAutoCString buscado;
++  buscado.AppendPrintf(",%u,", contenedor);
++  return lista.Find(buscado) != kNotFound || lista.Find(",*,"_ns) != kNotFound;
++}
++
+ // Check to see if we should use default credentials for this host or proxy.
+ static bool CanUseDefaultCredentials(nsIHttpAuthenticableChannel* channel,
+                                      bool isProxyAuth) {
+@@ -86,6 +107,12 @@ static bool CanUseDefaultCredentials(nsIHttpAuthenticableChannel* channel,
+   // Proxy should go all the time, it's not considered a privacy leak
+   // to send default credentials to a proxy.
+   if (isProxyAuth) {
++    // Aegis (proxy por espacio): el proxy de un contenedor lo pone el usuario
++    // (puede ser ajeno): nunca la sesión de Windows.
++    nsCOMPtr<nsIChannel> aegisCanal = do_QueryInterface(channel);
++    if (AegisContenedorConProxy(aegisCanal)) {
++      return false;
++    }
+     bool val;
+     if (NS_FAILED(prefs->GetBoolPref(kAllowProxies, &val))) val = false;
+     LOG(("Default credentials allowed for proxy: %d\n", val));
+diff --git a/security/manager/ssl/nsNSSCallbacks.cpp b/security/manager/ssl/nsNSSCallbacks.cpp
+index 3602ab2a31..f3011ff1c4 100644
+--- a/security/manager/ssl/nsNSSCallbacks.cpp
++++ b/security/manager/ssl/nsNSSCallbacks.cpp
+@@ -277,6 +277,9 @@ OCSPRequest::Run() {
+     OriginAttributes attrs;
+     attrs.mFirstPartyDomain = mOriginAttributes.mFirstPartyDomain;
+     attrs.mPrivateBrowsingId = mOriginAttributes.mPrivateBrowsingId;
++    // Aegis (proxy por espacio): también el contenedor, para que la consulta
++    // vaya por el proxy del contenedor y no salga sin él.
++    attrs.mUserContextId = mOriginAttributes.mUserContextId;
+ 
+     rv = loadInfo->SetOriginAttributes(attrs);
+     if (NS_FAILED(rv)) {
+diff --git a/toolkit/components/downloads/DownloadCore.sys.mjs b/toolkit/components/downloads/DownloadCore.sys.mjs
+index 6f5e20baeb..fcd47958d0 100644
+--- a/toolkit/components/downloads/DownloadCore.sys.mjs
++++ b/toolkit/components/downloads/DownloadCore.sys.mjs
+@@ -1596,6 +1596,27 @@ Download._updateBatch = function (batch) {
+   return false;
+ };
+ 
++/**
++ * Aegis (proxy por espacio): true si no se sabe de qué contenedor es una
++ * descarga y hay contenedores con proxy. Entonces no sale a la red: podría ir
++ * directa. Las de una extensión van sin contenedor si ella no pide otro, como
++ * el resto de sus peticiones.
++ */
++function aegisSinContenedor(aSource) {
++  if (
++    Number.isInteger(aSource.userContextId) ||
++    aSource.loadingPrincipal?.isAddonOrExpandedAddonPrincipal ||
++    !/^(?:view-source:)?(?:https?|ftp|wss?):/i.test(aSource.url)
++  ) {
++    return false;
++  }
++  try {
++    return !!Services.prefs.getStringPref("aegis.proxy.contenedores");
++  } catch {
++    return true;
++  }
++}
++
+ /**
+  * Represents the source of a download, for example a document or an URI.
+  */
+@@ -1713,7 +1734,9 @@ DownloadSource.prototype = {
+       serializable.isPrivate = true;
+     }
+ 
+-    if (this.userContextId) {
++    // Aegis (proxy por espacio): también el 0 (sin contenedor), para no
++    // confundirlo con «no se sabe».
++    if (Number.isInteger(this.userContextId)) {
+       serializable.userContextId = this.userContextId;
+     }
+ 
+@@ -2442,6 +2465,12 @@ DownloadCopySaver.prototype = {
+     this._canceled = false;
+ 
+     let download = this.download;
++    if (aegisSinContenedor(download.source)) {
++      throw new DownloadError({
++        result: Cr.NS_ERROR_UNKNOWN_PROXY_HOST,
++        becauseSourceFailed: true,
++      });
++    }
+     let targetPath = download.target.path;
+     let partFilePath = download.target.partFilePath;
+     let keepPartialData = download.tryToKeepPartialData;
+@@ -3218,6 +3247,17 @@ DownloadLegacySaver.prototype = {
+       this.download.source.referrerInfo = aRequest.referrerInfo;
+     }
+ 
++    // Aegis (proxy por espacio): y el contenedor de la petición («Guardar
++    // como…», «Guardar enlace como…»), para que «Reintentar» salga por el
++    // proxy de su espacio y no directa.
++    if (
++      aRequest instanceof Ci.nsIChannel &&
++      !this.download.source.userContextId
++    ) {
++      this.download.source.userContextId =
++        aRequest.loadInfo.originAttributes.userContextId;
++    }
++
+     // Don't open the download panel when the user initiated to save a
+     // link or document.
+     if (
+diff --git a/toolkit/components/downloads/DownloadLegacy.sys.mjs b/toolkit/components/downloads/DownloadLegacy.sys.mjs
+index 64e0e56763..80810d1b1a 100644
+--- a/toolkit/components/downloads/DownloadLegacy.sys.mjs
++++ b/toolkit/components/downloads/DownloadLegacy.sys.mjs
+@@ -316,6 +316,8 @@ DownloadLegacyTransfer.prototype = {
+       let originAttributes = windowGlobal.documentPrincipal.originAttributes;
+       userContextId = originAttributes.userContextId;
+     }
++    // Aegis (proxy por espacio): sin página, el contenedor de la petición.
++    userContextId ??= aHttpChannel?.loadInfo.originAttributes.userContextId;
+     return this._nsITransferInitInternal(
+       aSource,
+       null,
+@@ -351,7 +353,8 @@ DownloadLegacyTransfer.prototype = {
+     referrerInfo,
+     openDownloadsListOnStart,
+     filesFolder,
+-    userContextId = 0,
++    // Aegis (proxy por espacio): sin valor es «no se sabe», no «ninguno».
++    userContextId = undefined,
+     browsingContextId = 0,
+     handleInternally = false,
+     aHttpChannel = null
+diff --git a/toolkit/content/contentAreaUtils.js b/toolkit/content/contentAreaUtils.js
+index ee30ae5e1a..2e805a6a6e 100644
+--- a/toolkit/content/contentAreaUtils.js
++++ b/toolkit/content/contentAreaUtils.js
+@@ -481,6 +481,29 @@ function internalSave(
+  *        A callback function to call when the save is complete.
+  */
+ function internalPersist(persistArgs) {
++  // Aegis (proxy por espacio): lo que se guarda desde la interfaz (un enlace
++  // soltado en el botón Descargas) no trae página ni contenedor.
++  if (
++    /^https?$/.test(persistArgs.sourceURI.scheme) &&
++    !persistArgs.sourceDocument &&
++    (persistArgs.sourcePrincipal?.isSystemPrincipal ?? true)
++  ) {
++    const contenedor = aegisContenedorElegido(window);
++    if (contenedor === null) {
++      return;
++    }
++    if (contenedor) {
++      persistArgs.sourcePrincipal =
++        Services.scriptSecurityManager.createContentPrincipal(
++          persistArgs.sourceURI,
++          {
++            userContextId: contenedor,
++            privateBrowsingId: persistArgs.isPrivate ? 1 : 0,
++          }
++        );
++    }
++  }
++
+   var persist = makeWebBrowserPersist();
+ 
+   // Calculate persist flags.
+@@ -535,6 +558,14 @@ function internalPersist(persistArgs) {
+     filesFolder
+   );
+   persist.progressListener = new DownloadListener(window, tr);
++  // Aegis (proxy por espacio): «Reintentar» por el proxy del espacio.
++  const aegisContenedor =
++    persistArgs.sourcePrincipal?.originAttributes?.userContextId;
++  if (aegisContenedor) {
++    tr.downloadPromise
++      .then(d => (d.source.userContextId ||= aegisContenedor))
++      .catch(() => {});
++  }
+   const { saveCompleteCallback } = persistArgs;
+   if (saveCompleteCallback) {
+     tr.downloadPromise
+@@ -882,6 +913,39 @@ function uniqueFile(aLocalFile) {
+   return aLocalFile;
+ }
+ 
++/**
++ * Aegis (proxy por espacio): el contenedor de lo que se descarga desde la
++ * interfaz, sin página de origen: el de la pestaña elegida.
++ *
++ * @param aWindow
++ *        La ventana desde la que se pide.
++ * @returns {number|undefined|null} undefined si ningún contenedor tiene proxy
++ *          (como Firefox); null si alguno lo tiene y no se sabe cuál es: ya se
++ *          ha avisado y no hay que descargar.
++ */
++function aegisContenedorElegido(aWindow) {
++  let lista;
++  try {
++    lista = Services.prefs.getStringPref("aegis.proxy.contenedores");
++  } catch {
++    lista = "*";
++  }
++  if (!lista) {
++    return undefined;
++  }
++  const contenedor = aWindow?.gBrowser?.selectedTab?.userContextId;
++  if (Number.isInteger(contenedor)) {
++    return contenedor;
++  }
++  const l10n = new Localization(["proxy.ftl", "branding/brand.ftl"], true);
++  Services.prompt.alert(
++    aWindow,
++    l10n.formatValueSync("aegis-proxy-reintentar-titulo"),
++    l10n.formatValueSync("aegis-proxy-reintentar-texto")
++  );
++  return null;
++}
++
+ /**
+  * Download a URL using the Downloads API.
+  *
+@@ -893,6 +957,13 @@ function uniqueFile(aLocalFile) {
+  *        The document from which the download was initiated.
+  */
+ function DownloadURL(aURL, aFileName, aInitiatingDocument) {
++  // Aegis (proxy por espacio): el espacio de ahora, no el de cuando se elija
++  // el archivo.
++  const userContextId = aegisContenedorElegido(aInitiatingDocument.defaultView);
++  if (userContextId === null) {
++    return;
++  }
++
+   // For private browsing, try to get document out of the most recent browser
+   // window, or provide our own if there's no browser window.
+   let isPrivate = aInitiatingDocument.defaultView.docShell.QueryInterface(
+@@ -919,7 +990,7 @@ function DownloadURL(aURL, aFileName, aInitiatingDocument) {
+ 
+     let file = filepickerParams.file;
+     let download = await Downloads.createDownload({
+-      source: { url: aURL, isPrivate },
++      source: { url: aURL, isPrivate, userContextId },
+       target: { path: file.path, partFilePath: file.path + ".part" },
+     });
+     download.tryToKeepPartialData = true;
+@@ -1262,10 +1333,11 @@ function getCharsetforSave(aDocument) {
+  * launch an external application to handle it.
+  *
+  * @param aURL The URL to be opened
++ * @param aUserContextId [optional] Aegis (proxy por espacio): el contenedor.
+  *
+  * WARNING: Please note that openURL() does not perform any content security checks!!!
+  */
+-function openURL(aURL) {
++function openURL(aURL, aUserContextId) {
+   var uri = aURL instanceof Ci.nsIURI ? aURL : makeURI(aURL);
+ 
+   var protocolSvc = Cc[
+@@ -1281,6 +1353,7 @@ function openURL(aURL) {
+     if (recentWindow) {
+       recentWindow.openWebLinkIn(uri.spec, "tab", {
+         triggeringPrincipal: recentWindow.document.contentPrincipal,
++        ...(aUserContextId && { userContextId: aUserContextId }),
+       });
+       return;
+     }
+@@ -1334,6 +1407,13 @@ function openURL(aURL) {
+ 
+     if (channel) {
+       channel.channelIsForDownload = true;
++      // Aegis (proxy por espacio): sin ventanas abiertas, también por su proxy.
++      if (aUserContextId) {
++        channel.loadInfo.originAttributes = {
++          ...channel.loadInfo.originAttributes,
++          userContextId: aUserContextId,
++        };
++      }
+     }
+ 
+     var uriLoader = Cc["@mozilla.org/uriloader;1"].getService(Ci.nsIURILoader);
+diff --git a/uriloader/exthandler/nsExternalHelperAppService.cpp b/uriloader/exthandler/nsExternalHelperAppService.cpp
+index bef8847298..02cd24dea9 100644
+--- a/uriloader/exthandler/nsExternalHelperAppService.cpp
++++ b/uriloader/exthandler/nsExternalHelperAppService.cpp
+@@ -2542,10 +2542,13 @@ nsresult nsExternalAppHandler::CreateFailedTransfer() {
+         mDownloadClassification, referrerInfo, true, mBrowsingContext,
+         mHandleInternally, httpChannel);
+   } else {
+-    rv = transfer->Init(mSourceUrl, nullptr, pseudoTarget, u""_ns, mMimeInfo,
+-                        mTimeDownloadStarted, mTempFile, this,
+-                        channel && NS_UsePrivateBrowsing(channel),
+-                        mDownloadClassification, referrerInfo, true, nullptr);
++    // Aegis (proxy por espacio): sin página («Guardar enlace como…»), con el
++    // canal, para que la descarga sepa su contenedor si luego se permite.
++    rv = transfer->InitWithBrowsingContext(
++        mSourceUrl, pseudoTarget, u""_ns, mMimeInfo, mTimeDownloadStarted,
++        mTempFile, this, channel && NS_UsePrivateBrowsing(channel),
++        mDownloadClassification, referrerInfo, true, nullptr, mHandleInternally,
++        httpChannel);
+   }
+   NS_ENSURE_SUCCESS(rv, rv);
+ 

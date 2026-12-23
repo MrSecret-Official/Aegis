@@ -59,6 +59,20 @@ pref("browser.newtabpage.activity-stream.widgets.system.stocks.enabled", false);
 // (framed) o con un feed que se conecte, a false aquí.
 pref("browser.newtabpage.activity-stream.widgets.system.recentSearches.enabled", false);
 pref("browser.newtabpage.activity-stream.widgets.system.privacy.enabled", false);
+// Los locales (Listas, Temporizador y Relojes: se guardan en el perfil y no piden nada a ningún servicio), ofrecidos
+// siempre. En Firefox 161 su pref de sistema va por mercado (marketGate de ActivityStream.sys.mjs) y, como firefox.js
+// les pone una lista de regiones bloqueadas («PL», widgets.system.<widget>.region-block), sin región conocida da false
+// hasta que llegue la región. Aegis no la pide nunca (browser.region.update.enabled en 30-red.js), así que no se
+// ofrecían: «Administrar widgets» salía vacío. Con un valor de serie propio, ActivityStream no lo calcula
+// (_updateDynamicPrefs reusa el que ya existe). Se ofrecen, pero cada uno sigue apagado hasta que el usuario lo pone
+// (widgets.<widget>.enabled, de serie false con marketGate encendido).
+pref("browser.newtabpage.activity-stream.widgets.system.lists.enabled", true);
+pref("browser.newtabpage.activity-stream.widgets.system.focusTimer.enabled", true);
+pref("browser.newtabpage.activity-stream.widgets.system.clocks.enabled", true);
+// Aviso tras «Ocultar widgets» (HideWidgetsToast de Firefox: un moz-message-bar sin enlaces, sin «Saber más» ni
+// opinión; no carga nada). Aegis le pone su texto y «Deshacer», que vuelve a encender los widgets que había
+// (paginas/widgets.sys.mjs), y lo deja quieto: sin animación, como todo lo de los widgets.
+pref("browser.newtabpage.activity-stream.widgets.hideAllToast.enabled", true);
 
 // Ping «privado» de la nueva pestaña (Glean): con la telemetría apagada no sale, pero no se prepara.
 pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false);

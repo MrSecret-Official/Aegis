@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9P68GV1KD9XH"><strong>Descargar en la Microsoft Store</strong></a>
   ·
+  <a href="https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe"><strong>Descargar el instalador</strong></a>
+  ·
   <a href="https://mrsecret-official.github.io/Aegis/">Web</a>
   ·
   <a href="https://mrsecret-official.github.io/Aegis/privacidad/">Privacidad</a>
@@ -19,19 +21,33 @@
 
 ## Versión actual
 
-**Aegis 161.0.3.0 (Dev fix 3)**, sobre Firefox 161.0. Windows 10 y 11 de 64 bits.
+**Aegis 162.0.210.0 (Plus)**, sobre Firefox 162.0.2. Windows 10 y 11 de 64 bits.
 
-Se instala y se actualiza desde la [Microsoft Store](https://apps.microsoft.com/detail/9P68GV1KD9XH), que firma el
-paquete.
+Dos formas de instalarlo, con el mismo navegador:
+
+- **[Microsoft Store](https://apps.microsoft.com/detail/9P68GV1KD9XH)**: la Tienda firma el paquete y lo actualiza sola.
+- **[Aegis Setup](https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe)**, el instalador: un solo archivo, sin permisos de administrador. Aegis avisa de cada versión
+  nueva y tú decides cuándo instalarla.
+
+Aegis Setup no lleva firma de código, así que Windows puede avisar al abrirlo. Con el **Control inteligente de
+aplicaciones** activado, Windows lo bloquea: usa la Microsoft Store. Para comprobar el archivo, compara su suma con
+[la publicada](https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256):
+
+```powershell
+Get-FileHash .\Aegis-Setup.exe -Algorithm SHA256
+```
 
 Lo último:
 
-- **Contraseña principal:** al cancelar el desbloqueo, ya no se vuelve a pedir una y otra vez.
-- **Contraseñas más protegidas:** una contraseña copiada se borra del portapapeles a los 45 segundos, la
-  ventana con Tor no guarda contraseñas y hay dos protecciones más en Ajustes.
-- **Novedades** rediseñadas, traductor y visor de PDF con el aspecto de Aegis y una ventana «Acerca de» nueva.
-- **Escudos más ligeros:** en YouTube, menos procesador; en conjunto, menos memoria que Firefox con un bloqueador
-  aparte.
+- **Sincronización cifrada, sin cuentas:** tus marcadores, ajustes y espacios pasan de un equipo a otro con una carpeta
+  tuya. Dentro solo hay archivos cifrados con un código que se queda en tus equipos.
+- **Conexión por espacio:** un espacio de Workflow puede ir por su propio proxy SOCKS5 o HTTP, o por Tor. Si el proxy
+  cae, ese espacio se queda sin red en vez de salir con tu IP.
+- **Aegis anónimo:** la ventana con Tor, con el circuito a la vista, direcciones `.onion` y puentes propios.
+- **Escudos con menos memoria**, widgets rediseñados, traducción de páginas desde el menú del botón derecho y acceso
+  directo en el escritorio con un clic.
+
+Un perfil abierto con esta versión ya no se puede abrir con una anterior.
 
 ## Qué hace
 
@@ -43,9 +59,10 @@ Lo último:
 - **Huella digital:** protección en cuatro niveles, de Básica a Caja fuerte, con permiso por sitio.
 - **Contraseñas:** contraseña principal, sin exportación en claro, códigos de verificación (TOTP) y paso cifrado a
   otro Aegis con un código de seis palabras.
-- **Ventana con Tor**, con puentes y «Nueva identidad». Aegis con Tor **no es Tor Browser**: si tu seguridad depende
-  de ello, usa Tor Browser.
-- **Contenedores**, modo Workflow con pestañas verticales, modo Acciones, temas y webs en oscuro.
+- **Aegis anónimo**, una ventana aparte que va por Tor, con puentes y «Nueva identidad». **No es Tor Browser**: si tu
+  seguridad depende del anonimato, usa Tor Browser.
+- **Sincronización** por una carpeta tuya, cifrada en tu equipo y apagada de serie.
+- **Espacios** con datos y conexión propios, **contenedores**, modo Workflow con pestañas verticales, modo Acciones, temas y webs en oscuro.
 - **Seis idiomas:** español, inglés, portugués de Brasil, francés, alemán e italiano, según Windows.
 
 Ningún bloqueador es indetectable al 100 %, y el buscador sigue viendo lo que buscas y tu IP.
@@ -71,6 +88,8 @@ La fuente de Firefox de cada versión está en [archive.mozilla.org](https://arc
 Los avisos de terceros (fuentes, listas de filtros, diccionarios…) están en [NOTICE.md](NOTICE.md).
 
 El resto del código de Aegis es de Secret Studios y no se publica aquí.
+
+El instalador está hecho con [Slint](https://slint.dev/).
 
 ## Contacto
 

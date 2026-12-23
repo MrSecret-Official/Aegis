@@ -9,6 +9,9 @@
 pref("aegis.guia.paso", 0);
 // Terminada (o descartada al final): no se vuelve a abrir sola.
 pref("aegis.guia.hecha", false);
+// Cerrada a medias con ✕ («Terminar más tarde»): no se vuelve a abrir sola en cada arranque; desde ☰ retoma en el
+// paso guardado. Solo se retoma sola si se cerró Aegis (o la ventana) con la guía abierta.
+pref("aegis.guia.aplazada", false);
 // Lo mismo para el tutorial de Workflow (W1–W4).
 pref("aegis.guia.workflow.paso", 0);
 pref("aegis.guia.workflow.hecha", false);

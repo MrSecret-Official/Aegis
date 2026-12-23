@@ -41,7 +41,8 @@ pref("browser.safebrowsing.update.enabled", false);
 // build, Firefox no descargaría sus listas de todas formas.
 pref("browser.safebrowsing.malware.enabled", false);
 pref("browser.safebrowsing.phishing.enabled", false);
-// Traducción de páginas: oculta hasta aceptar su grupo (sin ella, «Traducir» bajaba modelos de Remote Settings).
+// Traducción de páginas: apagada hasta aceptar su grupo (sin eso, «Traducir» bajaba modelos de Remote Settings). La fila
+// «Traducir página…» del botón derecho pregunta antes (traducir.sys.mjs).
 pref("browser.translations.enable", false);
 // Notificaciones push: sin la conexión con push.services.mozilla.com (que también avisa a Remote Settings).
 pref("dom.push.connection.enabled", false);

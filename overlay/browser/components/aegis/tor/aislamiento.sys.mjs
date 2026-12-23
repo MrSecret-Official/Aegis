@@ -133,6 +133,28 @@ export class Aislamiento {
     };
   }
 
+  /**
+   * Circuito nuevo para un sitio («Nuevo circuito para este sitio» del panel de Tor, tor/interfaz.sys.mjs): otra
+   * contraseña SOCKS para él, así que tor no reutiliza su circuito (IsolateSOCKSAuth). Los demás sitios no cambian.
+   *
+   * @param {string} sitio el de sitio() (eTLD+1 o la .onion)
+   */
+  renovar(sitio) {
+    if (typeof sitio == "string" && sitio) {
+      this.#nonceDeSitio.set(sitio, nonce());
+    }
+  }
+
+  /**
+   * El principio de la contraseña SOCKS de ahora de un sitio, para reconocer sus circuitos (tor/circuito.sys.mjs).
+   *
+   * @param {string} sitio
+   * @returns {string|null} null si aún no ha tenido ninguna
+   */
+  claveDe(sitio) {
+    return this.#nonceDeSitio.get(sitio) ?? null;
+  }
+
   /** Todo nuevo: los siguientes circuitos no comparten nada con los de antes («Nueva identidad»). */
   olvidar() {
     this.#nonceDeSitio.clear();

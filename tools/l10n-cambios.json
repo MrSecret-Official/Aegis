@@ -1,5 +1,5 @@
 {
-  "comentario": "Cambios de Aegis a las traducciones de Firefox (mozilla-l10n/firefox-l10n, MPL-2.0), que `aegis.py fetch` aplica al extraerlas (como las sustituciones de LibreWolf). Lista cerrada: cada entrada dice el idioma, el archivo del monorepo, el id del mensaje y el texto exacto. «sustituciones»: textos que se ven en Aegis y nombran a Firefox con todas las letras donde en-US usa la marca (o no la nombra): el nombre pasa a { -brand-short-name } (todos esos archivos ya cargan branding/brand.ftl). «correcciones»: textos de la traducción que Aegis cambia por otros más claros, sin marca de por medio (es-ES, menú de los accesos de la nueva pestaña: «Desfijar», no «Soltar»; «Quitar», no «Ignorar», porque en Aegis quita el sitio entero de los accesos sin tocar el historial; «Añadir», no «Agregar»), y los que tratan de usted y se ven en Aegis (Ajustes, panel del sitio, barra de direcciones, avisos de permisos, diálogos, ventana privada, perfiles, marcadores, contraseñas, páginas de error…): Aegis va de tú, y «contraseña principal», no «maestra». Las correcciones pueden ir también en un .properties de browser/chrome/, security/manager/chrome/ o toolkit/chrome/, o en dom/chrome/dom/dom.properties, que se nombra archivo a archivo porque dom/locales/jar.mn no sigue la carpeta del monorepo (avisos de permisos, contraseña principal de NSS, autenticación HTTP, «¿Salir de la página?»: aún no están en Fluent; una clave por entrada; PROPERTIES_L10N y PROPERTIES_L10N_ARCHIVOS en aegis.py). Una sola entrada por mensaje, sin encadenar; el «antes» nunca dentro del «después»; la marca solo en el «antes» de una sustitución. No se tocan los que atribuyen el origen o son legales (créditos, «respaldado por Mozilla»), ni los de lo que Aegis no enseña. «anadidos»: mensajes que faltan en la traducción del commit fijado y se ven en el menú principal, en el de los accesos de la nueva pestaña o en los contenedores (el panel de «Añadir nuevo contenedor» y el diálogo de editar uno) y, desde el 2026-12-01, los de lo que se ve en un uso normal (barra lateral, panel del marcador, menús contextuales, Ajustes, about:restartrequired, la miniventana); un añadido puede crear un .ftl que la traducción aún no tiene (`fetch` le pone la cabecera de la MPL); los demás siguen en inglés (la reserva de Fluent). `fetch` falla si un texto ya no está tal cual o si un añadido ya existe (la traducción ha cambiado: se revisa la entrada). docs/GUIA.md, «Construir» › «Idiomas»; NOTICE.md. Firefox 161.0.1 (firefox-l10n 7098ff573b1c, 2026-12-05): la traducción es-ES ya trae todos los añadidos; los que traducía igual se quitaron y los que traducía de otra forma (de usted o con otras palabras) pasaron a correcciones con el texto de Aegis de siempre. Fuera de la lista, a propósito: los mensajes de validación de formularios (dom/dom/form-validation.ftl: «Introduzca…», «Seleccione…»), porque una web los lee con validationMessage y cambiarlos distinguiría a Aegis de Firefox (docs/PRIVACIDAD.md).",
+  "comentario": "Cambios de Aegis a las traducciones de Firefox (mozilla-l10n/firefox-l10n, MPL-2.0), que `aegis.py fetch` aplica al extraerlas (como las sustituciones de LibreWolf). Lista cerrada: cada entrada dice el idioma, el archivo del monorepo, el id del mensaje y el texto exacto. «sustituciones»: textos que se ven en Aegis y nombran a Firefox con todas las letras donde en-US usa la marca (o no la nombra): el nombre pasa a { -brand-short-name } (todos esos archivos ya cargan branding/brand.ftl). «correcciones»: textos de la traducción que Aegis cambia por otros más claros, sin marca de por medio (es-ES, menú de los accesos de la nueva pestaña: «Desfijar», no «Soltar»; «Quitar», no «Ignorar», porque en Aegis quita el sitio entero de los accesos sin tocar el historial; «Añadir», no «Agregar»), y los que tratan de usted y se ven en Aegis (Ajustes, panel del sitio, barra de direcciones, avisos de permisos, diálogos, ventana privada, perfiles, marcadores, contraseñas, páginas de error…): Aegis va de tú, y «contraseña principal», no «maestra». Las correcciones pueden ir también en un .properties de browser/chrome/, security/manager/chrome/ o toolkit/chrome/, o en dom/chrome/dom/dom.properties, que se nombra archivo a archivo porque dom/locales/jar.mn no sigue la carpeta del monorepo (avisos de permisos, contraseña principal de NSS, autenticación HTTP, «¿Salir de la página?»: aún no están en Fluent; una clave por entrada; PROPERTIES_L10N y PROPERTIES_L10N_ARCHIVOS en aegis.py). Una sola entrada por mensaje, sin encadenar; el «antes» nunca dentro del «después»; la marca solo en el «antes» de una sustitución. No se tocan los que atribuyen el origen o son legales (créditos, «respaldado por Mozilla»), ni los de lo que Aegis no enseña. «anadidos»: mensajes que faltan en la traducción del commit fijado y se ven en el menú principal, en el de los accesos de la nueva pestaña o en los contenedores (el panel de «Añadir nuevo contenedor» y el diálogo de editar uno) y, desde el 2026-12-01, los de lo que se ve en un uso normal (barra lateral, panel del marcador, menús contextuales, Ajustes, about:restartrequired, la miniventana); un añadido puede crear un .ftl que la traducción aún no tiene (`fetch` le pone la cabecera de la MPL); los demás siguen en inglés (la reserva de Fluent). `fetch` falla si un texto ya no está tal cual o si un añadido ya existe (la traducción ha cambiado: se revisa la entrada). docs/GUIA.md, «Construir» › «Idiomas»; NOTICE.md. Firefox 161.0.1 (firefox-l10n 7098ff573b1c, 2026-12-05): la traducción es-ES ya trae todos los añadidos; los que traducía igual se quitaron y los que traducía de otra forma (de usted o con otras palabras) pasaron a correcciones con el texto de Aegis de siempre. Firefox 162.0.2 (firefox-l10n 516c7d88b236, 2026-12-22): es-ES ya no tiene ningún texto sin traducir; se quitaron las correcciones de los mensajes que Firefox ha borrado (Ajustes de antes, la miniventana), se pusieron al día las que Mozilla ha vuelto a traducir y, en el widget de listas de la nueva pestaña, «Lista» y «Añadir» porque los de Mozilla no caben en la tarjeta pequeña. Fuera de la lista, a propósito: los mensajes de validación de formularios (dom/dom/form-validation.ftl: «Introduzca…», «Seleccione…»), porque una web los lee con validationMessage y cambiarlos distinguiría a Aegis de Firefox (docs/PRIVACIDAD.md).",
   "sustituciones": [
     {
       "idioma": "pt-BR",
@@ -170,6 +170,34 @@
       "id": "newtab-topsites-add-button",
       "antes": "Agregar",
       "despues": "Añadir"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-timer-running-focus",
+      "antes": "Focus",
+      "despues": "Concentración"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-timer-notification-focus",
+      "antes": "¿Necesita un descanso?",
+      "despues": "¿Necesitas un descanso?"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-timer-notification-break",
+      "antes": "Su descanso ha acabado. ¿Preparado para concentrarse?",
+      "despues": "Tu descanso ha acabado. Es hora de volver a concentrarte."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-clock-widget-label-your-clocks",
+      "antes": "Sus relojes",
+      "despues": "Tus relojes"
     },
     {
       "idioma": "es-ES",
@@ -384,13 +412,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "applications-description",
-      "antes": "Elija cómo gestiona { -brand-short-name } los archivos que usted descarga de la web o las aplicaciones que usa mientras navega",
-      "despues": "Elige cómo gestiona { -brand-short-name } los archivos que descargas de la web o las aplicaciones que usas mientras navegas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "applications-setting2",
       "antes": "Elija cómo { -brand-short-name } maneja",
       "despues": "Elige cómo gestiona { -brand-short-name }"
@@ -468,13 +489,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "search-one-click-desc",
-      "antes": "Elija los buscadores alternativos que aparecen bajo las barras de direcciones y de búsqueda cuando comienza",
-      "despues": "Elige los buscadores alternativos que aparecen bajo las barras de direcciones y de búsqueda cuando empiezas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "search-one-click-header-3",
       "antes": "Elija qué buscadores y atajos aparecen en su",
       "despues": "Elige qué buscadores y atajos aparecen en tu"
@@ -531,13 +545,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "forms-master-pw-change",
-      "antes": "contraseña maestra",
-      "despues": "la contraseña principal"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "forms-primary-pw-change",
       "antes": "maestra",
       "despues": "principal"
@@ -548,13 +555,6 @@
       "id": "forms-primary-pw-fips-title",
       "antes": "Se encuentra actualmente en modo FIPS. FIPS requiere una contraseña maestra no",
       "despues": "Estás en modo FIPS. FIPS requiere una contraseña principal que no esté"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "forms-windows-sso-desc",
-      "antes": "de su dispositivo",
-      "despues": "de tu dispositivo"
     },
     {
       "idioma": "es-ES",
@@ -629,13 +629,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sitedata-delete-on-close-private-browsing3",
-      "antes": "su historial, { -brand-short-name } elimina las cookies y los datos del sitio de su sesión cuando cierra",
-      "despues": "tu historial, { -brand-short-name } elimina las cookies y los datos de los sitios de tu sesión cuando cierras"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "sitedata-delete-on-close-private-browsing4",
       "antes": "de su sesión",
       "despues": "de tu sesión"
@@ -650,13 +643,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sitedata-cookies-exceptions2",
-      "antes": "Puede especificar que",
-      "despues": "Puedes especificar qué"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "sitedata-cookies-exceptions3",
       "antes": "Seleccione la manera en la que sitios web específicos manejan las cookies y los datos web",
       "despues": "Elige cómo tratan las cookies y los datos web algunos sitios concretos"
@@ -667,20 +653,6 @@
       "id": "addressbar-locbar-suggest-all-option-2",
       "antes": "Obtenga sugerencias de la web relacionadas con su",
       "despues": "Recibe sugerencias de la web relacionadas con tu"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "content-blocking-section-top-level-description",
-      "antes": "le siguen en línea para recopilar información sobre sus",
-      "despues": "te siguen en línea para recopilar información sobre tus"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "content-blocking-etp-custom-desc",
-      "antes": "Elija qué rastreadores y scripts quiere",
-      "despues": "Elige qué rastreadores y scripts quieres"
     },
     {
       "idioma": "es-ES",
@@ -744,34 +716,6 @@
       "id": "dns-over-https-group2",
       "antes": "sus consultas web para complicar que su proveedor de internet u otros  puedan ver qué páginas web está visitando",
       "despues": "tus consultas web para que a tu proveedor de internet u otros les cueste más ver qué páginas web visitas"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "preferences-doh-default-desc",
-      "antes": "proteger su privacidad.",
-      "despues": "proteger tu privacidad."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "preferences-doh-default-detailed-desc-2",
-      "antes": "= Use la",
-      "despues": "= Usar la"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "preferences-doh-default-detailed-desc-5",
-      "antes": "le diga a { -brand-short-name } que no debería",
-      "despues": "indique a { -brand-short-name } que no debe"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "preferences-doh-enabled-desc",
-      "antes": "Usted controla cuándo usar DNS seguro y elige su",
-      "despues": "Tú controlas cuándo usar DNS seguro y eliges el"
     },
     {
       "idioma": "es-ES",
@@ -2674,7 +2618,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutLogins.ftl",
       "id": "about-logins-intro-import3",
-      "antes": "Seleccione el botón del signo más que está arriba para añadir una contraseña ahora. También puede",
+      "antes": "Utilice el botón del signo más (en la parte superior) para añadir una contraseña ahora. También puede",
       "despues": "Pulsa el botón del signo más de arriba para añadir una contraseña ahora. También puedes"
     },
     {
@@ -4214,7 +4158,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/browser.ftl",
       "id": "trustpanel-breachalerts-anonymous-breached-description",
-      "antes": "Averigüe si usted se vio afectado",
+      "antes": "Averigüe si se ha visto afectado",
       "despues": "Averigua si te ha afectado"
     },
     {
@@ -4297,44 +4241,9 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sync-signedout-caption",
-      "antes": "Llévese la web con usted",
-      "despues": "Llévate la web contigo"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sync-signedout-description2",
-      "antes": "Sincronice sus marcadores, historial, pestañas, contraseñas, complementos y ajustes en todos sus dispositivos",
-      "despues": "Sincroniza tus marcadores, historial, pestañas, contraseñas, complementos y ajustes en todos tus dispositivos"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "prefs-sync-offer-setup-label2",
-      "antes": "Sincronice sus marcadores, historial, pestañas, contraseñas, complementos y ajustes en todos sus dispositivos",
-      "despues": "Sincroniza tus marcadores, historial, pestañas, contraseñas, complementos y ajustes en todos tus dispositivos"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sync-mobile-promo",
-      "antes": "con su dispositivo móvil",
-      "despues": "con tu dispositivo móvil"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "sync-signedin-unverified2",
       "antes": "Revise su bandeja",
       "despues": "Revisa tu bandeja"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sync-signedin-login-failure",
-      "antes": "Inicie sesión",
-      "despues": "Inicia sesión"
     },
     {
       "idioma": "es-ES",
@@ -4353,13 +4262,6 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "sync-syncing-across-devices-heading",
-      "antes": "todos sus dispositivos",
-      "despues": "todos tus dispositivos"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "sync-syncing-across-devices-empty-state2",
       "antes": "Empiece a sincronizar para tener todos sus datos en todos sus dispositivos",
       "despues": "Empieza a sincronizar para tener todos tus datos en todos tus dispositivos"
@@ -4374,37 +4276,9 @@
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "preferences-relay-integration-checkbox2",
-      "antes": "proteger su dirección",
-      "despues": "proteger tu dirección"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
       "id": "forms-saved-passwords-searchkeywords",
       "antes": "en su equipo",
       "despues": "en tu equipo"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "privacy-segmentation-section-header",
-      "antes": "mejoran su navegación",
-      "despues": "mejoran tu navegación"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "privacy-segmentation-section-description",
-      "antes": "usan sus datos para brindarle",
-      "despues": "usan tus datos para ofrecerte"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "privacy-segmentation-radio-off",
-      "antes": "Use las",
-      "despues": "Usar las"
     },
     {
       "idioma": "es-ES",
@@ -5360,30 +5234,16 @@
     },
     {
       "idioma": "es-ES",
-      "archivo": "browser/browser/miniWindow.ftl",
-      "id": "mini-window-panel-move-selection",
-      "antes": "Mover selección",
-      "despues": "Pasar la selección"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/miniWindow.ftl",
-      "id": "mini-window-panel-move-full-tab",
-      "antes": "Mover pestaña completa",
-      "despues": "Pasar la pestaña entera"
-    },
-    {
-      "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-heading2",
-      "antes": "Lo sentimos, { -brand-short-name } necesita reiniciarse rápidamente",
+      "antes": "Lo sentimos, { -brand-short-name } necesita reiniciarse. Tomará solo un segundo.",
       "despues": "{ -brand-short-name } necesita reiniciarse un momento"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-intro2",
-      "antes": "{ -brand-short-name } necesita terminar una actualización. Reinicie para que todo siga funcionando de forma segura y fluida.",
+      "antes": "{ -brand-short-name } necesita terminar una actualización. Reinicie para que todo funcione de forma segura y fluida.",
       "despues": "{ -brand-short-name } tiene que terminar una actualización. Reinicia para que siga seguro y funcione bien."
     },
     {
@@ -5397,7 +5257,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-why-now-answer",
-      "antes": "Esto puede ocurrir cuando se actualiza otro perfil o instancia de { -brand-short-name }, o cuando una actualización no puede esperar hasta el próximo reinicio.",
+      "antes": "Esto puede ocurrir cuando se actualiza otro perfil o instancia de { -brand-short-name }, o cuando la actualización no puede esperar hasta el próximo reinicio.",
       "despues": "Pasa cuando se actualiza otro perfil u otra copia abierta de { -brand-short-name }, o cuando una actualización no puede esperar al próximo reinicio."
     },
     {
@@ -5418,21 +5278,21 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-question",
-      "antes": "No uso varios perfiles ni instancias. ¿Por qué ocurre esto?",
+      "antes": "No uso múltiples perfiles o instancias. ¿Por qué ocurre esto?",
       "despues": "No uso varios perfiles ni copias. ¿Por qué me pasa?"
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-answer",
-      "antes": "Puede que sea necesario reiniciar { -brand-short-name } si se aplica una actualización en segundo plano mientras está abierto.",
+      "antes": "Puede que sea necesario reiniciar { -brand-short-name } si está abierto mientras se realiza una actualización en segundo plano.",
       "despues": "Puede que { -brand-short-name } tenga que reiniciarse si se aplica una actualización en segundo plano mientras está abierto."
     },
     {
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-single-instance-answer-2",
-      "antes": "Esto puede ocurrir durante una sesión de navegación larga, o cuando el sistema operativo actualiza { -brand-short-name }. Al reiniciar, { -brand-short-name } se mantiene seguro y funcionando con normalidad.",
+      "antes": "Esto puede ocurrir si el sistema operativo actualiza { -brand-short-name }, o durante sesiones largas de navegación. { -brand-short-name } se reinicia para permanecer seguro y continuar funcionando correctamente.",
       "despues": "Puede pasar en una sesión larga o cuando el sistema operativo actualiza { -brand-short-name }. Al reiniciar, { -brand-short-name } sigue seguro y funciona con normalidad."
     },
     {
@@ -5446,7 +5306,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-unsaved-work-answer",
-      "antes": "Es posible, y sabemos que es frustrante. { -brand-short-name } volverá a abrir sus pestañas, pero puede que el trabajo no guardado dentro de las páginas web, como el texto de un formulario, no se restaure. Las ventanas privadas no se volverán a abrir para proteger su privacidad.",
+      "antes": "Es posible, y sabemos que es frustrante. { -brand-short-name } reabrirá sus pestañas, pero puede que ciertos elementos dentro de los sitios web no se restauren (por ejemplo, textos insertados en formularios). Las ventanas privadas no se reabrirán para proteger su privacidad.",
       "despues": "Puede que sí, y es frustrante. { -brand-short-name } volverá a abrir tus pestañas, pero lo que no hayas guardado dentro de las páginas, como el texto de un formulario, puede perderse. Las ventanas privadas no se vuelven a abrir, para proteger tu privacidad."
     },
     {
@@ -5460,7 +5320,7 @@
       "idioma": "es-ES",
       "archivo": "browser/browser/aboutRestartRequired.ftl",
       "id": "restart-required-fix-answer",
-      "antes": "Sí. Sabemos que es una interrupción molesta y estamos trabajando en una solución para evitarla. Siga nuestro progreso en el bug 2072739 de Bugzilla.",
+      "antes": "Sí, sabemos que es un inconveniente y estamos trabajando en una solución que lo evite. Puede seguir el progreso en el error 2072739 de Bugzilla.",
       "despues": "Sí. Hay un arreglo en marcha para que no vuelva a pasar; puedes seguirlo en el error 2072739 de Bugzilla."
     },
     {
@@ -5497,34 +5357,6 @@
       "id": "notifications-website-card-header",
       "antes": "Elija cómo pueden enviar",
       "despues": "Elige cómo pueden enviar"
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "search-keyword-warning-engine",
-      "antes": "Ha seleccionado una palabra clave que está siendo usada por \"{ $name }\". Por favor, seleccione otra.",
-      "despues": "Has elegido una palabra clave que ya usa «{ $name }». Elige otra."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "search-keyword-warning-bookmark",
-      "antes": "Ha seleccionado una palabra clave que está siendo usada por otro marcador. Por favor, seleccione otra.",
-      "despues": "Has elegido una palabra clave que ya usa otro marcador. Elige otra."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "edit-engine-name-warning-duplicate",
-      "antes": "Por favor elija otro nombre.",
-      "despues": "Elige otro nombre."
-    },
-    {
-      "idioma": "es-ES",
-      "archivo": "browser/browser/preferences/preferences.ftl",
-      "id": "remove-addon-engine-alert",
-      "antes": "elimine el complemento asociado",
-      "despues": "elimina el complemento asociado"
     },
     {
       "idioma": "es-ES",
@@ -5833,6 +5665,216 @@
       "id": "profileNotEncryptedButPrefOn",
       "antes": "Su perfil de %S contiene bases de datos no cifradas, pero esta compilación de %S está configurada para requerir cifrado. %S no puede migrar automáticamente los datos existentes. Desactive el requisito de cifrado o use un perfil nuevo para continuar.",
       "despues": "Tu perfil de %S contiene bases de datos no cifradas, pero esta compilación de %S está configurada para requerir cifrado. %S no puede migrar automáticamente los datos existentes. Desactiva el requisito de cifrado o usa un perfil nuevo para continuar."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "captive-portal-info-message",
+      "antes": "Debe iniciar sesión en esta red antes de que pueda acceder a Internet.",
+      "despues": "Tienes que iniciar sesión en esta red para poder acceder a Internet."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/browser.ftl",
+      "id": "keyword-uri-fixup-message",
+      "antes": "¿Quizá quería ir a",
+      "despues": "¿Querías ir a"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/confirmationHints.ftl",
+      "id": "confirmation-hint-tab-group-button-removed",
+      "antes": "Encuentre los grupos",
+      "despues": "Encontrarás los grupos"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-error-not-available",
+      "antes": "Vuelva a intentarlo más tarde.",
+      "despues": "Inténtalo de nuevo más tarde."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-name-default",
+      "antes": "Lista de verificación",
+      "despues": "Lista"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-name-placeholder-checklist2",
+      "antes": "Lista de verificación",
+      "despues": "Lista"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-button-add-item",
+      "antes": "Añadir un elemento",
+      "despues": "Añadir"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-input-add-an-item2",
+      "antes": ".placeholder = Añadir un elemento",
+      "despues": ".placeholder = Añadir"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-empty-cta",
+      "antes": "Añada una.",
+      "despues": "Añade una."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-widget-lists-input-error",
+      "antes": "Por favor, incluya texto para añadir un elemento.",
+      "despues": "Escribe algo para añadir un elemento."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/newtab/newtab.ftl",
+      "id": "newtab-clock-widget-custom-city-input",
+      "antes": "Ponga nombre",
+      "despues": "Pon nombre"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutHttpsOnlyError.ftl",
+      "id": "about-httpsonly-explanation-unavailable2",
+      "antes": "Ha activado el modo solo HTTPS para mejorar la seguridad pero no está disponible una versión HTTPS de",
+      "despues": "Tienes activado el modo solo HTTPS, que mejora la seguridad, pero no hay una versión HTTPS de"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutHttpsOnlyError.ftl",
+      "id": "about-httpsonly-explanation-risk",
+      "antes": "Si decide visitar el sitio web, no debe ingresar información confidencial como contraseñas, correos electrónicos o detalles de tarjetas de crédito.",
+      "despues": "Si decides visitar el sitio, no escribas en él contraseñas, correos, datos de tarjetas ni nada confidencial."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutHttpsOnlyError.ftl",
+      "id": "about-httpsonly-explanation-continue",
+      "antes": "Si continúa, el modo",
+      "despues": "Si continúas, el modo"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutHttpsOnlyError.ftl",
+      "id": "about-httpsonly-suggestion-box-www-text",
+      "antes": "Puede visitar",
+      "despues": "Puedes visitar"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-description",
+      "antes": "respetan su privacidad",
+      "despues": "respetan tu privacidad"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-unsupported-info-message-2",
+      "antes": "Pruebe a cambiar a otro dispositivo.",
+      "despues": "Prueba en otro dispositivo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-policy-disabled-info-message",
+      "antes": "para su organización.\n    .message = Esta es una política implementada por su administrador.",
+      "despues": "para tu organización.\n    .message = Lo ha decidido tu administrador."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-feature-blocked-info-message",
+      "antes": "desbloquee esta función\n    .message = Parece que ha actualizado los controles de IA para bloquear esta función. Desbloquéela en cualquier momento para comenzar a utilizarla.",
+      "despues": "desbloquea esta función\n    .message = Está bloqueada en los controles de IA. Puedes desbloquearla cuando quieras."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-language-load-error-message-2",
+      "antes": "Compruebe su conexión a Internet e inténtelo de nuevo.",
+      "despues": "Comprueba tu conexión a Internet y vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-translation-error-subtext",
+      "antes": "Vuelva a intentarlo.",
+      "despues": "Vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "toolkit/toolkit/about/aboutTranslations.ftl",
+      "id": "about-translations-detected-language-unsupported-subtext",
+      "antes": "Seleccione otro idioma.",
+      "despues": "Elige otro idioma."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/genai.ftl",
+      "id": "link-preview-optin-message",
+      "antes": "Para proteger su privacidad, todo esto se lleva a cabo en su dispositivo.",
+      "despues": "Para proteger tu privacidad, todo se hace en tu equipo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/genai.ftl",
+      "id": "link-preview-onboarding-title-long-press",
+      "antes": "Mantenga presionado",
+      "despues": "Mantén pulsado"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/genai.ftl",
+      "id": "link-preview-onboarding-description-long-press",
+      "antes": "Obtenga una breve descripción, conozca cuánto tiempo le tomará leer la página y más información para decidir si vale la pena abrir el enlace. Esta opción también está disponible si hace clic derecho en el enlace.",
+      "despues": "Verás una descripción breve, cuánto se tarda en leer la página y otros datos para decidir si abres el enlace. También sale con el botón derecho sobre el enlace."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/genai.ftl",
+      "id": "link-preview-first-time-setup-message",
+      "antes": "verá los puntos clave más rápidamente",
+      "despues": "verás los puntos clave antes"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/translations.ftl",
+      "id": "translations-manage-error-download",
+      "antes": "Por favor, vuelva a intentarlo.",
+      "despues": "Vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/translations.ftl",
+      "id": "translations-manage-error-remove",
+      "antes": "Por favor, vuelva a intentarlo.",
+      "despues": "Vuelve a intentarlo."
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "pane-privacy-section",
+      "antes": "Privacidad & Seguridad",
+      "despues": "Privacidad y seguridad"
+    },
+    {
+      "idioma": "es-ES",
+      "archivo": "browser/browser/preferences/preferences.ftl",
+      "id": "space-alert-over-5gb-message2",
+      "antes": "Puede limpiar los datos de sitios guardados en Ajustes > Privacidad & Seguridad> Cookies",
+      "despues": "Puedes borrar los datos de sitios guardados en Ajustes > Privacidad y seguridad > Cookies"
     }
   ],
   "anadidos": []

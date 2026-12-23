@@ -1,17 +1,17 @@
 {
   "firefox": {
-    "version": "161.0.1",
+    "version": "162.0.2",
     "canal": "release",
-    "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/source/firefox-161.0.1.source.tar.xz",
-    "sha256": "6b87d451c34a5d9887ba8943fd422b41178c0ec8e7fe5e06e96a9d7689947967",
-    "tamano": 820855556,
-    "sumas_url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/SHA256SUMS",
-    "firma_url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/SHA256SUMS.asc",
-    "clave_url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/KEY",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/source/firefox-162.0.2.source.tar.xz",
+    "sha256": "179f6e2001555ac363f766f7cd1d846799e134b45f27edf870491ad776fd33e9",
+    "tamano": 827359708,
+    "sumas_url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/SHA256SUMS",
+    "firma_url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/SHA256SUMS.asc",
+    "clave_url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/KEY",
     "clave_huella": "14F26682D0916CDD81E37B6D61B7B526D98F0353"
   },
   "aegis": {
-    "revision": 2
+    "revision": 10
   },
   "rust": {
     "comentario": "El Rust con el que Mozilla compila esta versión de Firefox (taskcluster/kinds/toolchain/rust.yml › linux64-rust-cross, --channel). Hace falta el mismo: con otro, su LLVM no casa con el de clang/lld (LTO cruzado) ni con el perfil PGO. rustup comprueba cada componente contra el manifiesto oficial (sha256 de referencia aquí; rustup guarda una copia reescrita) y aegis.py, que `rustc -vV` da el commit del manifiesto. Al cambiar de versión de Firefox: verificar.py avisa si Mozilla cambia de Rust.",
@@ -22,21 +22,21 @@
   },
   "pgo": {
     "comentario": "Perfil PGO (optimización guiada por perfil) que Mozilla usó para su Firefox de esta versión para win64 (tarea generate-profile-win64-shippable/opt). Sha256 de su chain-of-trust.json. Se descarga solo al construir; el navegador nunca. Se quitan del perfil las funciones de «quitar»: el entrenamiento de Mozilla no ejecuta el motor de Escudos (etp_engine: 439 funciones a cero) y, con ellas, el motor se optimizaría como código frío. El artefacto caduca: se guarda en cache/pgo. Al cambiar de versión: revision (sourcestamp.txt del tarball), tarea, url, sha256 y tamano nuevos, y fetch dice el sha256 del filtrado.",
-    "revision": "7a5e357cc05ed44e67d9b67ab2b68a53af1df835",
-    "tarea": "fO7le4tTQY-p0aAa4oTyqA",
-    "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/fO7le4tTQY-p0aAa4oTyqA/artifacts/public/build/profdata.tar.xz",
-    "sha256": "b7f96e92f88e81ed6381cb5f5ba1bcaf59c87def38307faf8806bfd2b7e0b8ee",
-    "tamano": 20030580,
-    "merged_sha256": "a883f9b04f4f5b3e13c695a32225c29f2ad0ec34e77bfdc9435f7812dd4f3eef",
+    "revision": "b9752a64d66f3a56ba7c6ae2811da23650f41a50",
+    "tarea": "O8WbwLb7R2Sbxu791ZZMtw",
+    "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/O8WbwLb7R2Sbxu791ZZMtw/artifacts/public/build/profdata.tar.xz",
+    "sha256": "4e5d165ea23196b48b1d4b0b12d6d159e20499dbf470066ed15bfdf00d0093a6",
+    "tamano": 20209100,
+    "merged_sha256": "19f9eb431c1016c8b258deab103fa9af56ded9e84c895bee95ec80e715dec6b8",
     "quitar": ["etp_engine"],
-    "filtrado_sha256": "e64603e83aeef1173697f710dcdb342299ef9401b7cd242dac3748456dc054fc",
-    "caduca": "2027-12-01"
+    "filtrado_sha256": "0516f19ef2667a07f056c3cb5cfc2fb56fd6e3e8805d26e03825d25dc7b04abe",
+    "caduca": "2027-12-18"
   },
   "l10n": {
     "comentario": "Traducciones de la interfaz de Firefox (build multi-idioma, docs/GUIA.md): el monorepo mozilla-l10n/firefox-l10n en el commit que fija browser/locales/l10n-changesets.json de esta versión de Firefox para estos idiomas (aegis.py fetch lo comprueba). Se descargan solo al construir y se comprueban con su sha256; el navegador nunca descarga idiomas. en-US es el de base y no va en la lista. Al cambiar de versión de Firefox: el commit nuevo, sha256 vacío y `fetch` lo calcula.",
-    "commit": "7098ff573b1c7bd1983e7fbb8ac33f18717a923f",
-    "url": "https://codeload.github.com/mozilla-l10n/firefox-l10n/tar.gz/7098ff573b1c7bd1983e7fbb8ac33f18717a923f",
-    "sha256": "e914da295c4c0609e3a13d62a0d87d80c75d1ef4e145184e937ffd4ec16a2d57",
+    "commit": "516c7d88b23603c627933ff817d02b716846ff0c",
+    "url": "https://codeload.github.com/mozilla-l10n/firefox-l10n/tar.gz/516c7d88b23603c627933ff817d02b716846ff0c",
+    "sha256": "29b2ac5ee1402c0786dd433c81f04cbafa97b22ff89bd83e3581e0850dbdac87",
     "idiomas": [
       "es-ES",
       "pt-BR",

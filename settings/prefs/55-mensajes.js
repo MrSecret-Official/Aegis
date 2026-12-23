@@ -19,8 +19,7 @@ pref("browser.shell.checkDefaultBrowser", false);
 // Promociones de la página de navegación privada: fijar a la barra de tareas y Firefox Relay.
 pref("browser.promo.pin.enabled", false);
 pref("browser.promo.relay.enabled", false);
-// La del bloqueo de avisos de cookies en la misma página (la VPN, browser.vpn_promo.enabled, está en 50-interfaz.js).
-pref("browser.promo.cookiebanners.enabled", false);
+// La VPN, browser.vpn_promo.enabled, está en 50-interfaz.js. (browser.promo.cookiebanners.enabled ya no existe desde 160.)
 
 // about:protections: sin la tarjeta de la app móvil de Firefox ni el anuncio de Mozilla VPN.
 pref("browser.contentblocking.report.show_mobile_app", false);

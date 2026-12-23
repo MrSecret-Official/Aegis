@@ -9,8 +9,10 @@ pref("browser.ml.enable", false);
 pref("browser.ml.chat.enabled", false);
 pref("browser.ml.linkPreview.enabled", false);
 pref("browser.tabs.groups.smart.enabled", false);
-// Extractor de páginas de la IA para YouTube (Firefox 158): sin IA no sirve de nada; apagado por higiene.
+// Extractor de páginas de la IA para YouTube (Firefox 158) y Google Docs (Firefox 162, que además pide al servidor la
+// versión HTML del documento): sin IA no sirve de nada; apagado por higiene.
 pref("browser.pageextractor.youtube.enabled", false);
+pref("browser.pageextractor.googledocs.enabled", false);
 
 // Cuenta de Mozilla y Sync: ocultos (Aegis sincroniza en la nube del usuario, más adelante).
 pref("identity.fxaccounts.enabled", false);
@@ -109,7 +111,13 @@ pref("browser.contentblocking.report.cryptominer.url", "https://mrsecret-officia
 pref("identity.sendtabpromo.url", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/send-tab");
 pref("identity.sendtab.deviceissues.url", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/send-tab#w_i-dont-see-my-device-listed");
 pref("signon.firefoxRelay.learn_more_url", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/firefox-relay-integration");
+pref("app.normandy.shieldLearnMoreUrl", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/shield");
 pref("browser.lna.warning.infoURL", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/kb/control-personal-device-local-network-permissions-firefox");
+// Las dos del visor de PDF (PdfJsDefaultPrefs.js, defaults/pref: se leen antes que estas y ganan las de Aegis). El
+// visor solo rellena los marcadores en las de support.mozilla.org (PdfStreamConverter.sys.mjs): aquí llegan tal cual
+// y los pone web/ayuda/ayuda.js con los del navegador.
+pref("pdfjs.altTextLearnMoreUrl", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/pdf-alt-text");
+pref("pdfjs.commentLearnMoreUrl", "https://mrsecret-official.github.io/Aegis/ayuda/#%VERSION%/%OS%/%LOCALE%/kb/view-pdf-files-firefox-or-choose-another-viewer#w_add-a-comment-to-a-pdf");
 
 // Idioma de la interfaz: vacío = el de Windows (LocaleService::GetRequestedLocales, «Case 3»), negociado con los seis
 // que trae la build (en-US, es-ES, pt-BR, fr, de, it; un Windows en es-MX usa es-ES). Sin esta pref, el zip y lo que

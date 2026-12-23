@@ -154,7 +154,7 @@ export class ControlTor {
   #pendiente = "";
   #lineas = [];
   #ordenes = [];
-  /** @type {{alArrancar?: (estado: object) => void, alCerrar?: () => void}} */
+  /** @type {{alArrancar?: (estado: object) => void, alReloj?: () => void, alCerrar?: () => void}} */
   oyente = {};
 
   constructor(host, puerto) {
@@ -230,6 +230,9 @@ export class ControlTor {
       if (estado) {
         this.oyente.alArrancar?.(estado);
       }
+    } else if (m?.[1] == "STATUS_GENERAL" && /^WARN CLOCK_SKEW\b/.test(m[2])) {
+      // El reloj del equipo va mal (Aegis anónimo lo dice en su página de inicio: tor/interfaz.sys.mjs).
+      this.oyente.alReloj?.();
     }
   }
 
@@ -264,7 +267,8 @@ export class ControlTor {
       respuesta.match(/^250-([^=]+)=(.*)$/m) ||
       respuesta.match(/^250\+([^=]+)=\r?\n(.*?)\r?\n^\.\r?\n^250 OK\s*$/ms);
     if (!m || m[1] !== clave) {
-      throw new ErrorDeTor(orden, respuesta);
+      // Solo el código: circuit-status lleva los sitios visitados, y el error acaba en la consola.
+      throw new ErrorDeTor(orden, /^\d{3}/.exec(respuesta)?.[0] ?? "respuesta rara");
     }
     return m[2];
   }
@@ -314,6 +318,23 @@ export class ControlTor {
     return this.#enviarSimple(`SETEVENTS ${tipos.join(" ")}`);
   }
 
+  /**
+   * GETINFO de solo lectura para el panel de Tor (tor/circuito.sys.mjs): circuit-status, ns/id/<huella> e
+   * ip-to-country/<IP>. Nada más: el puerto de control lo puede todo y esta es la única puerta que se abre.
+   *
+   * @param {string} clave
+   */
+  getInfo(clave) {
+    if (
+      clave != "circuit-status" &&
+      !/^ns\/id\/[0-9A-F]{40}$/.test(clave) &&
+      !/^ip-to-country\/(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{2,39})$/i.test(clave)
+    ) {
+      return Promise.reject(new Error(`GETINFO no permitido: ${clave}`));
+    }
+    return this.#getInfo(clave);
+  }
+
   async getBootstrapPhase() {
     return arranque(await this.#getInfo("status/bootstrap-phase"));
   }
@@ -351,11 +372,30 @@ export class ProcesoTor {
    * @param {string} opciones.raiz <perfil local>/aegis-tor (directorio de trabajo)
    * @param {string} opciones.version carpeta de la versión instalada, dentro de raiz
    * @param {string[]} [opciones.puentes] líneas extra del torrc para los puentes (ya comprobadas)
+   * @param {string} [opciones.datos] carpeta de datos, relativa a `raiz` (de serie «datos», la de Aegis anónimo). Otro
+   *   tor a la vez (el del proxy por espacio) necesita la suya: tor no comparte DataDirectory. Con otra carpeta, su
+   *   torrc, el puerto de control y la cookie van también dentro de ella.
+   * @param {boolean} [opciones.guardarSalida] guardar las últimas líneas de tor para el registro (de serie, sí). Con
+   *   puentes propios, no: tor nombra en ellas las direcciones de los puentes.
    */
-  constructor({ raiz, version, puentes = [] }) {
+  constructor({ raiz, version, puentes = [], datos = "datos", guardarSalida = true }) {
+    if (!/^[A-Za-z0-9_-]+$/.test(datos)) {
+      throw new Error(`carpeta de datos de tor no válida: ${datos}`);
+    }
     this.raiz = raiz;
     this.version = version;
     this.puentes = puentes;
+    this.datos = datos;
+    this.guardarSalida = guardarSalida;
+  }
+
+  /** El torrc y el torrc-defaults, relativos a `raiz` (los de «datos», en `raiz` como siempre). */
+  get #rutaTorrc() {
+    return this.datos == "datos" ? "torrc" : `${this.datos}/torrc`;
+  }
+
+  get #rutaTorrcDefaults() {
+    return this.datos == "datos" ? "torrc-defaults" : `${this.datos}/torrc-defaults`;
   }
 
   /** Últimas líneas de la salida de tor (para el registro si algo falla). */
@@ -368,14 +408,14 @@ export class ProcesoTor {
     const v = this.version;
     return [
       "# Generado por Aegis en cada arranque (overlay/browser/components/aegis/tor/proceso.sys.mjs): no editar.",
-      "DataDirectory datos",
+      `DataDirectory ${this.datos}`,
       // Puertos «auto» solo en 127.0.0.1. KeepAliveIsolateSOCKSAuth: el aislamiento por usuario y contraseña SOCKS
       // (IsolateSOCKSAuth va de serie) se mantiene también en conexiones largas, como en Tor Browser.
       "SocksPort 127.0.0.1:auto IPv6Traffic PreferIPv6 KeepAliveIsolateSOCKSAuth",
       "ControlPort 127.0.0.1:auto",
-      `ControlPortWriteToFile ${comillas("datos/puerto-control")}`,
+      `ControlPortWriteToFile ${comillas(`${this.datos}/puerto-control`)}`,
       "CookieAuthentication 1",
-      `CookieAuthFile ${comillas("datos/control_auth_cookie")}`,
+      `CookieAuthFile ${comillas(`${this.datos}/control_auth_cookie`)}`,
       "ClientOnly 1",
       "AvoidDiskWrites 1",
       "DormantCanceledByStartup 1",
@@ -394,17 +434,17 @@ export class ProcesoTor {
    * @returns {Promise<{control: ControlTor, socks: number, arranque: object}>}
    */
   async arrancar(alArrancar) {
-    const datos = PathUtils.join(this.raiz, "datos");
+    const datos = PathUtils.join(this.raiz, this.datos);
     await IOUtils.makeDirectory(datos, { createAncestors: true });
     const archivoPuerto = PathUtils.join(datos, "puerto-control");
     await IOUtils.remove(archivoPuerto, { ignoreAbsent: true });
     // La cookie de un arranque anterior no vale: tor escribe una nueva.
     await IOUtils.remove(PathUtils.join(datos, "control_auth_cookie"), { ignoreAbsent: true });
-    await IOUtils.writeUTF8(PathUtils.join(this.raiz, "torrc"), this.#torrc());
+    await IOUtils.writeUTF8(PathUtils.join(this.raiz, ...this.#rutaTorrc.split("/")), this.#torrc());
     // Un torrc-defaults vacío: si no, tor leería el de %APPDATA%\tor del usuario, si lo hubiera.
-    await IOUtils.writeUTF8(PathUtils.join(this.raiz, "torrc-defaults"), "");
+    await IOUtils.writeUTF8(PathUtils.join(this.raiz, ...this.#rutaTorrcDefaults.split("/")), "");
     const exe = PathUtils.join(this.raiz, this.version, "tor", "tor.exe");
-    const argumentos = ["-f", "torrc", "--defaults-torrc", "torrc-defaults"];
+    const argumentos = ["-f", this.#rutaTorrc, "--defaults-torrc", this.#rutaTorrcDefaults];
     const pid = Services.appinfo.processID;
     if (pid) {
       argumentos.push("__OwningControllerProcess", String(pid));
@@ -456,9 +496,11 @@ export class ProcesoTor {
           const lineas = pendiente.split(/\r?\n/);
           pendiente = lineas.pop();
           for (const linea of lineas) {
-            this.#salidaReciente.push(linea);
-            if (this.#salidaReciente.length > 30) {
-              this.#salidaReciente.shift();
+            if (this.guardarSalida) {
+              this.#salidaReciente.push(linea);
+              if (this.#salidaReciente.length > 30) {
+                this.#salidaReciente.shift();
+              }
             }
             const m = /Opened Control listener.* on 127\.0\.0\.1:(\d+)/.exec(linea);
             if (m) {
@@ -482,7 +524,7 @@ export class ProcesoTor {
     control.oyente.alArrancar = alArrancar;
     await control.authenticate(cookie);
     await control.takeOwnership();
-    await control.setEvents(["STATUS_CLIENT"]);
+    await control.setEvents(["STATUS_CLIENT", "STATUS_GENERAL"]);
     const socks = await control.getSocksPort();
     const fase = await control.getBootstrapPhase();
     return { control, socks, arranque: fase };
