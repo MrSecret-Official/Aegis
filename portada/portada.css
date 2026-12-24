@@ -1,5 +1,6 @@
 /* © 2026 Secret Studios. Todos los derechos reservados.
-   Aegis · portada. Parte de docs/DISENO.md; sus excepciones están en el apartado 9, «Portada de la web». */
+   Aegis · portada y base de toda la web (los documentos suman estilo.css). Parte de docs/DISENO.md; sus excepciones
+   están en el apartado 9, «Portada de la web». */
 @font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url("../fuentes/InterVariable.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("../fuentes/JetBrainsMono-Regular.woff2") format("woff2"); }
 
@@ -26,8 +27,8 @@
 :root[data-enfasis] { --accent: oklch(from var(--base) clamp(.72, l, .8) min(c, .11) h); }
 @media (prefers-color-scheme: light) { :root[data-enfasis] { --accent: oklch(from var(--base) clamp(.4, l, .48) min(c, .1) h); } }
 
-/* La franja de Conexiones va al revés que la página: es el punto de la portada. */
-.conexiones {
+/* La franja de Conexiones va al revés que la página: es el punto de la portada. «Lo esencial» de los documentos, igual. */
+.conexiones, .esencial {
   --bg: #f4f4f5; --text: #0a0a0b; --sub: #55555d; --line: rgb(0 0 0 / .12); --line-strong: rgb(0 0 0 / .25);
   --control: rgb(0 0 0 / .07); --control-hover: rgb(0 0 0 / .12); --track: rgb(0 0 0 / .47);
   --prim: #0a0a0b; --prim-hover: #2a2a2d; --on-prim: #fff; --on-accent: #fff; --accent: var(--prim);
@@ -35,7 +36,7 @@
 }
 :root[data-enfasis] .conexiones { --accent: oklch(from var(--base) clamp(.4, l, .48) min(c, .1) h); }
 @media (prefers-color-scheme: light) {
-  .conexiones {
+  .conexiones, .esencial {
     --bg: #0a0a0b; --text: #f4f4f5; --sub: #a1a1aa; --line: rgb(255 255 255 / .12); --line-strong: rgb(255 255 255 / .25);
     --control: rgb(255 255 255 / .1); --control-hover: rgb(255 255 255 / .16); --track: rgb(255 255 255 / .38);
     --prim: #f4f4f5; --prim-hover: #fff; --on-prim: #0b0b0c; --on-accent: #0b0b0c;
@@ -243,7 +244,7 @@ textarea { display: block; width: 100%; padding: 14px 16px; resize: vertical; bo
   .cabecera nav, .idioma { display: none; }
   .menu { display: block; }
   .marca { margin-right: auto; }
-  .escudos-cabeza, .dentro-cabeza, .conexiones-rejilla, .sincro-rejilla { grid-template-columns: 1fr; }
+  .escudos-cabeza, .dentro-cabeza, .conexiones-rejilla, .sincro-rejilla, .final { grid-template-columns: 1fr; }
   .cifra { font-size: clamp(11rem, 40vw, 20rem); }
   .contador p { min-height: 0; }
   .anonimo { grid-template-columns: 1fr; }
@@ -272,7 +273,6 @@ textarea { display: block; width: 100%; padding: 14px 16px; resize: vertical; bo
   .via { grid-column: 1 / -1; grid-row: 2; }
   .cifrado { padding: 20px; }
   .vias, .limites dl div { grid-template-columns: 1fr; }
-  .final { grid-template-columns: 1fr; }
   .lista label { gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

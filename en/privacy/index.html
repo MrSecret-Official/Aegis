@@ -1,833 +1,270 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="dark light">
-  <title>Privacy policy · Aegis</title>
-  <meta name="description" content="Aegis privacy policy: no data collection, no telemetry and no servers of its own, and every connection it makes on its own has its own switch.">
-  <link rel="canonical" href="https://mrsecret-official.github.io/Aegis/en/privacy/">
-  <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/privacidad/">
-  <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/privacy/">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../icono-256.png">
-  <link rel="stylesheet" href="../../estilo.css">
+<meta charset="utf-8">
+<!-- © 2026 Secret Studios. Todos los derechos reservados. -->
+<title>Privacy · Aegis</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="What data reaches Aegis, what stays on your device and who the browser connects to, with every connection and how to turn it off.">
+<link rel="canonical" href="https://mrsecret-official.github.io/Aegis/en/privacy/">
+<link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Aegis/privacidad/">
+<link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Aegis/en/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aegis">
+<meta property="og:title" content="Privacy · Aegis">
+<meta property="og:description" content="What data reaches Aegis, what stays on your device and who the browser connects to, with every connection and how to turn it off.">
+<meta property="og:url" content="https://mrsecret-official.github.io/Aegis/en/privacy/">
+<meta property="og:image" content="https://mrsecret-official.github.io/Aegis/portada/en/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Aegis helmet drawn with dots, next to the words “It connects to nothing until you decide”.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icono-256.png">
+<link rel="preload" href="../../fuentes/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../portada/portada.css">
+<link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
-  <a class="saltar" href="#content">Skip to content</a>
+<a class="saltar" href="#content">Skip to content</a>
 
-  <header class="cabecera">
-    <div class="contenedor">
-      <a class="marca" href="../"><img src="../../favicon.svg" alt="" width="28" height="28">Aegis</a>
-      <nav class="navegacion" aria-label="Main">
-        <ul>
-          <li><a href="../">Home</a></li>
-          <li><a href="./" aria-current="page">Privacy</a></li>
-          <li><a href="../legal/">Legal notice</a></li>
-          <li><a href="../../privacidad/" lang="es" hreflang="es">Español</a></li>
-        </ul>
-      </nav>
+<header class="cabecera ancho">
+  <a class="marca" href="../"><svg class="logo" viewBox="25 25 206 210" width="32" height="32" fill="currentColor" aria-hidden="true"><path transform="matrix(0.0163331 0 0 -0.0163331 25.8367 232.8583)" d="M6 12524 c-3 -8 -6 -341 -6 -738 0 -676 1 -724 18 -738 13 -12 54 -17 177 -22 179 -7 384 -22 520 -37 702 -76 1454 -255 2120 -503 1227 -459 2147 -1023 2849 -1747 108 -112 180 -179 186 -173 19 20 -27 436 -76 684 -287 1431 -1322 2496 -2924 3009 -278 89 -578 160 -890 210 -146 23 -201 30 -320 40 -69 6 -147 14 -175 17 -129 16 -1473 15 -1479 -2z M10504 11557 c-60 -56 -355 -334 -654 -617 -300 -283 -632 -598 -740 -699 -434 -411 -555 -526 -563 -538 -4 -6 -3 -128 3 -270 6 -142 17 -424 25 -628 8 -203 15 -401 15 -440 l0 -69 -87 -86 c-49 -47 -272 -260 -498 -474 -916 -869 -1395 -1332 -1395 -1348 0 -15 109 -104 477 -388 32 -25 218 -169 413 -320 195 -152 367 -284 381 -295 15 -11 145 -113 290 -226 344 -268 359 -279 376 -279 29 0 383 290 383 313 0 16 -48 65 -163 168 -674 607 -1037 947 -1037 974 0 15 53 81 162 201 194 214 467 515 793 874 461 509 593 648 628 658 17 6 73 19 122 30 123 28 372 85 563 128 154 34 195 44 435 99 l119 28 396 426 c218 234 486 523 596 641 110 118 232 249 270 290 39 41 150 161 246 265 96 105 230 247 298 318 68 70 122 133 119 140 -5 14 -96 13 -222 -3 -44 -5 -192 -23 -330 -40 -245 -29 -344 -42 -475 -60 -36 -5 -105 -14 -155 -20 -236 -28 -393 -49 -417 -56 -10 -3 -109 -105 -220 -228 -248 -272 -959 -1048 -1040 -1133 -32 -35 -66 -63 -75 -63 -28 0 -123 48 -129 65 -10 25 2 39 1166 1393 l65 75 6 621 c3 342 4 633 1 649 -8 45 -31 33 -148 -76z M17 10709 c-24 -14 -27 -7578 -3 -7599 24 -19 -34 -78 756 764 113 120 213 230 222 245 17 24 18 127 18 1752 0 1328 3 1728 12 1737 17 17 3779 17 3796 0 19 -19 17 -711 -2 -727 -8 -6 -69 -27 -137 -46 -186 -52 -157 -45 -454 -125 -66 -18 -165 -45 -220 -60 -55 -16 -185 -51 -290 -80 -104 -28 -219 -60 -255 -71 -84 -24 -244 -69 -395 -109 -66 -18 -131 -36 -145 -41 -14 -4 -95 -27 -180 -49 -85 -23 -184 -51 -220 -61 -36 -10 -132 -37 -215 -60 -82 -22 -156 -46 -163 -53 -10 -10 -16 -107 -23 -432 -5 -230 -13 -628 -19 -884 -5 -256 -14 -683 -20 -950 -6 -267 -14 -676 -20 -910 -5 -234 -17 -751 -25 -1150 -8 -399 -19 -891 -25 -1094 -9 -375 -9 -386 14 -386 31 0 3827 3827 3847 3878 5 14 9 764 9 1842 l0 1818 -26 32 c-14 17 -92 90 -173 163 -509 462 -847 722 -1486 1140 -533 349 -1389 770 -2040 1004 -222 79 -563 189 -729 234 -421 114 -813 201 -1171 260 -38 6 -92 15 -118 20 -62 12 -98 11 -120 -2z m3318 -5371 c3 -117 5 -817 3 -1555 l-3 -1343 -161 -161 c-116 -116 -167 -160 -178 -156 -15 6 -16 149 -14 1644 l3 1638 65 33 c77 39 250 111 266 112 8 0 14 -64 19 -212z M6780 5536 c0 -8 174 -277 387 -598 212 -321 558 -843 769 -1160 421 -635 406 -611 399 -630 -3 -8 -147 -146 -320 -306 -173 -161 -315 -299 -315 -307 0 -19 30 -38 120 -73 41 -17 138 -57 215 -90 77 -33 196 -83 265 -112 69 -29 154 -65 190 -80 36 -15 153 -65 260 -110 107 -45 256 -108 330 -140 74 -32 223 -95 330 -140 107 -45 319 -135 470 -200 489 -209 636 -271 1030 -435 274 -114 402 -165 417 -165 23 0 14 38 -38 174 -283 729 -1296 3265 -1311 3283 -18 23 -25 17 -240 -189 -376 -363 -467 -448 -480 -448 -13 0 -235 154 -483 336 -190 138 -579 417 -823 589 -94 67 -201 143 -374 265 -14 11 -172 121 -350 246 -178 124 -330 232 -338 239 -41 34 -110 67 -110 51z"/></svg>Aegis</a>
+  <nav aria-label="Documents">
+    <a href="../privacy/" aria-current="page">Privacy</a>
+    <a href="../legal/">Terms</a>
+    <a href="../licenses/">Licenses</a>
+  </nav>
+  <a class="idioma" href="../../privacidad/" hreflang="es" lang="es">Español</a>
+  <a class="boton menor" href="../#download">Download</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <div>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+      <a href="../legal/">Terms</a>
+      <a href="../licenses/">Licenses</a>
+      <a href="../../privacidad/" hreflang="es" lang="es">Español</a>
     </div>
-  </header>
+  </details>
+</header>
 
-  <main id="content" class="contenedor">
-    <h1>Privacy policy</h1>
-    <p class="entradilla">Aegis is a browser that doesn’t collect data from the people who use it. Here you’ll find,
-      first in thirty seconds and then in detail, what is stored on your device, who the browser may connect to, what
-      each of them sees and what you can decide.</p>
-    <dl class="meta">
-      <div><dt>Version</dt><dd>1.6</dd></div>
-      <div><dt>Effective from</dt><dd>December 23, 2026</dd></div>
-      <div><dt>Previous</dt><dd><a href="#history">version 1.5, of December 6, 2026</a></dd></div>
-    </dl>
+<main id="content" class="documento" tabindex="-1">
+<header class="ancho"><div>
+<h1>Privacy</h1>
+<p class="entradilla">Aegis sends us nothing about you. With your permission, it does connect to others to stay up to date. Here is every one of those connections: who receives it, what they see and how to turn it off.</p>
+</div><dl class="meta"><div><dt>Version</dt><dd>1.7</dd></div><div><dt>Effective from</dt><dd>December 24, 2026</dd></div><div><dt>Applies to</dt><dd>Aegis, from 162.0.2-10, and this website</dd></div></dl></header>
+<section class="esencial" aria-labelledby="essentials"><div class="ancho"><h2 id="essentials">The essentials</h2><ol>
+<li><strong>We collect no data from the browser</strong>There is no telemetry, no accounts and no ads. We have no servers that could receive anything, either.</li>
+<li><strong>You decide what connects</strong>With a new profile, Aegis doesn’t connect to anything on its own until you accept. Every connection has its own switch.</li>
+<li><strong>Your things stay on your device</strong>History, bookmarks and passwords are in your profile. If you turn on sync, what you choose is copied, encrypted, to a folder of yours.</li>
+<li><strong>The websites you visit do see you</strong>They receive your IP address, as with any browser. Aegis limits what they can learn about you, but it doesn’t make you anonymous.</li>
+</ol></div></section>
 
-    <section class="tarjeta" aria-labelledby="essentials">
-      <h2 class="etiqueta" id="essentials">The essentials in 30 seconds</h2>
-      <ul class="resumen">
-        <li><strong>Aegis doesn’t collect your data.</strong> There are no Aegis servers, accounts, telemetry or
-          analytics: the browser sends us nothing about you or how you use it. All we see are overall figures from
-          the Microsoft Store and GitHub, the crash reports Windows sends to Microsoft depending on your diagnostic
-          settings, and whatever you post there or write to us (<a href="#data">section 3</a>).</li>
-        <li><strong>Nothing goes out before you decide.</strong> With a new profile, Aegis doesn’t connect to anything on
-          its own until you choose what to allow on “You decide what connects” (<code>about:conexiones</code>).</li>
-        <li><strong>Every connection has its own switch.</strong> The few connections Aegis makes on its own (new version
-          notices, security and blocking lists, codecs, translation) go to whoever is listed in the
-          <a href="#connections">table in section 6</a>, without cookies, and can be turned off whenever you want.</li>
-        <li><strong>Your things stay on your device.</strong> History, bookmarks, passwords and verification codes are
-          stored in your profile and aren’t sent anywhere, except what you choose to sync, encrypted, in a folder of
-          yours (<a href="#sync">section 4</a>). With a strong primary password, not even someone who
-          copies your profile can read your passwords.</li>
-        <li><strong>The websites you visit do see you.</strong> They receive your IP address, as with any browser. Aegis
-          reduces what they can learn about you, but it doesn’t make you anonymous: not even with Tor is it Tor Browser
-          (<a href="#tor">section 10</a>).</li>
-        <li><strong>You exercise your rights where the data is.</strong> Since we hold no data about you, whatever data
-          exists is on your device or with the third parties you choose to use; if you write to us, we do have your
-          email, and you can ask us to see or delete it (<a href="#rights">section 13</a>).</li>
-      </ul>
-    </section>
-
-    <nav class="tarjeta indice" aria-labelledby="contents">
-      <h2 class="etiqueta" id="contents">Contents</h2>
+  <div class="ancho cuerpo">
+    <nav class="indice" id="contents" aria-labelledby="t-indice">
+      <h2 id="t-indice">On this page</h2>
       <ol>
         <li><a href="#controller">Who is responsible</a></li>
-        <li><a href="#not-collected">What Aegis doesn’t collect</a></li>
-        <li><a href="#data">The only data that reaches us</a></li>
-        <li><a href="#device">What stays on your device</a></li>
-        <li><a href="#first-time">The first time: you decide</a></li>
-        <li><a href="#connections">Connections Aegis may make</a></li>
-        <li><a href="#on-request">What only happens if you ask for it</a></li>
-        <li><a href="#third-parties">Third parties involved</a></li>
+        <li><a href="#not-collected">What we don’t collect</a></li>
+        <li><a href="#data">What data reaches us</a></li>
+        <li><a href="#device">What is stored on your device</a></li>
+        <li><a href="#connections">Connections Aegis makes</a></li>
+        <li><a href="#on-request">Connections you ask for</a></li>
         <li><a href="#websites">What the websites you visit see</a></li>
-        <li><a href="#tor">Aegis Anonymous (Tor), frankly</a></li>
-        <li><a href="#security">Security</a></li>
-        <li><a href="#children">Children</a></li>
-        <li><a href="#rights">Your rights</a></li>
+        <li><a href="#tor">Aegis Anonymous</a></li>
+        <li><a href="#third-parties">Other people’s services</a></li>
+        <li><a href="#security">How it’s protected</a></li>
         <li><a href="#this-website">This website</a></li>
+        <li><a href="#rights">Your rights</a></li>
         <li><a href="#changes">Changes to this policy</a></li>
-        <li><a href="#history">Version history</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ol>
     </nav>
-
-    <section aria-labelledby="controller">
-      <h2 id="controller"><span class="num">1.</span> Who is responsible</h2>
-      <p>Aegis is developed and published by <strong>Secret Studios</strong>, an independent privacy-focused software
-        studio founded in 2026 by <strong>MrSecret</strong>, its public face. Secret Studios is a trade name, not a
-        registered company: the controller of the data in this policy is its founder, who works under that name. On the
-        Microsoft Store it appears as “Aegis Browser”, published by Secret Studios.</p>
-      <p>Secret Studios is responsible only for the little data that reaches it (<a href="#data">section 3</a>). What
-        the services Aegis connects to, or the websites you visit, do with your data is the responsibility of each of
-        them (<a href="#third-parties">section 8</a>).</p>
-      <p>For any question about this policy:
-        <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>.</p>
-    </section>
-
-    <section aria-labelledby="not-collected">
-      <h2 id="not-collected"><span class="num">2.</span> What Aegis doesn’t collect</h2>
-      <p>Aegis is made to know nothing about you. Specifically:</p>
-      <ul>
-        <li><strong>No telemetry.</strong> It sends no usage statistics, no technical data, no crash reports of its own,
-          and takes part in no studies or experiments.</li>
-        <li><strong>No accounts.</strong> There’s no Aegis account, sign-up or sign-in.</li>
-        <li><strong>No servers of its own.</strong> Secret Studios has no servers that receive anything from the
-          browser. What Aegis needs (the latest version number, the filter lists) are static files requested directly
-          from whoever publishes them.</li>
-        <li><strong>No identifiers.</strong> Aegis creates no identifier to recognize you. If you turn on sync, each
-          device gets a random one, which is only used for your files and is encrypted. Its User-Agent is
-          the generic one, the same one millions of people use: it never says “Aegis”.</li>
-        <li><strong>No advertising and no sale of data.</strong> There are no ads or sponsored content, and we don’t sell,
-          rent or share data with anyone: we don’t have it.</li>
-      </ul>
-      <p>From the code Aegis is built from, the following are also removed or turned off: telemetry and crash reports,
-        studies and experiments, promotional messages, New Tab content and ads, add-on recommendations, Mozilla accounts
-        and sync and their breach alerts, captive portal checks, man-in-the-middle checks on certificate error pages,
-        country detection by IP, the attribution check with the Microsoft Store and link prefetching.</p>
-      <h3 id="no-connection">What works without connecting</h3>
-      <ul>
-        <li><strong>Passwords, verification codes and passkeys.</strong> The password manager, code generation and QR
-          code reading happen on your device. Passkeys are kept by Windows Hello; Aegis doesn’t sync them.</li>
-        <li><strong>Importing data from other browsers.</strong> It reads the other browser’s files on your device.</li>
-        <li><strong>Translating a page.</strong> Translation happens on your device: the text never leaves it (language
-          models are downloaded once, <a href="#connections">section 6</a>).</li>
-        <li><strong>Dark websites, Shields and fingerprinting protection.</strong> They work inside the browser, with what
-          the page has already loaded.</li>
-        <li><strong>Folder sync.</strong> Aegis only reads and writes encrypted files in a folder of yours
-          (<a href="#sync">section 4</a>).</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="data">
-      <h2 id="data"><span class="num">3.</span> The only data that reaches us</h2>
-      <p><strong>From the browser, none.</strong> What reaches us comes from the channels through which Aegis is
-        distributed or from what you decide to send us. The statistics and crash reports don’t include your name or
-        account, although a memory dump may contain fragments of what Aegis had open at the time. What you post (a
-        review, an issue) or write to us, we do see.</p>
-      <div class="tabla">
-        <table>
-          <thead>
-            <tr><th scope="col">Source</th><th scope="col">What we see</th><th scope="col">How long</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Microsoft Store <span class="sub">Partner Center, Microsoft’s dashboard for Store
-                publishers</span></th>
-              <td data-etiqueta="What we see">Aggregated acquisition and usage statistics. The ratings and reviews
-                you post, with your public name, your country, the device model and technical details (Windows version,
-                memory, storage, screen, whether it’s touch) and the Aegis version. The text and the name are public. We
-                can reply publicly, on the Store, or privately, through an email Microsoft sends you unless you’ve
-                turned that off there; we don’t see your address unless you reply. Crash reports that Windows sends to
-                Microsoft (Windows Error Reporting) depending on your diagnostic data level, which may include stack traces and, on
-                Windows Insider devices, memory dumps. The basis is our legitimate interest in knowing how Aegis is
-                used and fixing its bugs; we don’t try to identify anyone.</td>
-              <td data-etiqueta="How long">As long as Microsoft decides; we don’t copy them outside Partner Center.</td>
-            </tr>
-            <tr>
-              <th scope="row">GitHub</th>
-              <td data-etiqueta="What we see">How many times each file of the releases published on GitHub has been
-                downloaded, and the aggregate visits and clones of the public repository (views, unique visitors and
-                referring sites), without knowing who or from which location. If you open an issue, star the repository or fork
-                it, your GitHub username is visible, as in any repository. GitHub Pages, which hosts this website and the
-                latest version file, gives us no visit statistics. The basis is the same: our legitimate interest in
-                knowing how Aegis is used.</td>
-              <td data-etiqueta="How long">As long as GitHub decides (repository visits, about 14 days).</td>
-            </tr>
-            <tr>
-              <th scope="row">Your email, if you write to us</th>
-              <td data-etiqueta="What we see">Your address, your name if you include it and whatever you tell us. We use
-                it only to reply to you and don’t share it with anyone. The basis is your own request and our legitimate
-                interest in answering you.</td>
-              <td data-etiqueta="How long">As long as needed to handle your request and, at most, twelve months from the
-                last message, unless you ask us to delete it sooner.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>The diagnostic level is set in Windows Settings › Privacy &amp; security › Diagnostics &amp; feedback. Our email
-        is provided by Proton AG (Switzerland), which stores the messages on our behalf.</p>
-      <p>When Aegis connects to a third-party service, the connection goes straight from your device to that third
-        party: we aren’t involved and don’t see its contents.</p>
-    </section>
-
-    <section aria-labelledby="device">
-      <h2 id="device"><span class="num">4.</span> What stays on your device</h2>
-      <p>Like any browser, Aegis stores on your device, in your profile, what it needs to work: your history, bookmarks,
-        cookies and website data, the cache, the permissions you give each site and your settings. None of it is sent to
-        Secret Studios or anyone else, except what you choose to sync, encrypted, in a folder of yours. You can delete it
-        whenever you want from the browser’s privacy settings or by deleting the profile.</p>
-      <ul>
-        <li><strong>Passwords.</strong> They’re stored encrypted in your profile. A primary password is optional for
-          saving them, and Aegis recommends creating one:
-          <ul>
-            <li><strong>Without a primary password,</strong> the key that decrypts them is in the same profile,
-              unprotected: anyone who copies your profile (a malicious program, someone with access to your disk) can
-              read them, and anyone using your Windows session can sign in to websites with them. To view or copy them,
-              Aegis asks for your Windows credentials.</li>
-            <li><strong>With a primary password,</strong> the key is encrypted with it and they can’t be decrypted
-              without it; it protects a copy of your profile only if it’s strong (long and hard to guess). Nobody else
-              has it: if you forget it, it can’t be recovered.</li>
-            <li>Moving your passwords to another Aegis, receiving them from another Aegis and adding a two-step
-              verification code require one: if you haven’t created it, Aegis asks you to create it before going
-              on.</li>
-            <li>A password you copy from your saved passwords is cleared from the clipboard after 45 seconds if it’s
-              still there, and when you quit Aegis. Aegis Anonymous doesn’t offer to save passwords.</li>
-          </ul></li>
-        <li><strong>Two-step verification codes</strong> you add: encrypted with the same key as your passwords.</li>
-        <li><strong>Moving your passwords to another Aegis</strong> creates an encrypted file, wherever you choose, that
-          only opens with a six-word code. Unless you untick the box, it also carries your verification codes. It doesn’t
-          go through any server: you carry the file yourself.</li>
-        <li><strong>Sessions.</strong> By default, Aegis keeps your sessions like any browser. If you turn on “Sign out
-          of all sites when you quit Aegis” (Settings › Privacy › Sessions), on closing it deletes websites’ cookies and data,
-          except for those you choose to keep.</li>
-        <li id="sync"><strong>Sync</strong> (optional, off by default). If you turn it on, Aegis keeps your data in the
-          folder you choose and reads it from there on your other devices. Aegis doesn’t connect to any cloud: if the
-          folder belongs to OneDrive, Google Drive or another service, that service’s program carries it.
-          <ul>
-            <li><strong>What it carries:</strong> bookmarks, settings and appearance, spaces, and the sites where you’ve
-              lowered Shields, each with its own switch. Passwords only if you turn them on separately, and they require a
-              primary password. History, cookies and tabs aren’t synced.</li>
-            <li><strong>Encryption:</strong> everything is encrypted on your device with a 24-word code that we never
-              send or know. <strong>Anyone with that code and the folder can read and change all of it.</strong> If you lose it,
-              we can’t recover it.</li>
-            <li><strong>The keys</strong> are stored in your profile, encrypted like your passwords. Without a primary
-              password, anyone who copies your profile and the folder can read what’s synced (not the passwords, because
-              they require one). With it, Aegis also stores the code, encrypted, so it can show it to you again.</li>
-            <li><strong>What whoever carries the folder sees:</strong> how many devices there are, the approximate size of
-              the files and when they change. They may keep previous versions and a recycle bin, even if you delete things
-              here.</li>
-            <li><strong>If you change the code,</strong> the new one protects what’s written from then on, not earlier
-              copies.</li>
-          </ul></li>
-        <li><strong>A space’s proxy</strong> (optional). The server and the username are stored unencrypted in your
-          profile; the proxy password, encrypted like the others.</li>
-        <li><strong>Desktop shortcut.</strong> Only if you ask for it in the first-run guide, in Settings or in the
-          installer. It carries the name and icon of Aegis, nothing about you.</li>
-        <li><strong>Tor</strong> (optional). If you download it, the program and its state stay in your profile’s local
-          folder until you press “Delete”.</li>
-        <li><strong>Where your profile is.</strong> In the Microsoft Store version, Windows keeps the profile data in a
-          folder of the app’s own and <strong>deletes it when you uninstall the app</strong>: make a copy first if you
-          want to keep it. In a version downloaded from GitHub, in <code>%APPDATA%\Aegis</code> and
-          <code>%LOCALAPPDATA%\Aegis</code>; when you uninstall it, that profile stays until you delete those folders,
-          and uninstalling the Store version doesn’t delete it either.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="first-time">
-      <h2 id="first-time"><span class="num">5.</span> The first time: you decide</h2>
-      <p>With a new profile, Aegis doesn’t connect to anything on its own. After the welcome, the first window shows the
-        page “You decide what connects” (<code>about:conexiones</code>), with a switch for each group of connections.
-        Until you press “Accept”, nothing goes out; if you press “Not now”, everything stays closed. You can come back to
-        that page whenever you like from Settings › Privacy › Connections, and changes apply right away, without
-        restarting.</p>
-      <p>What you do yourself doesn’t depend on that page: opening a website you type or click
-        (<a href="#websites">section 9</a>) and what’s in <a href="#on-request">section 7</a>, such as installing an
-        add-on or letting a website know your location.</p>
-      <p>We check this by measuring Aegis’s traffic with a new profile: in ten minutes without touching anything, it makes
-        no connection attempts. If we find a connection that doesn’t follow this rule, we treat it as a bug and fix
-        it.</p>
-      <p class="nota">We recommend leaving at least “Aegis updates” and “Security lists” on: without them, Aegis falls
-        behind on security.</p>
-    </section>
-
-    <section aria-labelledby="connections">
-      <h2 id="connections"><span class="num">6.</span> Connections Aegis may make</h2>
-      <p>This is the complete list of connections Aegis makes without you browsing, each with its own switch in
-        <code>about:conexiones</code>. All of them receive, at a minimum, your IP address and the generic User-Agent (the
-        system and version, never “Aegis”), and none of them carries cookies. Also, if you install add-ons, Aegis checks
-        once a day for new versions of them (<a href="#on-request">section 7</a>).</p>
-      <div class="tabla">
-        <table>
-          <thead>
-            <tr><th scope="col">Switch</th><th scope="col">Who receives it</th><th scope="col">What it sees besides your
-              IP</th><th scope="col">At the start</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="#c-updates">Aegis updates</a></th>
-              <td data-etiqueta="Who receives it">GitHub (GitHub Pages; and <code>github.com</code> if you update a GitHub
-                version)</td>
-              <td data-etiqueta="What it sees">That this browser requests the latest version number, at most once a day or
-                when you press “Check now”. The address is the same for everyone.</td>
-              <td data-etiqueta="At the start">Ticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-security">Security lists</a></th>
-              <td data-etiqueta="Who receives it">Mozilla (Remote Settings)</td>
-              <td data-etiqueta="What it sees">That lists which are the same for everyone are requested.</td>
-              <td data-etiqueta="At the start">Ticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-protection">Protection lists</a></th>
-              <td data-etiqueta="Who receives it">Mozilla (Remote Settings) and the authors of the filter lists: uBlock
-                Origin (GitHub and Cloudflare), EasyList (<code>easylist.to</code> and, for some lists, eyeo’s servers), AdGuard
-                (<code>filters.adtidy.org</code>) and Brave (GitHub)</td>
-              <td data-etiqueta="What it sees">Which lists are requested and each one’s version tag.</td>
-              <td data-etiqueta="At the start">Ticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-codecs">Video codecs</a></th>
-              <td data-etiqueta="Who receives it">Mozilla and Cisco (OpenH264); Google (Widevine), only if you turn on
-                protected video</td>
-              <td data-etiqueta="What it sees">The Aegis version, its language, the channel and the Windows version.</td>
-              <td data-etiqueta="At the start">Ticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-translation">Page translation</a></th>
-              <td data-etiqueta="Who receives it">Mozilla (Remote Settings)</td>
-              <td data-etiqueta="What it sees">Which languages you translate between. Never the text of the pages.</td>
-              <td data-etiqueta="At the start">Ticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-push">Website notifications</a></th>
-              <td data-etiqueta="Who receives it">Mozilla (push service)</td>
-              <td data-etiqueta="What it sees">A browser identifier assigned by the server, your language and the
-                subscriptions of the websites you give permission to.</td>
-              <td data-etiqueta="At the start">Unticked</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#c-safebrowsing">Google Safe Browsing</a></th>
-              <td data-etiqueta="Who receives it">Nobody: it isn’t available</td>
-              <td data-etiqueta="What it sees">—</td>
-              <td data-etiqueta="At the start">Not available</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="nota">“Ticked” means the switch starts on in the page, but nothing connects until you press “Accept”. Each
-        switch can be changed later in Settings › Privacy › Connections.</p>
-
-      <h3>Each connection in detail</h3>
-      <div class="tarjeta">
-        <h4 id="c-updates">Aegis updates</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>GitHub: the project website on GitHub Pages (<code>mrsecret-official.github.io</code>) and, if you update a
-            version downloaded from GitHub, <code>github.com</code> and its file download servers.</dd>
-          <dt>When</dt>
-          <dd>When you accept, Aegis reads a small file with the latest version number; after that, on its own, at most once a day
-            while the browser is open, or when you press “Check now” in Settings › About › “New versions” (at most once
-            a minute). If there’s a new version, it tells you with an “Update” button and you decide: in
-            the Microsoft Store version it opens the Store; in a GitHub version, it checks for the update on GitHub and
-            downloads it from there. In a GitHub version, “Check for updates” in “About Aegis” always checks, because you
-            ask for it; in the Store version, Aegis’s updater is off.</dd>
-          <dt>What it receives</dt>
-          <dd>When the version number is read, your IP and the User-Agent, without cookies and with a fixed language, the
-            same in every copy of Aegis; the address is the same for everyone. When an update is checked and downloaded
-            from GitHub, also the type of system (64-bit Windows, x64 or ARM64) and, for the download, your browser’s
-            language.</dd>
-          <dt>What for</dt>
-          <dd>To tell you there’s a new version, which usually brings security fixes.</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch (also in Settings › About Aegis › “New versions”). Without it, Aegis doesn’t tell you: in
-            the Store version, the Store installs them anyway.</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-security">Security lists</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>Mozilla, through its Remote Settings service (<code>services.mozilla.com</code> and its file
-            servers).</dd>
-          <dt>When</dt>
-          <dd>When you accept and then once a day. With “Website notifications” on, also at startup and when the server
-            announces a change.</dd>
-          <dt>What it receives</dt>
-          <dd>Your IP and the User-Agent, without cookies and with a fixed language. Only lists that are the same for
-            everyone are requested.</dd>
-          <dt>What for</dt>
-          <dd>To know which website certificates have been revoked and which add-ons or graphics drivers are
-            dangerous.</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch. Without these lists, Aegis can’t warn you that a website’s certificate has been revoked
-            (<a href="#websites">section 9</a>).</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-protection">Protection lists</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>Mozilla (Remote Settings), for the tracking protection lists, based on Disconnect’s. And the authors of the
-            filter lists used by Shields, Aegis’s blocker: uBlock Origin (GitHub servers and, if they fail, Cloudflare’s),
-            EasyList (<code>easylist.to</code> and, for some lists such as the regional ones,
-            <code>easylist-downloads.adblockplus.org</code>, run by eyeo), AdGuard
-            (<code>filters.adtidy.org</code>) and Brave (GitHub servers).</dd>
-          <dt>When</dt>
-          <dd>Mozilla’s, once a day. The filter lists: the browser looks once a day and requests only the ones that have
-            expired (some daily and, by default, the rest every four days); and all of them when you press “Update now”
-            in Settings › Shields.</dd>
-          <dt>What it receives</dt>
-          <dd>Your IP and the User-Agent, without cookies, without saying which website it comes from and with a fixed
-            language. To avoid downloading what hasn’t changed, the browser sends each list’s server back the version
-            tag that server gave it; in theory, that server could use it to recognize the same browser even if its IP
-            changes.</dd>
-          <dt>What for</dt>
-          <dd>So that Shields recognize new ads and trackers.</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch. Without it, Shields block using the copy of the lists that comes with Aegis, which gets
-            out of date, and tracking protection doesn’t recognize trackers by name.</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-codecs">Video codecs</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>Mozilla (<code>aus5.mozilla.org</code>, which says which version to use), Cisco (OpenH264 download) and,
-            only if you turn on protected video, Google (Widevine).</dd>
-          <dt>When</dt>
-          <dd>When you accept and then at most once a day, at startup. Widevine, only if a website asks for protected
-            video (DRM) and you turn it on in its prompt.</dd>
-          <dt>What it receives</dt>
-          <dd>Your IP, the User-Agent and, in the request address, the Aegis version, its language, the channel and the
-            Windows version; in the Microsoft Store version, also that it’s the Store’s Aegis. No cookies and no
-            identifier for you or your device.</dd>
-          <dt>What for</dt>
-          <dd>Video calls with H.264 (OpenH264) and protected video, such as that of paid streaming services
-            (Widevine).</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch; protected video, also in Settings › General.</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-translation">Page translation</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>Mozilla (Remote Settings).</dd>
-          <dt>When</dt>
-          <dd>The list of languages, once a day and the first time Aegis offers to translate a page or you allow it when
-            asking for a translation; a language’s model, only when you ask to translate a page or download that language.</dd>
-          <dt>What it receives</dt>
-          <dd>Your IP and the User-Agent, without cookies and with a fixed language. From the models requested, the
-            server knows which languages you translate between. <strong>The text of the pages never leaves your
-            device.</strong></dd>
-          <dt>What for</dt>
-          <dd>Translating websites without sending them to anyone.</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch. Without it, nothing is downloaded; if you ask to translate a page, Aegis asks you first.</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-push">Website notifications (off by default)</h4>
-        <dl class="ficha">
-          <dt>With whom</dt>
-          <dd>Mozilla (<code>push.services.mozilla.com</code>).</dd>
-          <dt>When</dt>
-          <dd>Only if you turn it on: a connection kept open while the browser is open.</dd>
-          <dt>What it receives</dt>
-          <dd>Your IP, the User-Agent, your browser’s language, an identifier for this browser assigned by the server,
-            and the subscriptions of the websites you allow to send you notifications.</dd>
-          <dt>What for</dt>
-          <dd>So those websites can notify you even when they aren’t open.</dd>
-          <dt>How to turn it off</dt>
-          <dd>With its switch.</dd>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <h4 id="c-safebrowsing">Google Safe Browsing: not available</h4>
-        <p>Aegis doesn’t use Google’s service that warns about scam websites and dangerous downloads: this version has no
-          key for it, so there’s no connection at all. It also means Aegis won’t warn you about those websites using
-          Google’s lists.</p>
-      </div>
-    </section>
-
-    <section aria-labelledby="on-request">
-      <h2 id="on-request"><span class="num">7.</span> What only happens if you ask for it</h2>
-      <p>These connections have no switch in <code>about:conexiones</code> because they only happen when you do
-        something. Each one says how to avoid it.</p>
-      <div class="tabla">
-        <table>
-          <thead>
-            <tr><th scope="col">When you…</th><th scope="col">Who receives it and what they see</th><th scope="col">How
-              to avoid it</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Search</th>
-              <td data-etiqueta="Who receives it">The search engine you choose (DuckDuckGo by default): your search and
-                your IP, as in any browser. Aegis adds no partner codes and removes tracking parameters. Suggestions as
-                you type are off by default; if you turn them on, what you type in the address bar goes to the search
-                engine as you type it.</td>
-              <td data-etiqueta="How to avoid it">Choose the search engine in Settings › Search; leave suggestions
-                off.</td>
-            </tr>
-            <tr>
-              <th scope="row">Install an add-on</th>
-              <td data-etiqueta="Who receives it">Mozilla (<code>versioncheck-bg.addons.mozilla.org</code>) or the
-                add-on author’s server, once a day: your IP, the User-Agent and, in the address, the identifier and
-                version of each add-on, the browser version, the system and the language. Your list of add-ons can make
-                your request stand out from others.</td>
-              <td data-etiqueta="How to avoid it"><code>extensions.update.enabled</code> set to <code>false</code>
-                (<code>about:config</code>); your add-ons will stop being updated.</td>
-            </tr>
-            <tr>
-              <th scope="row">Download Tor and open Aegis Anonymous</th>
-              <td data-etiqueta="Who receives it">The Tor Project, when you download it: it sees that your IP downloads
-                Tor. After that, the Tor network, only while the window is open. With bridges, their operators (obfs4)
-                or, with Snowflake, a content delivery network, public STUN servers and the volunteers who act as
-                proxies, and your DNS server sees the names of those servers (not the websites you visit). If that network
-                is missing a certificate, Windows may also download it from the authority that issued it. With bridges you
-                paste yourself, whoever runs them and, if their lines contain server names, your DNS server too.</td>
-              <td data-etiqueta="How to avoid it">Don’t download it; “Delete” in Settings › Privacy › Tor removes what
-                was downloaded.</td>
-            </tr>
-            <tr>
-              <th scope="row">Set a proxy for a space</th>
-              <td data-etiqueta="Who receives it">The proxy you type in (Aegis doesn’t offer any): your IP, the name of
-                every website you open in that space, anything that isn’t encrypted and, if it asks for them, your username
-                and password. With SOCKS5 and HTTP, the username and password reach it unencrypted. If a website in that
-                space doesn’t load, Aegis checks whether the proxy responds, without sending it your password. If you
-                choose Tor, the Tor network: it hides your IP from websites, but the space isn’t Aegis Anonymous, it keeps
-                history and doesn’t have its other protections. If the proxy fails, the space has no network: it doesn’t
-                use your normal connection. Two things don’t go through it: the name of the proxy itself, which is looked
-                up in your connection’s DNS (to avoid it, enter its IP), and what Aegis requests on its own, such as
-                lists, new version notices or translation models.</td>
-              <td data-etiqueta="How to avoid it">Don’t set one, or go back to “Normal” in the space’s connection.</td>
-            </tr>
-            <tr>
-              <th scope="row">Let a website know your location</th>
-              <td data-etiqueta="Who receives it">The Windows location service (Microsoft’s), according to your Windows
-                location settings. Aegis uses no network location service.</td>
-              <td data-etiqueta="How to avoid it">Don’t allow it, or Windows Settings › Privacy › Location.</td>
-            </tr>
-            <tr>
-              <th scope="row">Click a help link</th>
-              <td data-etiqueta="Who receives it">GitHub Pages: it opens a page on this website explaining that this
-                help is Firefox’s. It receives your IP, the User-Agent and your language, without cookies; the version,
-                the system and the topic go after “#” and never leave your device. Only if you click “Open Firefox help”
-                does <code>support.mozilla.org</code> (Mozilla’s) open, like any website.</td>
-              <td data-etiqueta="How to avoid it">Don’t click them.</td>
-            </tr>
-            <tr>
-              <th scope="row">Click “Use the site’s logo” on a shortcut</th>
-              <td data-etiqueta="Who receives it">That website (and, if its page declares it, the other domain where it
-                keeps its icons): the page and its icons are requested, without cookies and without saying where the
-                request comes from.</td>
-              <td data-etiqueta="How to avoid it">Don’t click the button.</td>
-            </tr>
-            <tr>
-              <th scope="row">Search for an image with Google Lens</th>
-              <td data-etiqueta="Who receives it">Google, only if it’s your default search engine: the image’s address,
-                your IP and your Google cookies (if you’re signed in, it’s linked to your account).</td>
-              <td data-etiqueta="How to avoid it">Don’t use that menu option.</td>
-            </tr>
-            <tr>
-              <th scope="row">Click the New Tab email button, a link on the What’s new or Secret Studios pages, or
-                the link to get more dictionaries</th>
-              <td data-etiqueta="Who receives it">The website that opens (your email, GitHub or addons.mozilla.org), like
-                any visit. Email links are opened by your email program.</td>
-              <td data-etiqueta="How to avoid it">Don’t click them. Viewing those pages doesn’t connect.</td>
-            </tr>
-            <tr>
-              <th scope="row">Click “Terms” or “Privacy” in “About Aegis”, or the link to download Aegis manually</th>
-              <td data-etiqueta="Who receives it">GitHub Pages: this website opens in a tab, like any visit (your IP, the
-                User-Agent and your language, without cookies). The address is the same for everyone.</td>
-              <td data-etiqueta="How to avoid it">Don’t click them.</td>
-            </tr>
-            <tr>
-              <th scope="row">Turn on “Allow VPNs and proxies from extensions”</th>
-              <td data-etiqueta="Who receives it">The extension and its server, which can carry all of the browser’s
-                traffic and see the address of every request. Off by default.</td>
-              <td data-etiqueta="How to avoid it">Leave it off (Settings › Privacy).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="third-parties">
-      <h2 id="third-parties"><span class="num">8.</span> Third parties involved</h2>
-      <p>These are the third parties that may receive something from you because you use Aegis. Except for Proton (below),
-        each of them processes that data as an independent controller, under its own privacy policy, and that’s where you exercise your rights
-        over it. We don’t pass them any data about you: connections go straight from your device to them.</p>
-
-      <h3 id="store">Microsoft: the Microsoft Store and Windows</h3>
-      <ul>
-        <li><strong>Installation, updates and acquisition.</strong> If you install Aegis from the Microsoft Store,
-          Microsoft knows which account installed it and handles the download, the updates and the acquisition data
-          (Aegis is free and has no in-app purchases), under the
-          <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft privacy statement</a> and your Windows
-          privacy settings. Updates are downloaded by the Store, not by Aegis: its own updater doesn’t connect.</li>
-        <li><strong>What Windows does on its own.</strong> When you open a downloaded file, SmartScreen and Windows Smart
-          App Control ask Microsoft whether it can be trusted; if Aegis crashes, Windows may send a crash report depending
-          on your diagnostic settings. That’s done by Windows, not by Aegis.</li>
-        <li><strong>What Aegis avoids.</strong> It doesn’t make the attribution check that the code it’s built from made
-          with the Store at every startup, and it doesn’t load the Windows App SDK components, which include Microsoft
-          telemetry.</li>
-      </ul>
-
-      <h3 id="github">GitHub</h3>
-      <p>It hosts this website and the latest version file (GitHub Pages), Aegis’s open source code and, if there are
-        any, the downloadable releases. It receives your IP and the User-Agent when Aegis reads that file, when you
-        visit this website or when you download the installer, which carries the browser inside and doesn’t connect to
-        anything; as GitHub explains, it logs the IP of GitHub Pages visitors for security purposes. Its
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy
-        statement</a> explains this.</p>
-
-      <h3 id="mozilla">Mozilla</h3>
-      <p>Aegis uses some Mozilla services: Remote Settings (security, protection and translation lists),
-        <code>aus5.mozilla.org</code> (codecs) and the push service (notifications), only if you allow them in
-        <code>about:conexiones</code>; and add-on update checks, if you install any. Mozilla receives what sections
-        <a href="#connections">6</a> and <a href="#on-request">7</a> say, under its
-        <a href="https://www.mozilla.org/privacy/">privacy notice</a>. Aegis has no relationship with Mozilla beyond using
-        its code and those public services.</p>
-
-      <h3 id="search-engines">Search engines</h3>
-      <p>The search engine you choose receives your searches and your IP, as in any browser. DuckDuckGo is the default
-        (<a href="https://duckduckgo.com/privacy">its policy</a>); if you choose Google,
-        <a href="https://policies.google.com/privacy">Google’s policy</a> applies. Aegis cuts their telemetry and removes
-        tracking parameters, but it can’t hide what you search for from them.</p>
-
-      <h3 id="extensions">Extensions</h3>
-      <p>The extensions you install are third-party programs, with their own terms. Depending on the permissions you give
-        them, they can read and change the websites you visit. Only install the ones you know. Add-on updates are
-        explained in <a href="#on-request">section 7</a>.</p>
-
-      <h3 id="other-third-parties">Others</h3>
-      <ul>
-        <li><strong>The authors of the filter lists</strong> (uBlock Origin, EasyList and eyeo, AdGuard, Brave) and the
-          services where they publish them (GitHub, Cloudflare): they receive your IP when the lists are renewed.</li>
-        <li><strong>Cisco and Google</strong>, for the video codecs (<a href="#c-codecs">section 6</a>).</li>
-        <li><strong>Certificate authorities that don’t come with Aegis</strong> (those of a company or a program), for
-          checks on their certificates (<a href="#websites">section 9</a>).</li>
-        <li><strong>Whoever runs the proxy</strong> you set for a space and <strong>the cloud service</strong> of the
-          folder you choose for syncing (sections <a href="#on-request">7</a> and <a href="#sync">4</a>).</li>
-        <li><strong>The Tor Project</strong>, if you download Tor.</li>
-        <li><strong>Proton AG</strong>, which holds our email on our behalf (a processor;
-          <a href="https://proton.me/legal/privacy">its policy</a>): only if you write to us.</li>
-      </ul>
-      <p class="nota">Several of these third parties are outside the European Economic Area (mostly in the United States).
-        Since your device connects to them directly, each of them is responsible for its own safeguards for those
-        transfers. Proton is in Switzerland, which the European Union recognizes as providing an adequate level of
-        protection.</p>
-    </section>
-
-    <section aria-labelledby="websites">
-      <h2 id="websites"><span class="num">9.</span> What the websites you visit see</h2>
-      <p>When you browse, Aegis connects directly to each website you open. As with any browser, that website
-        receives:</p>
-      <ul>
-        <li><strong>Your IP address</strong> and, with it, your approximate country and city.</li>
-        <li><strong>The User-Agent</strong>, the same one millions of people use; it never says “Aegis”.</li>
-        <li>Your language and time zone (except at the highest level of fingerprinting protection), your screen
-          resolution, your window size and whether you use the light or dark theme.</li>
-        <li>Whatever you send it: forms, sign-ins, searches. If you sign in to a service, that service knows who you are,
-          as in any browser.</li>
-      </ul>
-      <p>Aegis reduces the rest: it keeps each website’s cookies separate, blocks ads and trackers, limits fingerprinting
-        and removes tracking parameters from links. It also sends every website the Global Privacy Control signal, which
-        asks them not to sell or share your data and has legal weight in some countries.</p>
-      <p><strong>Certificate checks.</strong> When you open a secure website (https), Aegis doesn’t ask the authority that
-        issued its certificate whether it’s still valid, so that authority doesn’t learn from Aegis which website you’re
-        opening. Aegis recognizes revoked certificates on your computer, with the “Security lists”. If you haven’t accepted
-        them or you turn them off, a revoked one can go through without a warning, unless the website itself sends the
-        authority’s answer.</p>
-      <p>There’s one exception: certificates from an authority that doesn’t come with Aegis, such as those added by a
-        company, an antivirus or you. The lists don’t cover them and, if the certificate says where to ask, Aegis asks
-        that authority, often unencrypted and also before you press “Accept” in <code>about:conexiones</code>: it receives
-        your IP and which certificate is being checked. You can turn it off in <code>about:config</code>
-        (<code>security.OCSP.enabled</code> set to <code>0</code>).</p>
-      <p><strong>What Aegis can’t prevent.</strong> Your internet provider, or whoever runs your network, can see which
-        websites you connect to. Hiding some data is also a signal: very few people browse with this much protection, and
-        a determined website can tell you apart. No blocker is completely undetectable. What each website does with what
-        it receives depends on that website and its own privacy policy.</p>
-    </section>
-
-    <section aria-labelledby="tor">
-      <h2 id="tor"><span class="num">10.</span> Aegis Anonymous (Tor), frankly</h2>
-      <p>“Aegis Anonymous” opens a separate Aegis, with a throwaway profile, where all traffic goes through the Tor
-        network: websites see a Tor IP, not yours; each site goes through its own circuit; nothing goes out directly;
-        and when you close it the profile is deleted (if another program has one of its files open, Aegis tells you and
-        tries again later). But:</p>
-      <ul>
-        <li><strong>Aegis Anonymous isn’t Tor Browser.</strong> Tor Browser makes all its users look like the same browser;
-          Aegis is easier to tell apart. Websites can tell that you’re “someone using Aegis over Tor”, which is far fewer
-          people. <strong>If your safety depends on anonymity, use Tor Browser.</strong></li>
-        <li><strong>Your internet provider sees that you use Tor</strong> (not what you do). Bridges make it harder to
-          see. Downloading Tor can be seen too.</li>
-        <li><strong>What you open outside the browser doesn’t go through Tor:</strong> a downloaded file you open with
-          another program.</li>
-        <li><strong>It doesn’t know whether a website’s certificate has been revoked:</strong> it doesn’t download the
-          “Security lists” or ask the authority that issued it. It does take into account the answer the website itself sends along
-          with its certificate.</li>
-        <li><strong>Your disk keeps a trace that you use Tor</strong> (the program and its state) until you press
-          “Delete”.</li>
-        <li><strong>Some websites block Tor or ask for captchas.</strong></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="security">
-      <h2 id="security"><span class="num">11.</span> Security</h2>
-      <ul>
-        <li><strong>What we don’t have can’t leak.</strong> Since we keep no browser data, a security problem on our side
-          can’t expose your browsing, your passwords or your history.</li>
-        <li><strong>What’s stored is encrypted.</strong> Passwords and verification codes are encrypted in your profile;
-          the file for moving them to another Aegis uses strong encryption and a six-word code; and what you sync is encrypted with a 24-word code.</li>
-        <li><strong>Downloads are checked.</strong> The Microsoft Store package is signed by Microsoft; the GitHub
-          installer isn’t signed, and Windows may warn you when you open it. What Aegis
-          downloads is checked before it’s used: Tor, against a fingerprint fixed in Aegis; codecs, against the one
-          given by Mozilla’s server; filter lists, that they arrive complete and work (if not, the previous one
-          stays).</li>
-        <li><strong>Up to date with its base.</strong> Aegis closely follows every version and every security fix of the
-          code it’s built from.</li>
-        <li><strong>Your part.</strong> No browser protects you from a malicious program that already controls your
-          device. Keep Windows up to date, create a primary password and, if you can, encrypt your disk
-          (BitLocker).</li>
-      </ul>
-      <p>If you find a security flaw, write to us at
-        <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a> before making it public,
-        so we can fix it. If an incident affected the data we hold (your email), we would tell you and report it to the
-        authority where the law requires it.</p>
-    </section>
-
-    <section aria-labelledby="children">
-      <h2 id="children"><span class="num">12.</span> Children</h2>
-      <p>Aegis doesn’t collect data from anyone, including children. It’s a general-purpose browser that gives
-        unrestricted access to the internet and includes no content filters or parental controls, so we recommend that
-        children use it under adult supervision.</p>
-      <p>There’s no minimum age to use Aegis. To write to us, if you’re under the age the law sets for giving consent
-        online (14 in Spain), ask your parent or guardian to write
-        to us for you. If we learn that a child has written to us without that permission, we’ll delete their
-        message.</p>
-    </section>
-
-    <section aria-labelledby="rights">
-      <h2 id="rights"><span class="num">13.</span> Your rights</h2>
-      <p>Data protection law (in the European Union, the General Data Protection Regulation) gives you the right to
-        <strong>access</strong> your data, <strong>rectify</strong> it, <strong>erase</strong> it,
-        <strong>object</strong> to its processing, <strong>restrict</strong> it, take it with you
-        (<strong>portability</strong>) and not be subject to automated decisions (Aegis makes none). This is how they
-        apply to Aegis:</p>
-      <dl class="definiciones">
-        <dt>With us</dt>
-        <dd>The browser sends us nothing, and the statistics and crash reports in <a href="#data">section 3</a> don’t let
-          us know whose they are or identify you. If a crash report contained something of yours, we don’t look for it or
-          take it out of Partner Center. You manage your Store ratings and reviews in the Store itself. If you’ve written to us, you can ask us for a copy of your correspondence, or ask us to correct or delete
-          it, by writing to the same address. It’s free and we reply within one month at most. To know it’s you, we’ll
-          reply to the address you wrote from.</dd>
-        <dt>On your device</dt>
-        <dd>What Aegis stores is yours: you can view it, export it (bookmarks, passwords in an encrypted file) and delete
-          it from the browser’s settings, or by deleting your profile.</dd>
-        <dt>With third parties</dt>
-        <dd>What the services in <a href="#third-parties">section 8</a> receive is processed by them, each under its own
-          policy: that’s where you exercise your rights over that data. The simplest way to make sure they receive
-          nothing is to turn off the corresponding connection.</dd>
-        <dt>Complaints</dt>
-        <dd>If you believe your rights haven’t been respected, you can complain to the data protection authority in your
-          country. We’d appreciate it if you wrote to us first, in case we can sort it out.</dd>
-      </dl>
-    </section>
-
-    <section aria-labelledby="this-website">
-      <h2 id="this-website"><span class="num">14.</span> This website</h2>
-      <p>This website uses no cookies, no analytics and no third-party resources: even the typeface is served from it. The
-        scripts on the home page and the help page are our own, run in your browser, and don’t store or send anything.
-        It’s hosted on GitHub Pages, a GitHub service that, as GitHub explains, logs the IP address of visitors
-        for security purposes. That log belongs to GitHub; we have no access to it. Links to other websites lead to sites
-        with their own policies.</p>
-    </section>
-
-    <section aria-labelledby="changes">
-      <h2 id="changes"><span class="num">15.</span> Changes to this policy</h2>
-      <p>If Aegis changes what it connects to or adds features that process data, we’ll update this policy <strong>before</strong> releasing that version, change the date
-        and version number here, and explain what changes in the <a href="#history">history</a>.</p>
-      <p>If the change affects what Aegis does with your data, we’ll also say so in the What’s new page of that Aegis
-        version. We’ll never use data we already hold in a different way without your permission. If you need the full
-        text of a previous version, ask us.</p>
-    </section>
-
-    <section aria-labelledby="history">
-      <h2 id="history"><span class="num">16.</span> Version history</h2>
-      <ul class="historial">
-        <li><strong>Version 1.6 (December 23, 2026)</strong> Since Aegis 162.0.2-10: encrypted sync through a folder of
-          yours, a separate proxy for each space, a desktop shortcut and an installer on GitHub. The first three, only if
-          you turn them on. The Tor window is now called Aegis Anonymous, and accepts your own bridges, and the policy now explains
-          that Aegis Anonymous doesn’t check whether certificates have been revoked. The connections Aegis makes on its own don’t
-          change. We fixed a mistake in section 9: it said that Aegis
-          asks certificate authorities when you open a website, and it only does so with those that don’t come with
-          Aegis. We also clarified section 14: the home page and the help page of this website use scripts of our own.</li>
-        <li><strong>Version 1.5 (December 6, 2026)</strong> Since Aegis 161.0.1-3, Settings › About › “New versions”
-          has a “Check now” button that reads the latest version number when you press it (at most once a minute), and the
-          new-version notice opens on its own once per version. What is sent doesn’t change.</li>
-        <li><strong>Version 1.4 (December 6, 2026)</strong> Rewritten to read better: summary, contents and
-          connection tables; third parties, the Tor window, security and rights explained one by one; and the Spanish
-          version now addresses the reader informally, like the browser. Adds what was missing: VPNs and proxies from
-          extensions, Google Lens, the links on the New Tab, What’s new, Secret Studios and About pages, clipboard
-          clearing, who the controller is, what we see in Partner Center (reviews included) and GitHub (with its legal basis) and the email
-          retention period. What Aegis connects to doesn’t change.</li>
-        <li><strong>Version 1.3 (December 1, 2026)</strong> Since Aegis 161.0, help links first open a page on this
-          website explaining that this help is Firefox’s. The What’s new page links to Aegis’s code and the contact email,
-          only when you click them.</li>
-        <li><strong>Version 1.2 (October 22, 2026)</strong> Since Aegis 158.0-4, “Aegis updates” no longer checks for or
-          downloads updates on its own: once a day it reads the latest version number and tells you; checking and
-          downloading only happen when you press “Update”. On the Microsoft Store, that notice offers to open the
-          Store.</li>
-        <li><strong>Version 1.1 (October 21, 2026)</strong> Saving passwords no longer requires a primary password:
-          without one, they’re still stored and anyone who copies your profile can read them. Moving and receiving
-          passwords between copies of Aegis and adding verification codes still require it.</li>
-        <li><strong>Version 1.0 (October 17, 2026)</strong> First version.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="contact">
-      <h2 id="contact"><span class="num">17.</span> Contact</h2>
-      <p>For questions about this policy, to exercise your rights or to report a security flaw:</p>
-      <p>Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
-      <p class="nota">The terms of use, the license and the legal notices are in the <a href="../legal/">legal
-        notice</a>. This English version is a translation; if in doubt, the Spanish version prevails.</p>
-    </section>
-  </main>
-
-  <footer class="pie">
-    <div class="contenedor">
-      <p>Aegis · Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
-      <p>This website uses no cookies, no analytics and no third-party resources.</p>
+    <div class="texto">
+      <section id="controller" aria-labelledby="t-controller">
+<h2 id="t-controller">Who is responsible</h2>
+<p>Aegis and this website are made by Secret Studios, the trade name used by MrSecret, its founder, who is the controller of the data in this policy. It isn’t a registered company. On the Microsoft Store, the browser is called “Aegis Browser”.</p>
+<p id="contact">For anything about privacy, write to <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>.</p>
+      </section>
+      <section id="not-collected" aria-labelledby="t-not-collected">
+<h2 id="t-not-collected">What we don’t collect</h2>
+<p>Nothing reaches us from the browser. It doesn’t tell us you’ve installed it, doesn’t count how much you use it and doesn’t send us reports when it crashes. It creates no identifier to recognize you, and we don’t sell or share data about you.</p>
+<p>From the code Aegis is built on, we have removed or turned off:</p>
+<ul>
+<li>telemetry, crash reports, studies and experiments;</li>
+<li>promotional messages, New Tab ads and content, and add-on recommendations;</li>
+<li>Mozilla accounts and sync, and their breach alerts;</li>
+<li>captive portal and interception checks, country detection by IP, the attribution check with the Microsoft Store and link prefetching.</li>
+</ul>
+<h3 id="no-connection">What happens on your device</h3>
+<p>Passwords, verification codes, QR code reading, importing from another browser, “Dark websites” and Shields work without sending anything. So does translation: it downloads each language model once, and the text of the page never leaves your device. Passkeys are kept by Windows Hello.</p>
+      </section>
+      <section id="data" aria-labelledby="t-data">
+<h2 id="t-data">What data reaches us</h2>
+<p>What we get from the places where Aegis is published, and whatever you write to us.</p>
+<div class="tabla"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Where from</th><th scope="col" role="columnheader">What we see</th><th scope="col" role="columnheader">For how long</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Microsoft Store</th><td role="cell" data-t="What we see">Overall acquisition and usage statistics. Your ratings and reviews, with your public name, your country, the Aegis version and the model and technical details of the device. The crash reports Windows sends to Microsoft depending on your diagnostic settings.</td><td role="cell" data-t="For how long">As long as Microsoft decides. We don’t copy them outside its dashboard.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">GitHub</th><td role="cell" data-t="What we see">How many times each file is downloaded, and overall visits to and clones of the repository, with the referring sites. If you open an issue, star the repository or fork it, your username.</td><td role="cell" data-t="For how long">As long as GitHub decides. Visits, about 14 days.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Your email, if you write to us</th><td role="cell" data-t="What we see">Your address and whatever you tell us. We don’t share it or use it for anything other than answering you.</td><td role="cell" data-t="For how long">At most, 12 months from the last message. Less if you ask us to delete it.</td></tr>
+</tbody></table></div>
+<p>A crash report doesn’t carry your name or account, and we don’t look for or extract anything of yours from it. It may include technical details of the crash and, on devices in the Windows Insider program, a copy of memory with fragments of what Aegis had open. You set this in Windows Settings › Privacy & security › Diagnostics & feedback.</p>
+<p>We use the statistics and reports to know how Aegis is doing and to fix its bugs, which is our legitimate interest (Article 6.1.f of the GDPR), without trying to identify anyone. We use your email because you’ve asked us for something (Article 6.1.b) or because we have a legitimate interest in dealing with what you tell us (Article 6.1.f).</p>
+<p>We can answer a review on the Store or through an email Microsoft sends you. We don’t see your address unless you reply.</p>
+      </section>
+      <section id="device" aria-labelledby="t-device">
+<h2 id="t-device">What is stored on your device</h2>
+<p>Your history, bookmarks, cookies, cache, website permissions and settings are in your profile. Nobody receives them, but anyone with access to your device can read them. Delete them in the privacy settings or by deleting the profile. With “Sign out of all sites when you quit Aegis”, cookies and website data are deleted every time you close it, except the ones you choose to keep.</p>
+<h3 id="passwords">Passwords</h3>
+<ul>
+<li>They are stored encrypted. <strong>Without a primary password, the key is in the same profile</strong>: anyone who copies it can read them, and anyone using your Windows session can sign in to websites with them. To view or copy them, Aegis asks for your Windows credentials.</li>
+<li>With a primary password that is long and hard to guess, copying the profile isn’t enough. If you forget it, nobody can recover it.</li>
+<li>Verification codes are encrypted the same way and require a primary password.</li>
+<li>Moving your passwords to another Aegis requires a primary password on both and creates an encrypted file that opens with a six-word code. It also carries your verification codes, unless you untick the box, and doesn’t go through any server.</li>
+<li>A password you copy from your saved passwords is cleared from the clipboard after 45 seconds and when you close Aegis, if it’s still there. Aegis Anonymous doesn’t offer to save passwords.</li>
+</ul>
+<h3 id="sync">Sync</h3>
+<p>It’s off until you turn it on. Aegis then keeps your data in the folder you choose and reads it from there on your other devices. It doesn’t connect to any cloud: if the folder belongs to OneDrive, Google Drive or another service, that service’s program moves it.</p>
+<ul>
+<li><strong>What is copied.</strong> Bookmarks, settings and appearance, spaces and the websites where you’ve lowered Shields, each with its own switch. Passwords are separate and require a primary password. History, cookies and tabs are never copied.</li>
+<li><strong>Who can read it.</strong> Anyone with the folder and your 24-word code, which we don’t know. With both, everything can be read and changed. If you lose the code, we can’t recover it.</li>
+<li><strong>Where the keys are.</strong> In your profile. Without a primary password, anyone who copies your profile and the folder can read what’s synced. With one, Aegis also stores the code, encrypted, so it can show it to you again.</li>
+<li><strong>What the folder’s host sees.</strong> How many devices there are, the approximate size of the files and when they change. It may keep old copies even if you delete them. Each device has a random identifier, encrypted, used only for those files.</li>
+<li><strong>If you change the code.</strong> The new one protects what’s written from then on, not earlier copies.</li>
+</ul>
+<h3 id="profile">Everything else</h3>
+<ul>
+<li>If you set a proxy for a space, the server and the username are stored unencrypted. The password is encrypted like the others.</li>
+<li>If you download Tor, the program and its state stay in your profile until you press “Delete”.</li>
+<li>With the Microsoft Store version, <strong>Windows deletes your profile when you uninstall Aegis</strong>. Make a copy first if you want to keep it.</li>
+<li>With the GitHub version, the profile is in <code>%APPDATA%\Aegis</code> and <code>%LOCALAPPDATA%\Aegis</code>, and stays there until you delete those folders.</li>
+</ul>
+      </section>
+      <section id="connections" aria-labelledby="t-connections">
+<h2 id="t-connections">Connections Aegis makes</h2>
+<p id="first-time">The first time, the getting started guide shows you “You decide what connects” and waits. “Allow and finish” turns on the ones you leave on. “Allow none” turns on none. If you close the guide without deciding, everything stays off. Change them whenever you want in Settings › Privacy › Connections (<code>about:conexiones</code>), without restarting.</p>
+<p>We measure this with a new profile: in ten minutes without touching anything, Aegis attempts no connections. If one turns up that breaks this rule, it’s a bug and we fix it.</p>
+<p>Whoever receives a connection sees your IP address and how the browser introduces itself (its User-Agent): the system and version, the same as millions of people and without the word “Aegis”. None of these carry cookies.</p>
+<div class="tabla"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What for</th><th scope="col" role="columnheader">Who with and when</th><th scope="col" role="columnheader">What else they see</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" id="c-updates"><th scope="row" role="rowheader">Aegis updates<small>They tell you about a new version</small></th><td role="cell" data-t="Who with and when">GitHub, at most once a day while Aegis is open, or when you press “Check now”. If your Aegis is from GitHub, also when you decide to check for or download the update.</td><td role="cell" data-t="What else they see">That someone with your IP uses Aegis. The request is the same for everyone. When checking for the update on GitHub, also the type of Windows (x64 or ARM64) and, when downloading it, your language.</td></tr>
+<tr role="row" id="c-security"><th scope="row" role="rowheader">Security lists<small>Revoked certificates, and dangerous add-ons and drivers</small></th><td role="cell" data-t="Who with and when">Mozilla, when you accept them and once a day. With website notifications on, also at startup and when the server announces a change.</td><td role="cell" data-t="What else they see">Nothing: the lists are the same for everyone.</td></tr>
+<tr role="row" id="c-protection"><th scope="row" role="rowheader">Protection lists<small>What Shields block</small></th><td role="cell" data-t="Who with and when">Mozilla, once a day. And the people who write them, daily or every four days depending on the list, or when you press “Update now”: uBlock Origin (from GitHub or Cloudflare), EasyList (and eyeo), AdGuard and Brave (from GitHub).</td><td role="cell" data-t="What else they see">Which lists you request and the version tag they gave you last time. In theory, they could use it to recognize the same browser even if its IP changes.</td></tr>
+<tr role="row" id="c-codecs"><th scope="row" role="rowheader">Video codecs<small>Video calls and protected video</small></th><td role="cell" data-t="Who with and when">Mozilla and Cisco, when you accept them and then at startup, at most once a day. Google (Widevine), only if a website asks for protected video and you turn it on (Settings › General).</td><td role="cell" data-t="What else they see">The Aegis version, its language, the channel, the Windows version and whether it came from the Store. No identifier.</td></tr>
+<tr role="row" id="c-translation"><th scope="row" role="rowheader">Page translation</th><td role="cell" data-t="Who with and when">Mozilla. The list of languages, once a day and the first time a translation is offered. A language’s model, when you ask for a translation or download it.</td><td role="cell" data-t="What else they see">Which languages you translate between. Never the text.</td></tr>
+<tr role="row" id="c-push"><th scope="row" role="rowheader">Website notifications<small>Off at the start</small></th><td role="cell" data-t="Who with and when">Mozilla, with a connection that stays open while Aegis is.</td><td role="cell" data-t="What else they see">Your language, an identifier assigned by its server and the websites you allow to notify you.</td></tr>
+</tbody></table></div>
+<p>We recommend leaving the first two on. Without them, Aegis doesn’t tell you about new versions or recognize revoked certificates. Without the protection lists, Shields carry on with the copy that comes with Aegis, which gets out of date, and tracking protection doesn’t recognize trackers by name.</p>
+<ul>
+<li>In a GitHub version, “Check for updates” in “About Aegis” works even if you turn off the notice, because you ask for it. The Microsoft Store updates on its own.</li>
+<li id="c-safebrowsing">Aegis doesn’t use Google Safe Browsing, so <strong>it doesn’t warn you about scam websites or dangerous downloads</strong> using its lists.</li>
+<li>The servers are <code>mrsecret-official.github.io</code>, <code>github.com</code>, <code>services.mozilla.com</code>, <code>aus5.mozilla.org</code>, <code>push.services.mozilla.com</code>, <code>easylist.to</code>, <code>easylist-downloads.adblockplus.org</code>, <code>filters.adtidy.org</code> and the ones GitHub, Mozilla, Cisco, Cloudflare and Google use to deliver files.</li>
+</ul>
+      </section>
+      <section id="on-request" aria-labelledby="t-on-request">
+<h2 id="t-on-request">Connections you ask for</h2>
+<p>These aren’t in <code>about:conexiones</code> because they only happen when you do something.</p>
+<ul>
+<li><strong>Searching.</strong> The search engine you choose receives your search and your IP. The default is DuckDuckGo. Suggestions as you type are off; if you turn them on in Settings › Search, it also receives what you’re typing.</li>
+<li><strong>Installing an add-on.</strong> Once a day, Mozilla (<code>versioncheck-bg.addons.mozilla.org</code>) or its author’s server receives the internal name and version of each add-on, the browser version, your system and your language. That list can make your request stand out from others. To turn it off, set <code>extensions.update.enabled</code> to <code>false</code> in <code>about:config</code>; your add-ons will then stop updating.</li>
+<li><strong>Using Aegis Anonymous.</strong> The Tor Project sees that you download Tor. After that, the Tor network, only while the window is open. With obfs4 bridges or ones you paste, whoever runs them. With Snowflake, a content delivery network, public STUN servers and the volunteers who act as bridges. Your DNS sees the names of those servers, not the websites you visit, and Windows may download a missing certificate from the authority that issued it.</li>
+<li><strong>Setting a proxy for a space.</strong> The proxy you type in sees your IP, the name of every website you open there, anything that isn’t encrypted and your proxy username and password, which reach it unencrypted with SOCKS5 and HTTP. If a website doesn’t load, Aegis checks whether the proxy responds, without sending it your password. If it fails, the space has no network. Two things use your normal connection: the DNS lookup of the proxy’s own name, which you avoid by entering its IP, and whatever Aegis requests on its own, such as the lists or a translation model.</li>
+<li><strong>Using Tor in a space.</strong> It hides your IP from websites, but it isn’t Aegis Anonymous: it keeps history and doesn’t have its other protections.</li>
+<li><strong>Giving a website your location.</strong> The Windows location service works it out, according to your Windows settings.</li>
+<li><strong>Using a website’s logo on a shortcut.</strong> Aegis asks that website, and the domain where it keeps its icons, for the page and the icon, without cookies.</li>
+<li><strong>Searching for an image with Google Lens.</strong> Only if Google is your search engine. It receives the image’s address, your IP and your Google cookies.</li>
+<li><strong>Opening a link in Aegis.</strong> The terms, this page, What’s new, the New Tab email button or the dictionaries open like any website. Help links open a page of ours first, and Firefox help (<code>support.mozilla.org</code>) only opens if you click through. The topic, version and system go after “#” and don’t reach GitHub.</li>
+<li><strong>Clicking an email link.</strong> By default, your Windows app opens it. With “Direct” or “Full” (Settings › Downloads), Aegis opens the email website you’ve set up, which receives the recipients and text in the link.</li>
+<li><strong>Allowing VPNs and proxies from extensions.</strong> It’s off, in Settings › Privacy. If you turn it on, the extension can carry all your traffic and see the address of every request.</li>
+</ul>
+      </section>
+      <section id="websites" aria-labelledby="t-websites">
+<h2 id="t-websites">What the websites you visit see</h2>
+<p>Each website receives your IP address, and with it your approximate country and city, your language, your time zone, your screen resolution, the window size, whether you use the light or dark theme and whatever you send it. At the highest level of fingerprinting protection, the language and time zone aren’t yours. If you sign in, it knows who you are.</p>
+<p>Aegis keeps each website’s cookies separate, blocks ads and trackers, limits fingerprinting and removes tracking parameters from links. It also sends the Global Privacy Control signal, which asks websites not to sell or share your data and has legal weight in some countries.</p>
+<p>Some things it can’t prevent. Your internet provider, or whoever runs your network, sees which websites you connect to. Very few people browse with this much protection, and that alone sets you apart. Some websites detect the blocker.</p>
+<h3 id="certificates">Certificates</h3>
+<p>When you open a secure website, Aegis checks on your device whether its certificate has been revoked, using the security lists, and doesn’t ask whoever issued it. Without those lists, a revoked one can go through without a warning, unless the website itself sends the authority’s answer.</p>
+<p>The exception is certificates from an authority that doesn’t come with Aegis, such as a company’s or an antivirus’s. There, Aegis does ask that authority, if the certificate says where. It does so even before you accept the connections and often unencrypted, and the authority receives your IP and which certificate is being checked. To turn it off, set <code>security.OCSP.enabled</code> to <code>0</code> in <code>about:config</code>.</p>
+      </section>
+      <section id="tor" aria-labelledby="t-tor">
+<h2 id="t-tor">Aegis Anonymous</h2>
+<p>It opens a separate Aegis with a throwaway profile, and all its traffic goes through the Tor network. Websites see a Tor IP, each through a different circuit. When you close it, the profile is deleted. If another program has one of its files open, Aegis tells you and tries again later.</p>
+<ul>
+<li><strong>It isn’t Tor Browser.</strong> With Tor Browser, everyone looks like the same browser. Aegis is easier to tell apart. If your safety depends on anonymity, use Tor Browser.</li>
+<li>Your internet provider sees that you use Tor, though not what you do. Bridges make it harder to see.</li>
+<li>A downloaded file you open with another program doesn’t go through Tor.</li>
+<li>It doesn’t download the security lists or ask about revoked certificates. It only takes into account the answer the website itself sends.</li>
+<li>Your disk keeps a trace that you use Tor until you press “Delete”.</li>
+<li>Some websites block it or ask for captchas.</li>
+</ul>
+      </section>
+      <section id="third-parties" aria-labelledby="t-third-parties">
+<h2 id="t-third-parties">Other people’s services</h2>
+<p>Whoever receives a connection from you handles that data on their own account, under their own policy, and that’s where you exercise your rights. We pass them nothing: the connection goes straight from your device to them. Many are outside the European Economic Area, mostly in the United States, and each one is responsible for its own safeguards.</p>
+<ul>
+<li id="store"><strong>Microsoft.</strong> If you install Aegis from the Store, it knows which account you used and handles the download and updates. Windows, for its part, may ask it whether a downloaded file can be trusted and send it crash reports. <a href="https://www.microsoft.com/privacy/privacystatement">Its privacy statement</a>.</li>
+<li id="github"><strong>GitHub.</strong> It hosts this website, the latest version file, the open source code and the downloads. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Its privacy statement</a>.</li>
+<li id="mozilla"><strong>Mozilla.</strong> It delivers the lists, codecs, translation models and notifications, and checks add-ons. We have no relationship with Mozilla beyond using its code and those services. <a href="https://www.mozilla.org/privacy/">Its privacy notice</a>.</li>
+<li id="search-engines"><strong>Search engines.</strong> Aegis cuts their telemetry and tracking parameters, and adds no partner codes. It can’t hide what you search for from them. Policies of <a href="https://duckduckgo.com/privacy">DuckDuckGo</a> and <a href="https://policies.google.com/privacy">Google</a>.</li>
+<li id="extensions"><strong>Extensions.</strong> Depending on the permissions you give them, they can read and change the websites you visit. Only install the ones you know.</li>
+<li id="other-third-parties"><strong>Proton AG.</strong> It keeps our email on our behalf, in Switzerland, a country the European Commission considers adequate. <a href="https://proton.me/legal/privacy">Its policy</a>.</li>
+</ul>
+      </section>
+      <section id="security" aria-labelledby="t-security">
+<h2 id="t-security">How it’s protected</h2>
+<ul>
+<li>The Microsoft Store package is signed by Microsoft. The GitHub installer isn’t signed, and Windows may warn you when you open it. It doesn’t connect to anything.</li>
+<li>Aegis checks what it downloads before using it: Tor, against a fingerprint fixed in the browser itself; codecs, against the one Mozilla gives; lists, that they arrive complete and work.</li>
+<li>Every version carries the security fixes of the code it’s built on.</li>
+<li>No browser protects you from a malicious program that already controls your device. Keep Windows up to date, create a primary password and, if you can, encrypt your disk.</li>
+</ul>
+<p>If you find a security flaw, write to us at <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a> before making it public. If an incident affected the emails we keep, we would tell you, and the authority too where the law requires it.</p>
+      </section>
+      <section id="this-website" aria-labelledby="t-this-website">
+<h2 id="t-this-website">This website</h2>
+<p>It uses no cookies, stores nothing in your browser, has no analytics and loads nothing from other servers. The home page and the help page have scripts of our own that run in your browser and send nothing.</p>
+<p>It’s hosted on GitHub Pages. GitHub logs the IP address of visits for security. We have no access to that log or to any visit statistics.</p>
+      </section>
+      <section id="rights" aria-labelledby="t-rights">
+<h2 id="t-rights">Your rights</h2>
+<p>You can ask us to see your data, correct it, delete it, take it with you, limit its use or object to it. Write to <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a> from the address you used and we’ll answer, free of charge, within a month at most. In practice we’ll only be able to find your emails: the statistics and crash reports don’t tell us who is who. We make no automated decisions about you.</p>
+<p>What Aegis stores is on your device, and you’re the one who deletes it. Reviews are changed on the Microsoft Store.</p>
+<p>If our answer doesn’t satisfy you, you can complain to the <a href="https://www.aepd.es/" hreflang="es">Spanish Data Protection Agency</a> or to the authority in your country.</p>
+<h3 id="children">Children</h3>
+<p>Aegis has no minimum age and collects no data from children. It has no content filters or parental controls either, so it’s best used with an adult around. If you’re under 14, or the age your country sets, ask a parent or guardian to write to us for you. If we learn that a child has written to us without that permission, we’ll delete their message.</p>
+      </section>
+      <section id="changes" aria-labelledby="t-changes">
+<h2 id="t-changes">Changes to this policy</h2>
+<p>If a version of Aegis connects to something new or handles data differently, we’ll publish it here first, with a new version and date, and say so in What’s new. We won’t use data we already hold in any other way without your permission. If you want the full text of an earlier version, ask us. If this translation says something different, the Spanish text applies.</p>
+<dl id="history">
+<div><dt>Version 1.7, December 24, 2026</dt><dd>Shorter and in a different order. What Aegis connects to, stores or sends doesn’t change. It corrects how Aegis asks about connections the first time and adds email links.</dd></div>
+<div><dt>Version 1.6, December 23, 2026</dt><dd>Since Aegis 162.0.2-10: encrypted folder sync, a proxy for each space, a desktop shortcut and an installer on GitHub. The Tor window is now called Aegis Anonymous and accepts your own bridges. It explains that this window doesn’t check revoked certificates and that this website uses its own scripts. It corrects that Aegis only asks certificate authorities that don’t come with it.</dd></div>
+<div><dt>Version 1.5, December 6, 2026</dt><dd>A “Check now” button for new versions. The notice about a version opens by itself only once.</dd></div>
+<div><dt>Version 1.4, December 6, 2026</dt><dd>Rewritten, with the connection tables. Adds VPNs from extensions, Google Lens, the links on Aegis pages, clipboard clearing, the controller, what we see on Microsoft and GitHub and how long we keep email.</dd></div>
+<div><dt>Version 1.3, December 1, 2026</dt><dd>Help links open a page of this website first. What’s new links to the code and to our email.</dd></div>
+<div><dt>Version 1.2, October 22, 2026</dt><dd>Aegis stops downloading updates on its own: it tells you and you decide.</dd></div>
+<div><dt>Version 1.1, October 21, 2026</dt><dd>Saving passwords no longer requires a primary password.</dd></div>
+<div><dt>Version 1.0, October 17, 2026</dt><dd>The first.</dd></div>
+</dl>
+      </section>
     </div>
-  </footer>
+  </div>
+</main>
+
+<footer class="ancho final">
+  <p class="autor"><img src="../../portada/autor.png" alt="" width="40" height="40" loading="lazy"><span>Made by MrSecret<small>Secret Studios</small></span></p>
+  <nav aria-label="More about Aegis">
+    <a href="../privacy/">Privacy</a>
+    <a href="../legal/">Terms</a>
+    <a href="../licenses/">Licenses</a>
+    <a href="https://github.com/MrSecret-Official/Aegis">MPL-2.0 code</a>
+    <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>
+  </nav>
+  <p class="pie">This page uses no cookies or analytics, and loads nothing from other servers.</p>
+</footer>
 </body>
 </html>
