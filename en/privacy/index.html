@@ -54,7 +54,7 @@
 <header class="ancho"><div>
 <h1>Privacy</h1>
 <p class="entradilla">Aegis sends us nothing about you. With your permission, it does connect to others to stay up to date. Here is every one of those connections: who receives it, what they see and how to turn it off.</p>
-</div><dl class="meta"><div><dt>Version</dt><dd>1.7</dd></div><div><dt>Effective from</dt><dd>December 24, 2026</dd></div><div><dt>Applies to</dt><dd>Aegis, from 162.0.2-10, and this website</dd></div></dl></header>
+</div><dl class="meta"><div><dt>Version</dt><dd>1.8</dd></div><div><dt>Effective from</dt><dd>December 25, 2026</dd></div><div><dt>Applies to</dt><dd>Aegis, from 162.0.2-11, and this website</dd></div></dl></header>
 <section class="esencial" aria-labelledby="essentials"><div class="ancho"><h2 id="essentials">The essentials</h2><ol>
 <li><strong>We collect no data from the browser</strong>There is no telemetry, no accounts and no ads. We have no servers that could receive anything, either.</li>
 <li><strong>You decide what connects</strong>With a new profile, Aegis doesn’t connect to anything on its own until you accept. Every connection has its own switch.</li>
@@ -89,7 +89,7 @@
       </section>
       <section id="not-collected" aria-labelledby="t-not-collected">
 <h2 id="t-not-collected">What we don’t collect</h2>
-<p>Nothing reaches us from the browser. It doesn’t tell us you’ve installed it, doesn’t count how much you use it and doesn’t send us reports when it crashes. It creates no identifier to recognize you, and we don’t sell or share data about you.</p>
+<p>Nothing reaches us from the browser. It doesn’t tell us you’ve installed it, doesn’t count how much you use it and doesn’t send us reports when it crashes. It gives you no identifier to recognize you by, and we don’t sell or share data about you. The code it’s based on keeps a few random numbers in your profile, which are never sent as they are. Aegis sends only two identifiers on its own, and we explain them below: the one for website notifications, if you turn them on, and the one for sync, encrypted. In addition, a website you give your camera or microphone to, or where you watch protected video (DRM), may receive a code that is different for each site.</p>
 <p>From the code Aegis is built on, we have removed or turned off:</p>
 <ul>
 <li>telemetry, crash reports, studies and experiments;</li>
@@ -117,6 +117,7 @@
       <section id="device" aria-labelledby="t-device">
 <h2 id="t-device">What is stored on your device</h2>
 <p>Your history, bookmarks, cookies, cache, website permissions and settings are in your profile. Nobody receives them, but anyone with access to your device can read them. Delete them in the privacy settings or by deleting the profile. With “Sign out of all sites when you quit Aegis”, cookies and website data are deleted every time you close it, except the ones you choose to keep.</p>
+<p>Your profile also keeps, unencrypted, what you type in forms and in the search bar, the addresses you save to fill in forms, the list of downloads, your open tabs and the webmail accounts you add. For cards you save, the number is encrypted with a key from your Windows account; the name, expiry date and last digits are not.</p>
 <h3 id="passwords">Passwords</h3>
 <ul>
 <li>They are stored encrypted. <strong>Without a primary password, the key is in the same profile</strong>: anyone who copies it can read them, and anyone using your Windows session can sign in to websites with them. To view or copy them, Aegis asks for your Windows credentials.</li>
@@ -131,7 +132,7 @@
 <li><strong>What is copied.</strong> Bookmarks, settings and appearance, spaces and the websites where you’ve lowered Shields, each with its own switch. Passwords are separate and require a primary password. History, cookies and tabs are never copied.</li>
 <li><strong>Who can read it.</strong> Anyone with the folder and your 24-word code, which we don’t know. With both, everything can be read and changed. If you lose the code, we can’t recover it.</li>
 <li><strong>Where the keys are.</strong> In your profile. Without a primary password, anyone who copies your profile and the folder can read what’s synced. With one, Aegis also stores the code, encrypted, so it can show it to you again.</li>
-<li><strong>What the folder’s host sees.</strong> How many devices there are, the approximate size of the files and when they change. It may keep old copies even if you delete them. Each device has a random identifier, encrypted, used only for those files.</li>
+<li><strong>What the folder’s host sees.</strong> How many devices there are, the approximate size of the files and when they change. It may keep old copies even if you delete them, and give one to a device that joins later, which has no way of knowing. Each device has a random identifier, encrypted, used only for those files.</li>
 <li><strong>If you change the code.</strong> The new one protects what’s written from then on, not earlier copies.</li>
 </ul>
 <h3 id="profile">Everything else</h3>
@@ -146,14 +147,14 @@
 <h2 id="t-connections">Connections Aegis makes</h2>
 <p id="first-time">The first time, the getting started guide shows you “You decide what connects” and waits. “Allow and finish” turns on the ones you leave on. “Allow none” turns on none. If you close the guide without deciding, everything stays off. Change them whenever you want in Settings › Privacy › Connections (<code>about:conexiones</code>), without restarting.</p>
 <p>We measure this with a new profile: in ten minutes without touching anything, Aegis attempts no connections. If one turns up that breaks this rule, it’s a bug and we fix it.</p>
-<p>Whoever receives a connection sees your IP address and how the browser introduces itself (its User-Agent): the system and version, the same as millions of people and without the word “Aegis”. None of these carry cookies.</p>
+<p>Whoever receives a connection sees your IP address and how the browser introduces itself (its User-Agent): the system and version, the same as millions of people and without the word “Aegis”. None of these carry your cookies.</p>
 <div class="tabla"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What for</th><th scope="col" role="columnheader">Who with and when</th><th scope="col" role="columnheader">What else they see</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row" id="c-updates"><th scope="row" role="rowheader">Aegis updates<small>They tell you about a new version</small></th><td role="cell" data-t="Who with and when">GitHub, at most once a day while Aegis is open, or when you press “Check now”. If your Aegis is from GitHub, also when you decide to check for or download the update.</td><td role="cell" data-t="What else they see">That someone with your IP uses Aegis. The request is the same for everyone. When checking for the update on GitHub, also the type of Windows (x64 or ARM64) and, when downloading it, your language.</td></tr>
 <tr role="row" id="c-security"><th scope="row" role="rowheader">Security lists<small>Revoked certificates, and dangerous add-ons and drivers</small></th><td role="cell" data-t="Who with and when">Mozilla, when you accept them and once a day. With website notifications on, also at startup and when the server announces a change.</td><td role="cell" data-t="What else they see">Nothing: the lists are the same for everyone.</td></tr>
 <tr role="row" id="c-protection"><th scope="row" role="rowheader">Protection lists<small>What Shields block</small></th><td role="cell" data-t="Who with and when">Mozilla, once a day. And the people who write them, daily or every four days depending on the list, or when you press “Update now”: uBlock Origin (from GitHub or Cloudflare), EasyList (and eyeo), AdGuard and Brave (from GitHub).</td><td role="cell" data-t="What else they see">Which lists you request and the version tag they gave you last time. In theory, they could use it to recognize the same browser even if its IP changes.</td></tr>
-<tr role="row" id="c-codecs"><th scope="row" role="rowheader">Video codecs<small>Video calls and protected video</small></th><td role="cell" data-t="Who with and when">Mozilla and Cisco, when you accept them and then at startup, at most once a day. Google (Widevine), only if a website asks for protected video and you turn it on (Settings › General).</td><td role="cell" data-t="What else they see">The Aegis version, its language, the channel, the Windows version and whether it came from the Store. No identifier.</td></tr>
+<tr role="row" id="c-codecs"><th scope="row" role="rowheader">Video codecs<small>Video calls and protected video</small></th><td role="cell" data-t="Who with and when">Mozilla and Cisco, when you accept them and then at startup, at most once a day. Google (Widevine), only if a website asks for protected video and you turn it on (Settings › General); Mozilla and Google then receive that check even if you turn this group off.</td><td role="cell" data-t="What else they see">The Aegis version and its build number, its language, the channel, the Windows version and whether it came from the Store. No identifier.</td></tr>
 <tr role="row" id="c-translation"><th scope="row" role="rowheader">Page translation</th><td role="cell" data-t="Who with and when">Mozilla. The list of languages, once a day and the first time a translation is offered. A language’s model, when you ask for a translation or download it.</td><td role="cell" data-t="What else they see">Which languages you translate between. Never the text.</td></tr>
 <tr role="row" id="c-push"><th scope="row" role="rowheader">Website notifications<small>Off at the start</small></th><td role="cell" data-t="Who with and when">Mozilla, with a connection that stays open while Aegis is.</td><td role="cell" data-t="What else they see">Your language, an identifier assigned by its server and the websites you allow to notify you.</td></tr>
 </tbody></table></div>
@@ -169,9 +170,10 @@
 <p>These aren’t in <code>about:conexiones</code> because they only happen when you do something.</p>
 <ul>
 <li><strong>Searching.</strong> The search engine you choose receives your search and your IP. The default is DuckDuckGo. Suggestions as you type are off; if you turn them on in Settings › Search, it also receives what you’re typing.</li>
+<li><strong>Turning on encrypted DNS.</strong> It’s off: your network looks up website names, as in the rest of Windows. If you turn it on in the privacy settings, the provider you choose receives them. The one selected at first is Cloudflare.</li>
 <li><strong>Installing an add-on.</strong> Once a day, Mozilla (<code>versioncheck-bg.addons.mozilla.org</code>) or its author’s server receives the internal name and version of each add-on, the browser version, your system and your language. That list can make your request stand out from others. To turn it off, set <code>extensions.update.enabled</code> to <code>false</code> in <code>about:config</code>; your add-ons will then stop updating.</li>
 <li><strong>Using Aegis Anonymous.</strong> The Tor Project sees that you download Tor. After that, the Tor network, only while the window is open. With obfs4 bridges or ones you paste, whoever runs them. With Snowflake, a content delivery network, public STUN servers and the volunteers who act as bridges. Your DNS sees the names of those servers, not the websites you visit, and Windows may download a missing certificate from the authority that issued it.</li>
-<li><strong>Setting a proxy for a space.</strong> The proxy you type in sees your IP, the name of every website you open there, anything that isn’t encrypted and your proxy username and password, which reach it unencrypted with SOCKS5 and HTTP. If a website doesn’t load, Aegis checks whether the proxy responds, without sending it your password. If it fails, the space has no network. Two things use your normal connection: the DNS lookup of the proxy’s own name, which you avoid by entering its IP, and whatever Aegis requests on its own, such as the lists or a translation model.</li>
+<li><strong>Setting a proxy for a space.</strong> The proxy you type in sees your IP, the name of every website you open there, anything that isn’t encrypted and your proxy username and password, which reach it unencrypted with SOCKS5 and HTTP. If a website doesn’t load, Aegis checks whether the proxy responds, without sending it your password. If it fails, the space has no network. Three things use your normal connection: the DNS lookup of the proxy’s own name, which you avoid by entering its IP, whatever Aegis requests on its own, such as the lists or a translation model, and whatever an add-on requests on its own, outside that space’s tabs.</li>
 <li><strong>Using Tor in a space.</strong> It hides your IP from websites, but it isn’t Aegis Anonymous: it keeps history and doesn’t have its other protections.</li>
 <li><strong>Giving a website your location.</strong> The Windows location service works it out, according to your Windows settings.</li>
 <li><strong>Using a website’s logo on a shortcut.</strong> Aegis asks that website, and the domain where it keeps its icons, for the page and the icon, without cookies.</li>
@@ -198,7 +200,8 @@
 <li>Your internet provider sees that you use Tor, though not what you do. Bridges make it harder to see.</li>
 <li>A downloaded file you open with another program doesn’t go through Tor.</li>
 <li>It doesn’t download the security lists or ask about revoked certificates. It only takes into account the answer the website itself sends.</li>
-<li>Your disk keeps a trace that you use Tor until you press “Delete”.</li>
+<li>Your disk keeps a trace that you use Tor until you press “Delete”, which removes the program, its state and your bridges. Windows may keep some record of the programs you’ve opened.</li>
+<li>If the Tor you downloaded is older than the minimum your version of Aegis asks for, it isn’t used until you update it.</li>
 <li>Some websites block it or ask for captchas.</li>
 </ul>
       </section>
@@ -241,6 +244,7 @@
 <h2 id="t-changes">Changes to this policy</h2>
 <p>If a version of Aegis connects to something new or handles data differently, we’ll publish it here first, with a new version and date, and say so in What’s new. We won’t use data we already hold in any other way without your permission. If you want the full text of an earlier version, ask us. If this translation says something different, the Spanish text applies.</p>
 <dl id="history">
+<div><dt>Version 1.8, December 25, 2026</dt><dd>Since Aegis 162.0.2-11, the security update. It corrects which identifiers exist, what those who deliver the codecs receive and what trace Tor leaves. It adds encrypted DNS and more data kept on your device. “Delete” also removes your bridges. Aegis connects to nothing new.</dd></div>
 <div><dt>Version 1.7, December 24, 2026</dt><dd>Shorter and in a different order. What Aegis connects to, stores or sends doesn’t change. It corrects how Aegis asks about connections the first time and adds email links.</dd></div>
 <div><dt>Version 1.6, December 23, 2026</dt><dd>Since Aegis 162.0.2-10: encrypted folder sync, a proxy for each space, a desktop shortcut and an installer on GitHub. The Tor window is now called Aegis Anonymous and accepts your own bridges. It explains that this window doesn’t check revoked certificates and that this website uses its own scripts. It corrects that Aegis only asks certificate authorities that don’t come with it.</dd></div>
 <div><dt>Version 1.5, December 6, 2026</dt><dd>A “Check now” button for new versions. The notice about a version opens by itself only once.</dd></div>
