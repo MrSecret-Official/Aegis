@@ -21,10 +21,10 @@ Origen: Aegis
 Aegis-Parche: 0900-migracion/0001-migradores-firefox-y-aegis.patch
 
 diff --git a/browser/components/migration/MigrationUtils.sys.mjs b/browser/components/migration/MigrationUtils.sys.mjs
-index 0086b39242..a9a5f6c68b 100644
+index de0a21244a..f9aa2fab99 100644
 --- a/browser/components/migration/MigrationUtils.sys.mjs
 +++ b/browser/components/migration/MigrationUtils.sys.mjs
-@@ -134,6 +134,16 @@ const MIGRATOR_MODULES = Object.freeze({
+@@ -139,6 +139,16 @@ const MIGRATOR_MODULES = Object.freeze({
      platforms: ["macosx", "win"],
    },
  
@@ -68,7 +68,7 @@ index 101aa66f59..ea8f67bf3f 100644
          this.#sendTelemetryEvent("chromePasswordFile");
          this.setComponentState({
 diff --git a/browser/components/migration/MigrationWizardParent.sys.mjs b/browser/components/migration/MigrationWizardParent.sys.mjs
-index 947b8a9936..9a6ffcb0b8 100644
+index 18b5129936..da0cd50c59 100644
 --- a/browser/components/migration/MigrationWizardParent.sys.mjs
 +++ b/browser/components/migration/MigrationWizardParent.sys.mjs
 @@ -12,6 +12,8 @@ ChromeUtils.defineLazyGetter(lazy, "gFluentStrings", function () {

@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: =?UTF-8?q?Actualizaciones:=20sin=20volver=20a=20una=20revisi?=
+ =?UTF-8?q?=C3=B3n=20anterior=20de=20Aegis?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: el updater rechaza un MAR de una versión más antigua, pero compara
+solo la de Firefox (MOZ_APP_VERSION): dos revisiones de Aegis sobre la misma
+base eran iguales para él y un MAR viejo, bien firmado, podía devolver los
+fallos ya corregidos. Ahora compara la versión de cuatro números de Aegis
+(AEGIS_MAR_VERSION, p. ej. 162.0.2.11), que es la que lleva el MAR. La
+cabecera aegis_version.h la escribe tools/aegis.py (overlay).
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0100-build/0006-updater-con-la-revision-de-aegis.patch
+
+diff --git a/toolkit/mozapps/update/updater/updater.cpp b/toolkit/mozapps/update/updater/updater.cpp
+index e8b9052c09..5125cebf89 100644
+--- a/toolkit/mozapps/update/updater/updater.cpp
++++ b/toolkit/mozapps/update/updater/updater.cpp
+@@ -47,6 +47,7 @@
+ #include "archivereader.h"
+ #include "readstrings.h"
+ #include "updatererrors.h"
++#include "aegis_version.h"
+ #include "elevation_type.h"
+ #include <stdio.h>
+ #include <string.h>
+@@ -3425,7 +3426,7 @@ static void UpdateThreadFunc([[maybe_unused]] void* param) {
+       rv = PopulategMARStrings();
+       if (rv == OK) {
+         rv = gArchiveReader.VerifyProductInformation(
+-            gMARStrings.MARChannelID.get(), MOZ_APP_VERSION);
++            gMARStrings.MARChannelID.get(), AEGIS_MAR_VERSION);
+       }
+     }
+ #endif

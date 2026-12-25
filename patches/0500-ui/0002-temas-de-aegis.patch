@@ -46,7 +46,7 @@ index 39d16addcf..e0aa1e7efb 100644
 +  ...TEMAS_AEGIS,
  ]);
 diff --git a/browser/themes/ThemesList.sys.mjs b/browser/themes/ThemesList.sys.mjs
-index 5480890d8c..5b809f07f4 100644
+index a27736c97b..dd343609e4 100644
 --- a/browser/themes/ThemesList.sys.mjs
 +++ b/browser/themes/ThemesList.sys.mjs
 @@ -2,6 +2,8 @@
@@ -58,7 +58,7 @@ index 5480890d8c..5b809f07f4 100644
  const lazy = {};
  ChromeUtils.defineESModuleGetters(lazy, {
    AddonManager: "resource://gre/modules/AddonManager.sys.mjs",
-@@ -277,8 +279,9 @@ export const FIREFOX_THEMES_LIST = [
+@@ -280,8 +282,9 @@ export const FIREFOX_THEMES_LIST = [
    },
  ];
  

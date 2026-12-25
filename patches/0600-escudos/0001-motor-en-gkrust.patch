@@ -22,7 +22,7 @@ Origen: Aegis
 Aegis-Parche: 0600-escudos/0001-motor-en-gkrust.patch
 
 diff --git a/Cargo.lock b/Cargo.lock
-index 9b7ac4b395..83be95c776 100644
+index d72eb5e5d0..1081fb2b20 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -55,6 +55,19 @@ dependencies = [
@@ -45,7 +45,7 @@ index 9b7ac4b395..83be95c776 100644
  [[package]]
  name = "aho-corasick"
  version = "1.1.0"
-@@ -3013,6 +3026,7 @@ version = "0.1.0"
+@@ -3014,6 +3027,7 @@ version = "0.1.0"
  dependencies = [
   "aa-stroke",
   "abridged_certs",
@@ -54,7 +54,7 @@ index 9b7ac4b395..83be95c776 100644
   "audio_thread_priority",
   "audioipc2-client",
 diff --git a/toolkit/library/rust/shared/Cargo.toml b/toolkit/library/rust/shared/Cargo.toml
-index 4775061bbc..7219ff4264 100644
+index 473a54c934..110e028220 100644
 --- a/toolkit/library/rust/shared/Cargo.toml
 +++ b/toolkit/library/rust/shared/Cargo.toml
 @@ -126,6 +126,8 @@ uritemplate_glue = { path = "../../../../netwerk/base/uritemplate_glue" }
@@ -67,10 +67,10 @@ index 4775061bbc..7219ff4264 100644
  libz-rs-sys = { version = "0.6", features = ["custom-prefix"], optional = true }
  zlib-rs = { version = "0.6", features = ["avx512"], optional = true }
 diff --git a/toolkit/library/rust/shared/lib.rs b/toolkit/library/rust/shared/lib.rs
-index eb1f2047ee..e2dfdc1895 100644
+index 1461f2f55a..c0015718b4 100644
 --- a/toolkit/library/rust/shared/lib.rs
 +++ b/toolkit/library/rust/shared/lib.rs
-@@ -168,6 +168,7 @@ extern crate urlpattern_glue;
+@@ -167,6 +167,7 @@ extern crate urlpattern_glue;
  
  extern crate content_classifier_engine;
  extern crate etp_engine;

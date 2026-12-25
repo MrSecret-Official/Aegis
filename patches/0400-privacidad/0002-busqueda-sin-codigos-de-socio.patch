@@ -19,7 +19,7 @@ Origen: Aegis
 Aegis-Parche: 0400-privacidad/0002-busqueda-sin-codigos-de-socio.patch
 
 diff --git a/toolkit/components/search/ConfigSearchEngine.sys.mjs b/toolkit/components/search/ConfigSearchEngine.sys.mjs
-index 907ff865e1..1469368aa8 100644
+index ca0845694b..e8cc416ee7 100644
 --- a/toolkit/components/search/ConfigSearchEngine.sys.mjs
 +++ b/toolkit/components/search/ConfigSearchEngine.sys.mjs
 @@ -738,6 +738,13 @@ export class ConfigSearchEngine extends SearchEngine {

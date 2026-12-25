@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: =?UTF-8?q?C=C3=B3decs=20y=20notificaciones=20sin=20las=20cookies?=
+ =?UTF-8?q?=20de=20las=20webs?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: la política de privacidad dice que las conexiones de Aegis no llevan
+cookies. Gecko ya no las manda en las peticiones del sistema sin documento
+(CreateCookieJarSettings, LoadInfo.cpp), pero depende de una regla que puede
+cambiar: la descarga de los códecs (OpenH264, Widevine) lo pide además con
+mozAnon, como ya hacía su comprobación, y la conexión de las notificaciones
+de webs (push) va en un sitio aparte (firstPartyDomain propio), que tampoco
+comparte la conexión con las webs.
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0400-privacidad/0007-codecs-y-push-sin-cookies.patch
+
+diff --git a/dom/push/PushServiceWebSocket.sys.mjs b/dom/push/PushServiceWebSocket.sys.mjs
+index 22876ee6fb..fe44d6f52b 100644
+--- a/dom/push/PushServiceWebSocket.sys.mjs
++++ b/dom/push/PushServiceWebSocket.sys.mjs
+@@ -496,6 +496,11 @@ export var PushServiceWebSocket = {
+     );
+     // Allow deprecated HTTP request from SystemPrincipal
+     socket.loadInfo.allowDeprecatedSystemRequests = true;
++    // Aegis: aparte de las cookies de las webs.
++    socket.loadInfo.originAttributes = {
++      ...socket.loadInfo.originAttributes,
++      firstPartyDomain: "push.aegis",
++    };
+ 
+     return socket;
+   },
+diff --git a/toolkit/mozapps/extensions/internal/ProductAddonChecker.sys.mjs b/toolkit/mozapps/extensions/internal/ProductAddonChecker.sys.mjs
+index b774662595..231629257d 100644
+--- a/toolkit/mozapps/extensions/internal/ProductAddonChecker.sys.mjs
++++ b/toolkit/mozapps/extensions/internal/ProductAddonChecker.sys.mjs
+@@ -416,7 +416,7 @@ function parseXML(document) {
+  */
+ function downloadFile(url, options = { httpsOnlyNoUpgrade: false }) {
+   return new Promise((resolve, reject) => {
+-    let sr = new lazy.ServiceRequest();
++    let sr = new lazy.ServiceRequest({ mozAnon: true });
+ 
+     sr.onload = function () {
+       logger.info("downloadFile File download. status=" + sr.status);

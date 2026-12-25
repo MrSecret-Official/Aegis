@@ -21,10 +21,10 @@ Origen: Aegis
 Aegis-Parche: 0200-branding/0003-emisor-de-certificados.patch
 
 diff --git a/browser/locales/en-US/browser/browser.ftl b/browser/locales/en-US/browser/browser.ftl
-index 5fad9ab8d3..211bf2acf1 100644
+index b9c1f3c6b3..ac62c20437 100644
 --- a/browser/locales/en-US/browser/browser.ftl
 +++ b/browser/locales/en-US/browser/browser.ftl
-@@ -495,7 +495,7 @@ identity-ev-owner-label2 = Certificate issued to
+@@ -499,7 +499,7 @@ identity-ev-owner-label2 = Certificate issued to
  identity-verifier-label2 = Verified by
  # "qualified" here refers to the qualified website authentication certificate presented by the site.
  identity-etsi = Qualified as specified in Regulation (EU) 2024/1183.

@@ -2,13 +2,19 @@
 # Cada Aegis lee version.json una vez al día (solo el texto de la versión de su canal) y lo compara en local: así las
 # versiones ya instaladas se enteran de la nueva sin cambiar nada en ellas.
 # Sin acciones de terceros: git y Python del propio ejecutor. Solo sube la versión, nunca la baja, y solo cuando todos
-# los mercados consultados ya tienen el paquete.
+# los mercados consultados ya tienen el paquete. Una versión imposible (del catálogo o de quien sea) no se publica: todas
+# las instalaciones ofrecerían una actualización que no existe. A mano (workflow_dispatch) sí se puede corregir hacia atrás.
 name: Versión de la Tienda
 
 on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
+    inputs:
+      corregir:
+        description: "Solo para corregir un error: la versión de la Tienda que tiene que quedar (p. ej. 162.0.210.0)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -32,9 +38,11 @@ jobs:
 
       - name: Versión publicada en la Tienda
         working-directory: web
+        env:
+          CORREGIR: ${{ github.event.inputs.corregir }}
         run: |
           python3 -I - <<'PY'
-          import json, re, sys, urllib.request
+          import json, os, re, sys, urllib.request
 
           PRODUCTO = "9P68GV1KD9XH"
           PAQUETE = re.compile(r"^SecretStudios\.AegisBrowser_(\d{1,5})\.(\d{1,5})\.(\d{1,5})\.0_x64__b5cfk2b7apn0g$")
@@ -55,6 +63,35 @@ jobs:
                               versiones.add(tuple(int(x) for x in m.groups()))
               return max(versiones) if versiones else None
 
+          def posible(v, github):
+              """MAYOR.MENOR.PARCHE×100+REVISIÓN (la revisión empieza en 1), con campos de 16 bits, y como mucho una
+              versión mayor por delante de la de GitHub, que se pone a mano."""
+              m = re.match(r"(\d{1,5})\.", str(github or ""))
+              return bool(m) and all(n <= 65535 for n in v) and v[2] % 100 != 0 and v[0] <= int(m.group(1)) + 1
+
+          def escribir(actual, nueva, vieja):
+              actual["tienda"] = ".".join(map(str, nueva)) + ".0"
+              with open("version.json", "w", encoding="utf-8", newline="\n") as f:
+                  json.dump(actual, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+              print(f"version.json: tienda {'.'.join(map(str, vieja))}.0 → {actual['tienda']}")
+
+          with open("version.json", encoding="utf-8") as f:
+              actual = json.load(f)
+          VERSION = re.compile(r"(\d{1,5})\.(\d{1,5})\.(\d{1,5})\.0")
+          m = VERSION.fullmatch(str(actual.get("tienda") or ""))
+          vieja = tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+
+          corregir = os.environ.get("CORREGIR", "").strip()
+          if corregir:
+              m = VERSION.fullmatch(corregir)
+              nueva = tuple(int(x) for x in m.groups()) if m else None
+              if not nueva or not posible(nueva, actual.get("github")):
+                  print("::error::la versión para corregir no vale")
+                  sys.exit(1)
+              escribir(actual, nueva, vieja)
+              sys.exit(0)
+
           try:
               por_mercado = {m: ultima(m, i) for m, i in MERCADOS}
           except Exception as e:
@@ -66,18 +103,13 @@ jobs:
               sys.exit(0)
           nueva = min(por_mercado.values())
 
-          with open("version.json", encoding="utf-8") as f:
-              actual = json.load(f)
-          m = re.fullmatch(r"(\d{1,5})\.(\d{1,5})\.(\d{1,5})\.0", str(actual.get("tienda") or ""))
-          vieja = tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
           if nueva <= vieja:
               print(f"version.json ya dice {actual.get('tienda')}: nada que cambiar")
               sys.exit(0)
-          actual["tienda"] = ".".join(map(str, nueva)) + ".0"
-          with open("version.json", "w", encoding="utf-8", newline="\n") as f:
-              json.dump(actual, f, ensure_ascii=False, indent=2)
-              f.write("\n")
-          print(f"version.json: tienda {'.'.join(map(str, vieja))}.0 → {actual['tienda']}")
+          if not posible(nueva, actual.get("github")):
+              print(f"::error::el catálogo da una versión imposible ({'.'.join(map(str, nueva))}.0): no se publica")
+              sys.exit(1)
+          escribir(actual, nueva, vieja)
           PY
 
       - name: Publicar

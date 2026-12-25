@@ -14,7 +14,7 @@ Origen: Aegis
 Aegis-Parche: 0500-ui/0001-gancho-aegis.patch
 
 diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
-index 010e84aa2a..6eeb0a8d62 100644
+index 4c2820d7a8..3e3b4b7d5e 100644
 --- a/browser/components/BrowserComponents.manifest
 +++ b/browser/components/BrowserComponents.manifest
 @@ -257,3 +257,7 @@ category search-service-notification moz-src:///browser/components/search/Search

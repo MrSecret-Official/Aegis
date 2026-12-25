@@ -91,8 +91,8 @@ pref("aegis.contrasenas.portapapeles_segundos", 45);
 
 // Paquetes ya importados en este perfil, para que cada uno valga una sola vez: lista JSON de [identificador aleatorio
 // del paquete, hora de creación], solo de las últimas 24 h (uno más antiguo se rechaza igual por caducado). Lo escribe
-// transferencia.sys.mjs al importar; no dice nada de las contraseñas ni de quién las mandó. Vacía de serie.
-pref("aegis.contrasenas.transferencia.usados", "");
+// transferencia.sys.mjs al importar; no dice nada de las contraseñas ni de quién las mandó. Es
+// aegis.contrasenas.transferencia.usados, sin valor de serie a propósito (ver aegis.workflow.espacios).
 
 // Segundos tras los que se borra del portapapeles el código de transferencia copiado, si sigue ahí (un solo
 // temporizador tras copiar, nunca en reposo; también se borra al cerrar Aegis). 0: no se borra. Como mucho, 600.

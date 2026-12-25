@@ -40,10 +40,10 @@ Origen: Aegis
 Aegis-Parche: 0400-privacidad/0003-conexiones-tras-la-bienvenida.patch
 
 diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
-index bdcbd11cd7..8f268562a2 100644
+index 3cbbc8b989..e09680ebdc 100644
 --- a/browser/components/preferences/config/privacy.mjs
 +++ b/browser/components/preferences/config/privacy.mjs
-@@ -2053,7 +2053,13 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -1855,7 +1855,13 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
          appUpdater.addListener(listener);
          if (sharedAppUpdater) {
            this.cachedValue = appUpdater.status;
@@ -89,10 +89,10 @@ index df5f621f5c..572603268b 100644
      try {
        baseURL = await lazy.Utils.baseAttachmentsURL();
 diff --git a/services/settings/RemoteSettingsClient.sys.mjs b/services/settings/RemoteSettingsClient.sys.mjs
-index 05e0799b9a..9c86ef8298 100644
+index 6f87098364..09f7ab3703 100644
 --- a/services/settings/RemoteSettingsClient.sys.mjs
 +++ b/services/settings/RemoteSettingsClient.sys.mjs
-@@ -656,7 +656,11 @@ export class RemoteSettingsClient extends EventEmitter {
+@@ -669,7 +669,11 @@ export class RemoteSettingsClient extends EventEmitter {
     * @param {object} options See #maybeSync() options.
     */
    async sync(options) {
@@ -105,7 +105,7 @@ index 05e0799b9a..9c86ef8298 100644
        lazy.console.debug(`${this.identifier} Skip remote sync.`);
        return;
      }
-@@ -708,6 +712,11 @@ export class RemoteSettingsClient extends EventEmitter {
+@@ -721,6 +725,11 @@ export class RemoteSettingsClient extends EventEmitter {
        sendEvents = true,
      } = options;
  
@@ -194,7 +194,7 @@ index 2da52f9719..0a08e02ed1 100644
        // Wait for ongoing call to finish.
        return Utils._baseAttachmentsURLPromise;
 diff --git a/services/settings/remote-settings.sys.mjs b/services/settings/remote-settings.sys.mjs
-index 959b907250..6270d93f73 100644
+index 685b9c1c1a..953c96b544 100644
 --- a/services/settings/remote-settings.sys.mjs
 +++ b/services/settings/remote-settings.sys.mjs
 @@ -256,7 +256,10 @@ function remoteSettingsFunction() {

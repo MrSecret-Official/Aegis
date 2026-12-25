@@ -22,7 +22,7 @@ Origen: Aegis
 Aegis-Parche: 0500-ui/0004-visor-pdf-aegis.patch
 
 diff --git a/toolkit/components/pdfjs/content/web/viewer.html b/toolkit/components/pdfjs/content/web/viewer.html
-index 0afc039c02..0000000000 100644
+index 0afc039c02..4abe12b0ef 100644
 --- a/toolkit/components/pdfjs/content/web/viewer.html
 +++ b/toolkit/components/pdfjs/content/web/viewer.html
 @@ -56,6 +56,7 @@ See https://github.com/adobe-type-tools/cmap-resources
@@ -34,10 +34,10 @@ index 0afc039c02..0000000000 100644
  
    <script src="resource://pdf.js/web/viewer.mjs" type="module"></script>
 diff --git a/toolkit/components/pdfjs/jar.mn b/toolkit/components/pdfjs/jar.mn
-index 523c848746..61b7cfbfd1 100644
+index 07d098ea49..c2e5335151 100644
 --- a/toolkit/components/pdfjs/jar.mn
 +++ b/toolkit/components/pdfjs/jar.mn
-@@ -38,6 +38,7 @@ pdfjs.jar:
+@@ -40,6 +40,7 @@ pdfjs.jar:
   content/embedFallback.css (content/embedFallback.css)
   content/web/viewer.html (content/web/viewer.html)
   content/web/viewer.css (content/web/viewer.css)

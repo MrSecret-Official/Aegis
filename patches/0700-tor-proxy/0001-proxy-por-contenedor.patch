@@ -52,6 +52,15 @@ aegis.proxy.contenedores («,3,5,»; «*» = todos):
   de «Guardar enlace como…» que se permite después, con el de su petición
   (CreateFailedTransfer pasa el canal). Y una barrera: DownloadCopySaver no
   abre la red si no se sabe el contenedor y hay contenedores con proxy.
+- WebAuthn: con un rpId de otro dominio, Firefox pide
+  https://<rpId>/.well-known/webauthn con un XMLHttpRequest de sistema, sin
+  contenedor y sin gesto del usuario: una web de un espacio con proxy podía
+  poner ahí un dominio suyo y ver la IP real. Ahora lleva los
+  originAttributes del documento.
+- Una respuesta application/x-xpinstall se vuelve a pedir para instalar la
+  extensión con el principal que abrió la página. Si la abrió el usuario
+  (barra, marcador), es el de sistema: iba sin contenedor, directa y con las
+  cookies de fuera del espacio. Ahora lleva el contenedor de la pestaña.
 Sin perfiles (aegis.proxy.contenedores vacía, la de serie) nada cambia.
 Bug upstream: ninguno
 Origen: Aegis
@@ -101,10 +110,10 @@ index 24fc04016a..fbba8a23de 100644
      let targetPath = this.download.target.path
        ? PathUtils.filename(this.download.target.path)
 diff --git a/browser/components/downloads/content/downloads.js b/browser/components/downloads/content/downloads.js
-index 342438fb8f..7f37dd7123 100644
+index 31df0fcdc9..d0cce03c09 100644
 --- a/browser/components/downloads/content/downloads.js
 +++ b/browser/components/downloads/content/downloads.js
-@@ -1321,7 +1321,11 @@ class DownloadsViewItem extends DownloadsViewUI.DownloadElementShell {
+@@ -1349,7 +1349,11 @@ class DownloadsViewItem extends DownloadsViewUI.DownloadElementShell {
    }
  
    downloadsCmd_openReferrer() {
@@ -143,10 +152,10 @@ index 7e25147695..bf69e0fb1e 100644
        let parts = host.split(".");
        if (parts.length != 4) {
 diff --git a/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp b/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
-index 5b94ffb237..26ef576c03 100644
+index ff8bebeaad..4005ad530f 100644
 --- a/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
 +++ b/dom/media/webrtc/jsapi/PeerConnectionImpl.cpp
-@@ -4301,6 +4301,33 @@ bool PeerConnectionImpl::ShouldForceProxy() const {
+@@ -4396,6 +4396,33 @@ bool PeerConnectionImpl::ShouldForceProxy() const {
      return true;
    }
  
@@ -202,6 +211,41 @@ index dae4d34325..05f2f01fce 100644
    rv = pps->AsyncResolve(channel,
                           nsIProtocolProxyService::RESOLVE_PREFER_HTTPS_PROXY |
                               nsIProtocolProxyService::RESOLVE_ALWAYS_TUNNEL,
+diff --git a/dom/webauthn/WebAuthnRelatedOriginFetcher.sys.mjs b/dom/webauthn/WebAuthnRelatedOriginFetcher.sys.mjs
+index 5310f5980f..c93e5f519a 100644
+--- a/dom/webauthn/WebAuthnRelatedOriginFetcher.sys.mjs
++++ b/dom/webauthn/WebAuthnRelatedOriginFetcher.sys.mjs
+@@ -88,7 +88,12 @@ function validateRelatedOrigins(origins, callerOrigin) {
+ // spec and the same-origin redirect requirement, and calls validateRelatedOrigins
+ // on the result. Returns true if the caller origin is authorized, false otherwise.
+ // Never throws; aborted requests return false.
+-async function fetchAndValidateRelatedOrigin(aRpId, aCallerOrigin, aSignal) {
++async function fetchAndValidateRelatedOrigin(
++  aRpId,
++  aCallerOrigin,
++  aOriginAttributes,
++  aSignal
++) {
+   // Validate aRpId is a valid domain string: it must parse as a URL hostname
+   // and must already be in its normalized ASCII form.
+   let hostname;
+@@ -110,6 +115,8 @@ async function fetchAndValidateRelatedOrigin(aRpId, aCallerOrigin, aSignal) {
+     req = await new Promise((resolve, reject) => {
+       const xhr = new XMLHttpRequest({ mozAnon: true });
+       xhr.open("GET", `https://${aRpId}/.well-known/webauthn`);
++      // Aegis (proxy por espacio): con el contenedor de la web que la pide.
++      xhr.setOriginAttributes(aOriginAttributes);
+       xhr.setRequestHeader("Sec-Fetch-Site", "none");
+       xhr.setRequestHeader("Sec-Fetch-Mode", "no-cors");
+       xhr.setRequestHeader("Sec-Fetch-Dest", "empty");
+@@ -184,6 +191,7 @@ export class WebAuthnRelatedOriginFetcher {
+       ok = await fetchAndValidateRelatedOrigin(
+         aRpId,
+         aManager.documentPrincipal.originNoSuffix,
++        aManager.documentPrincipal.originAttributes,
+         this._abortController.signal
+       );
+     } finally {
 diff --git a/extensions/auth/nsHttpNegotiateAuth.cpp b/extensions/auth/nsHttpNegotiateAuth.cpp
 index 27daece946..7c167d2349 100644
 --- a/extensions/auth/nsHttpNegotiateAuth.cpp
@@ -685,6 +729,27 @@ index ee30ae5e1a..2e805a6a6e 100644
      }
  
      var uriLoader = Cc["@mozilla.org/uriloader;1"].getService(Ci.nsIURILoader);
+diff --git a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+index 36d3a68b4c..d57e3ceceb 100644
+--- a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
++++ b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+@@ -2624,6 +2624,16 @@ var DownloadAddonInstall = class extends AddonInstall {
+         contentPolicyType: Ci.nsIContentPolicy.TYPE_SAVEAS_DOWNLOAD,
+         loadingPrincipal: this.loadingPrincipal,
+       });
++      // Aegis (proxy por espacio): con el contenedor de la pestaña, también si
++      // la abrió el usuario (principal de sistema).
++      const userContextId =
++        this.browser?.browsingContext?.originAttributes.userContextId;
++      if (userContextId) {
++        this.channel.loadInfo.originAttributes = {
++          ...this.channel.loadInfo.originAttributes,
++          userContextId,
++        };
++      }
+       this.channel.notificationCallbacks = this;
+       if (this.sendCookies) {
+         if (this.channel instanceof Ci.nsIHttpChannelInternal) {
 diff --git a/uriloader/exthandler/nsExternalHelperAppService.cpp b/uriloader/exthandler/nsExternalHelperAppService.cpp
 index bef8847298..02cd24dea9 100644
 --- a/uriloader/exthandler/nsExternalHelperAppService.cpp

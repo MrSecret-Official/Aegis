@@ -33,5 +33,4 @@ pref("geo.provider.network.url", "");
 // «Cerrar las sesiones al salir de Aegis» (Ajustes › Privacidad › Sesiones, sesiones.sys.mjs): apagado de serie, sin pref
 // propia; el interruptor enciende la limpieza al cerrar de Firefox solo con las cookies y los datos de las webs.
 // Mientras está encendido, aquí se guarda (JSON) el valor que tenía antes cada pref que cambia, para devolverlo al
-// apagarlo. Vacía de serie.
-pref("aegis.sesiones.previo", "");
+// apagarlo: aegis.sesiones.previo, sin valor de serie (ver aegis.workflow.espacios en 50-interfaz.js).

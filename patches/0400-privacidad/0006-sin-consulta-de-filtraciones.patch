@@ -22,10 +22,10 @@ Origen: Aegis
 Aegis-Parche: 0400-privacidad/0006-sin-consulta-de-filtraciones.patch
 
 diff --git a/browser/base/content/browser-trustPanel.js b/browser/base/content/browser-trustPanel.js
-index 41725bef27..fdf835bd9d 100644
+index 3c81888025..8fe55b92de 100644
 --- a/browser/base/content/browser-trustPanel.js
 +++ b/browser/base/content/browser-trustPanel.js
-@@ -1271,6 +1271,10 @@ class TrustPanel {
+@@ -1339,6 +1339,10 @@ class TrustPanel {
    }
  
    async #hasMonitorAccountOrStoredPasswords() {
@@ -36,7 +36,7 @@ index 41725bef27..fdf835bd9d 100644
      return (
        (await this.#hasMonitorAccount()) || (await this.#hasStoredPasswords())
      );
-@@ -2278,6 +2282,10 @@ class TrustPanel {
+@@ -2396,6 +2400,10 @@ class TrustPanel {
    }
  
    async #getApplicableBreaches(site) {

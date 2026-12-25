@@ -21,7 +21,7 @@ Origen: Aegis
 Aegis-Parche: 0100-build/0003-sin-ayudas-de-desarrollo.patch
 
 diff --git a/browser/base/content/browser-main.js b/browser/base/content/browser-main.js
-index c96c05880f..c1e1a25986 100644
+index bfa63a1b8b..d570649eb8 100644
 --- a/browser/base/content/browser-main.js
 +++ b/browser/base/content/browser-main.js
 @@ -11,9 +11,6 @@
@@ -35,10 +35,10 @@ index c96c05880f..c1e1a25986 100644
    Services.scriptloader.loadSubScript("chrome://browser/content/sidebar/browser-sidebar.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/browser-customtitlebar.js", this);
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index 1583e51907..7c4970cb26 100644
+index 769a943bea..c0956e05a3 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
-@@ -42,9 +42,6 @@ browser.jar:
+@@ -43,9 +43,6 @@ browser.jar:
          content/browser/browser-context.js            (content/browser-context.js)
          content/browser/browser-customization.js      (content/browser-customization.js)
          content/browser/browser-data-submission-info-bar.js (content/browser-data-submission-info-bar.js)
@@ -49,7 +49,7 @@ index 1583e51907..7c4970cb26 100644
          content/browser/browser-gestureSupport.js           (content/browser-gestureSupport.js)
          content/browser/browser-init.js                     (content/browser-init.js)
 diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
-index 6eeb0a8d62..d723e5d8e2 100644
+index 3e3b4b7d5e..e46591ccef 100644
 --- a/browser/components/BrowserComponents.manifest
 +++ b/browser/components/BrowserComponents.manifest
 @@ -94,9 +94,6 @@ category browser-window-delayed-startup chrome://browser/content/browser-fullScr

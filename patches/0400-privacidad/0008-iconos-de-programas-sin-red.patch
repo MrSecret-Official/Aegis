@@ -1,0 +1,70 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Aegis <aegis@localhost>
+Subject: Programas para abrir enlaces: iconos sin pedirlos a la web
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Por qué: el elegidor de programas y Ajustes › Descargas pedían
+/favicon.ico a cada web apuntada como programa (correo, calendario…), sin que
+el usuario la abriera, con el principal de sistema y sin el proxy del
+espacio. Ahora se usa el icono que Aegis ya tenga de su portada (page-icon:,
+solo del perfil) y, si no hay, el genérico.
+Bug upstream: ninguno
+Origen: Aegis
+
+Aegis-Parche: 0400-privacidad/0008-iconos-de-programas-sin-red.patch
+
+diff --git a/browser/components/preferences/config/downloads.mjs b/browser/components/preferences/config/downloads.mjs
+index 9f4c2aa665..9c9da868ea 100644
+--- a/browser/components/preferences/config/downloads.mjs
++++ b/browser/components/preferences/config/downloads.mjs
+@@ -12,9 +12,6 @@ import { SettingGroupManager } from "chrome://browser/content/preferences/config
+ var { AppConstants } = ChromeUtils.importESModule(
+   "resource://gre/modules/AppConstants.sys.mjs"
+ );
+-var { getMozRemoteImageURL } = ChromeUtils.importESModule(
+-  "moz-src:///toolkit/modules/FaviconUtils.sys.mjs"
+-);
+ 
+ const gHandlerService = Cc[
+   "@mozilla.org/uriloader/handler-service;1"
+@@ -757,9 +754,8 @@ function getIconURLForWebApp(aWebAppURITemplate) {
+     /^https?$/.test(uri.scheme) &&
+     Services.prefs.getBoolPref("browser.chrome.site_icons")
+   ) {
+-    // As the favicon originates from web content and is displayed in the parent process,
+-    // use the moz-remote-image: protocol to safely re-encode it.
+-    return getMozRemoteImageURL(uri.prePath + "/favicon.ico", { size: 16 });
++    // Aegis: sin pedirlo a la web; el que ya se tenga de su portada.
++    return `page-icon:${uri.prePath}/`;
+   }
+ 
+   return "";
+diff --git a/toolkit/mozapps/handling/content/appChooser.js b/toolkit/mozapps/handling/content/appChooser.js
+index c8927c7ad8..5e27b27b6c 100644
+--- a/toolkit/mozapps/handling/content/appChooser.js
++++ b/toolkit/mozapps/handling/content/appChooser.js
+@@ -8,9 +8,6 @@ const { PrivateBrowsingUtils } = ChromeUtils.importESModule(
+ const { EnableDelayHelper } = ChromeUtils.importESModule(
+   "resource://gre/modules/PromptUtils.sys.mjs"
+ );
+-const { getMozRemoteImageURL } = ChromeUtils.importESModule(
+-  "moz-src:///toolkit/modules/FaviconUtils.sys.mjs"
+-);
+ 
+ class MozHandler extends window.MozElements.MozRichlistitem {
+   static get markup() {
+@@ -196,10 +193,8 @@ let dialog = {
+           // and users won't visit the handler's URL template, they'll only
+           // visit URLs derived from that template (i.e. with %s in the template
+           // replaced by the URL of the content being handled).
+-          elm.setAttribute(
+-            "image",
+-            getMozRemoteImageURL(uri.prePath + "/favicon.ico", { size: 32 })
+-          );
++          // Aegis: sin pedirlo a la web; el que ya se tenga de su portada.
++          elm.setAttribute("image", `page-icon:${uri.prePath}/`);
+         }
+         elm.setAttribute("description", uri.prePath);
+ 

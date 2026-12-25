@@ -24,7 +24,7 @@
 
 ## Versión actual
 
-**Aegis 162.0.210.0 (Plus)**, sobre Firefox 162.0.2. Windows 10 y 11 de 64 bits.
+**Aegis 162.0.211.0 (Dev fix 1)**, sobre Firefox 162.0.2. Windows 10 y 11 de 64 bits.
 
 Dos formas de instalarlo, con el mismo navegador:
 
@@ -33,8 +33,10 @@ Dos formas de instalarlo, con el mismo navegador:
   nueva y tú decides cuándo instalarla.
 
 Aegis Setup no lleva firma de código, así que Windows puede avisar al abrirlo. Con el **Control inteligente de
-aplicaciones** activado, Windows lo bloquea: usa la Microsoft Store. Para comprobar el archivo, compara su suma con
-[la publicada](https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256):
+aplicaciones** activado, Windows lo bloquea: usa la Microsoft Store. Para saber si la descarga ha llegado entera, compara
+su suma con [la publicada](https://github.com/MrSecret-Official/Aegis/releases/latest/download/Aegis-Setup.exe.sha256).
+La suma está en el mismo sitio que el instalador, así que no prueba quién lo hizo; el paquete que sí va firmado es el de
+la Microsoft Store.
 
 ```powershell
 Get-FileHash .\Aegis-Setup.exe -Algorithm SHA256

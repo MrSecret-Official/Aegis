@@ -145,5 +145,7 @@ pref("aegis.workflow.vertical", true);
 pref("aegis.workflow.datos", "juntos");
 // Los espacios de «juntos» ([{id, nombre, icono, color?}] en JSON; vacío = solo «Principal», e1; sin color = el texto
 // normal) y el número del siguiente, que solo crece para no volver a dar el id de un espacio quitado.
-pref("aegis.workflow.espacios", "[]");
+// aegis.workflow.espacios no lleva valor de serie a propósito: guarda los nombres que pone el usuario, y Gecko solo deja
+// de mandar a los procesos de las webs las prefs de texto sin valor de serie. Vale para toda pref con datos suyos
+// (verificar.py, seguridad).
 pref("aegis.workflow.siguiente", 2);
